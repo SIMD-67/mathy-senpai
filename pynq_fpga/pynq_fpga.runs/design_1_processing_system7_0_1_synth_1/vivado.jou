@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Sun Oct 25 17:18:46 2026
+# Process ID: 27956
+# Current directory: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/design_1_processing_system7_0_1_synth_1
+# Command line: vivado.exe -log design_1_processing_system7_0_1.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_processing_system7_0_1.tcl
+# Log file: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/design_1_processing_system7_0_1_synth_1/design_1_processing_system7_0_1.vds
+# Journal file: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/design_1_processing_system7_0_1_synth_1\vivado.jou
+# Running On        :PC-Remi
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :26300
+# Processor Detail  :13th Gen Intel(R) Core(TM) i7-1360P
+# CPU Frequency     :2611 MHz
+# CPU Physical cores:12
+# CPU Logical cores :16
+# Host memory       :16870 MB
+# Swap memory       :11274 MB
+# Total Virtual     :28144 MB
+# Available Virtual :6340 MB
+#-----------------------------------------------------------
+source design_1_processing_system7_0_1.tcl -notrace
