@@ -37,7 +37,7 @@ begin
 
     window <= row0 & row1 & row2;
 
-    u_median : entity work.median_filt
+    u_median : entity work.medianfiltering
         port map (clk => clk, y_in => window, y_out => med_out);
 
     process(clk)

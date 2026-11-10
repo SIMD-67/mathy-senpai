@@ -2,7 +2,7 @@
 --Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
---Date        : Thu Oct 29 20:01:55 2026
+--Date        : Wed Nov  4 17:33:17 2026
 --Host        : PC-Remi running 64-bit major release  (build 9200)
 --Command     : generate_target design_1.bd
 --Design      : design_1
@@ -2649,7 +2649,7 @@ entity design_1 is
     FIXED_IO_ps_srstb : inout STD_LOGIC
   );
   attribute CORE_GENERATION_INFO : string;
-  attribute CORE_GENERATION_INFO of design_1 : entity is "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=18,numReposBlks=11,numNonXlnxBlks=0,numHierBlks=7,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=1,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=12,da_board_cnt=4,da_bram_cntlr_cnt=2,da_clkrst_cnt=2,da_ps7_cnt=2,synth_mode=Hierarchical}";
+  attribute CORE_GENERATION_INFO of design_1 : entity is "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=19,numReposBlks=12,numNonXlnxBlks=0,numHierBlks=7,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=12,da_board_cnt=4,da_bram_cntlr_cnt=2,da_clkrst_cnt=2,da_ps7_cnt=2,synth_mode=Hierarchical}";
   attribute HW_HANDOFF : string;
   attribute HW_HANDOFF of design_1 : entity is "design_1.hwdef";
 end design_1;
@@ -2881,7 +2881,34 @@ architecture STRUCTURE of design_1 is
     peripheral_aresetn : out STD_LOGIC_VECTOR ( 0 to 0 )
   );
   end component design_1_rst_ps7_0_100M_6;
-  component design_1_stream_adder_0_1 is
+  component design_1_xlconcat_0_0 is
+  port (
+    In0 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    In1 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    dout : out STD_LOGIC_VECTOR ( 1 downto 0 )
+  );
+  end component design_1_xlconcat_0_0;
+  component design_1_lumasharpen_0_0 is
+  port (
+    clk : in STD_LOGIC;
+    resetn : in STD_LOGIC;
+    cfg_strength : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    cfg_clamp : in STD_LOGIC_VECTOR ( 15 downto 0 );
+    cfg_pattern : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    cfg_show : in STD_LOGIC;
+    cfg_halo_top : in STD_LOGIC;
+    cfg_halo_bot : in STD_LOGIC;
+    s_axis_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axis_tvalid : in STD_LOGIC;
+    s_axis_tready : out STD_LOGIC;
+    s_axis_tlast : in STD_LOGIC;
+    m_axis_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axis_tvalid : out STD_LOGIC;
+    m_axis_tready : in STD_LOGIC;
+    m_axis_tlast : out STD_LOGIC
+  );
+  end component design_1_lumasharpen_0_0;
+  component design_1_medianfilter_0_0 is
   port (
     clk : in STD_LOGIC;
     resetn : in STD_LOGIC;
@@ -2894,14 +2921,7 @@ architecture STRUCTURE of design_1 is
     m_axis_tready : in STD_LOGIC;
     m_axis_tlast : out STD_LOGIC
   );
-  end component design_1_stream_adder_0_1;
-  component design_1_xlconcat_0_0 is
-  port (
-    In0 : in STD_LOGIC_VECTOR ( 0 to 0 );
-    In1 : in STD_LOGIC_VECTOR ( 0 to 0 );
-    dout : out STD_LOGIC_VECTOR ( 1 downto 0 )
-  );
-  end component design_1_xlconcat_0_0;
+  end component design_1_medianfilter_0_0;
   signal axi_dma_0_M_AXIS_MM2S_TDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal axi_dma_0_M_AXIS_MM2S_TLAST : STD_LOGIC;
   signal axi_dma_0_M_AXIS_MM2S_TREADY : STD_LOGIC;
@@ -3004,6 +3024,14 @@ architecture STRUCTURE of design_1 is
   signal axi_mem_intercon_M00_AXI_WREADY : STD_LOGIC;
   signal axi_mem_intercon_M00_AXI_WSTRB : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal axi_mem_intercon_M00_AXI_WVALID : STD_LOGIC;
+  signal lumasharpen_0_m_axis_TDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal lumasharpen_0_m_axis_TLAST : STD_LOGIC;
+  signal lumasharpen_0_m_axis_TREADY : STD_LOGIC;
+  signal lumasharpen_0_m_axis_TVALID : STD_LOGIC;
+  signal medianfilter_0_m_axis_TDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal medianfilter_0_m_axis_TLAST : STD_LOGIC;
+  signal medianfilter_0_m_axis_TREADY : STD_LOGIC;
+  signal medianfilter_0_m_axis_TVALID : STD_LOGIC;
   signal processing_system7_0_DDR_ADDR : STD_LOGIC_VECTOR ( 14 downto 0 );
   signal processing_system7_0_DDR_BA : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal processing_system7_0_DDR_CAS_N : STD_LOGIC;
@@ -3082,10 +3110,6 @@ architecture STRUCTURE of design_1 is
   signal ps7_0_axi_periph_M00_AXI_WREADY : STD_LOGIC;
   signal ps7_0_axi_periph_M00_AXI_WVALID : STD_LOGIC;
   signal rst_ps7_0_100M_peripheral_aresetn : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal stream_adder_0_m_axis_TDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal stream_adder_0_m_axis_TLAST : STD_LOGIC;
-  signal stream_adder_0_m_axis_TREADY : STD_LOGIC;
-  signal stream_adder_0_m_axis_TVALID : STD_LOGIC;
   signal xlconcat_0_dout : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal NLW_axi_dma_0_mm2s_prmry_reset_out_n_UNCONNECTED : STD_LOGIC;
   signal NLW_axi_dma_0_s2mm_prmry_reset_out_n_UNCONNECTED : STD_LOGIC;
@@ -3220,11 +3244,11 @@ axi_dma_0: component design_1_axi_dma_0_0
       s_axi_lite_wdata(31 downto 0) => ps7_0_axi_periph_M00_AXI_WDATA(31 downto 0),
       s_axi_lite_wready => ps7_0_axi_periph_M00_AXI_WREADY,
       s_axi_lite_wvalid => ps7_0_axi_periph_M00_AXI_WVALID,
-      s_axis_s2mm_tdata(31 downto 0) => stream_adder_0_m_axis_TDATA(31 downto 0),
+      s_axis_s2mm_tdata(31 downto 0) => lumasharpen_0_m_axis_TDATA(31 downto 0),
       s_axis_s2mm_tkeep(3 downto 0) => B"1111",
-      s_axis_s2mm_tlast => stream_adder_0_m_axis_TLAST,
-      s_axis_s2mm_tready => stream_adder_0_m_axis_TREADY,
-      s_axis_s2mm_tvalid => stream_adder_0_m_axis_TVALID
+      s_axis_s2mm_tlast => lumasharpen_0_m_axis_TLAST,
+      s_axis_s2mm_tready => lumasharpen_0_m_axis_TREADY,
+      s_axis_s2mm_tvalid => lumasharpen_0_m_axis_TVALID
     );
 axi_mem_intercon: entity work.design_1_axi_mem_intercon_1
      port map (
@@ -3334,6 +3358,38 @@ axi_mem_intercon: entity work.design_1_axi_mem_intercon_1
       S02_AXI_wready => axi_dma_0_M_AXI_S2MM_WREADY,
       S02_AXI_wstrb(3 downto 0) => axi_dma_0_M_AXI_S2MM_WSTRB(3 downto 0),
       S02_AXI_wvalid => axi_dma_0_M_AXI_S2MM_WVALID
+    );
+lumasharpen_0: component design_1_lumasharpen_0_0
+     port map (
+      cfg_clamp(15 downto 0) => B"0000100011110110",
+      cfg_halo_bot => '0',
+      cfg_halo_top => '0',
+      cfg_pattern(1 downto 0) => B"01",
+      cfg_show => '0',
+      cfg_strength(15 downto 0) => B"0000101001100110",
+      clk => processing_system7_0_FCLK_CLK0,
+      m_axis_tdata(31 downto 0) => lumasharpen_0_m_axis_TDATA(31 downto 0),
+      m_axis_tlast => lumasharpen_0_m_axis_TLAST,
+      m_axis_tready => lumasharpen_0_m_axis_TREADY,
+      m_axis_tvalid => lumasharpen_0_m_axis_TVALID,
+      resetn => rst_ps7_0_100M_peripheral_aresetn(0),
+      s_axis_tdata(31 downto 0) => medianfilter_0_m_axis_TDATA(31 downto 0),
+      s_axis_tlast => medianfilter_0_m_axis_TLAST,
+      s_axis_tready => medianfilter_0_m_axis_TREADY,
+      s_axis_tvalid => medianfilter_0_m_axis_TVALID
+    );
+medianfilter_0: component design_1_medianfilter_0_0
+     port map (
+      clk => processing_system7_0_FCLK_CLK0,
+      m_axis_tdata(31 downto 0) => medianfilter_0_m_axis_TDATA(31 downto 0),
+      m_axis_tlast => medianfilter_0_m_axis_TLAST,
+      m_axis_tready => medianfilter_0_m_axis_TREADY,
+      m_axis_tvalid => medianfilter_0_m_axis_TVALID,
+      resetn => rst_ps7_0_100M_peripheral_aresetn(0),
+      s_axis_tdata(31 downto 0) => axi_dma_0_M_AXIS_MM2S_TDATA(31 downto 0),
+      s_axis_tlast => axi_dma_0_M_AXIS_MM2S_TLAST,
+      s_axis_tready => axi_dma_0_M_AXIS_MM2S_TREADY,
+      s_axis_tvalid => axi_dma_0_M_AXIS_MM2S_TVALID
     );
 processing_system7_0: component design_1_processing_system7_0_1
      port map (
@@ -3527,19 +3583,6 @@ rst_ps7_0_100M: component design_1_rst_ps7_0_100M_6
       peripheral_aresetn(0) => rst_ps7_0_100M_peripheral_aresetn(0),
       peripheral_reset(0) => NLW_rst_ps7_0_100M_peripheral_reset_UNCONNECTED(0),
       slowest_sync_clk => processing_system7_0_FCLK_CLK0
-    );
-stream_adder_0: component design_1_stream_adder_0_1
-     port map (
-      clk => processing_system7_0_FCLK_CLK0,
-      m_axis_tdata(31 downto 0) => stream_adder_0_m_axis_TDATA(31 downto 0),
-      m_axis_tlast => stream_adder_0_m_axis_TLAST,
-      m_axis_tready => stream_adder_0_m_axis_TREADY,
-      m_axis_tvalid => stream_adder_0_m_axis_TVALID,
-      resetn => rst_ps7_0_100M_peripheral_aresetn(0),
-      s_axis_tdata(31 downto 0) => axi_dma_0_M_AXIS_MM2S_TDATA(31 downto 0),
-      s_axis_tlast => axi_dma_0_M_AXIS_MM2S_TLAST,
-      s_axis_tready => axi_dma_0_M_AXIS_MM2S_TREADY,
-      s_axis_tvalid => axi_dma_0_M_AXIS_MM2S_TVALID
     );
 xlconcat_0: component design_1_xlconcat_0_0
      port map (

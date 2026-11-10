@@ -56,7 +56,7 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "design_1_processing_system7_0_1_synth_1" START { ROLLUP_AUTO }
-set_param bd.open.in_stealth_mode 1
+set_param chipscope.maxJobs 4
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run
 OPTRACE "Creating in-memory project" START { }
@@ -71,7 +71,6 @@ set_property parent.project_path D:/Users/Gebruiker/Documents/GitHub/mathy-senpa
 set_property XPM_LIBRARIES {XPM_CDC XPM_FIFO XPM_MEMORY} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language VHDL [current_project]
-set_property board_part www.digilentinc.com:pynq-z1:part0:1.0 [current_project]
 set_property ip_output_repo d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }

@@ -8,12 +8,12 @@
   **** SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
   **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
   **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-  **** Start of session at: Thu Oct 29 20:04:13 2026
+  **** Start of session at: Wed Nov  4 17:38:43 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source design_1_wrapper.tcl -notrace
-create_project: Time (s): cpu = 00:00:14 ; elapsed = 00:00:17 . Memory (MB): peak = 513.824 ; gain = 203.184
+create_project: Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 513.934 ; gain = 202.488
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1704] No user IP repositories specified
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2024.1/data/ip'.
@@ -30,49 +30,51 @@ INFO: [Designutils 20-5440] No compile time benefit to using incremental synthes
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 496
+INFO: [Synth 8-7075] Helper process launched with PID 30496
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:10 ; elapsed = 00:00:12 . Memory (MB): peak = 1425.980 ; gain = 447.598
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1427.691 ; gain = 449.414
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'design_1_wrapper' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd:41]
 INFO: [Synth 8-3491] module 'design_1' declared at 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:2627' bound to instance 'design_1_i' of component 'design_1' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd:68]
 INFO: [Synth 8-638] synthesizing module 'design_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:2657]
 WARNING: [Synth 8-5640] Port 'axi_dma_tstvec' is missing in component declaration [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:2773]
-INFO: [Synth 8-3491] module 'design_1_axi_dma_0_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_axi_dma_0_0_stub.vhdl:6' bound to instance 'axi_dma_0' of component 'design_1_axi_dma_0_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3133]
-INFO: [Synth 8-638] synthesizing module 'design_1_axi_dma_0_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_axi_dma_0_0_stub.vhdl:106]
+INFO: [Synth 8-3491] module 'design_1_axi_dma_0_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_axi_dma_0_0_stub.vhdl:6' bound to instance 'axi_dma_0' of component 'design_1_axi_dma_0_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3157]
+INFO: [Synth 8-638] synthesizing module 'design_1_axi_dma_0_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_axi_dma_0_0_stub.vhdl:106]
 INFO: [Synth 8-638] synthesizing module 'design_1_axi_mem_intercon_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:1601]
 INFO: [Synth 8-638] synthesizing module 'm00_couplers_imp_1R706YB' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:101]
-INFO: [Synth 8-3491] module 'design_1_auto_pc_1' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_pc_1_stub.vhdl:6' bound to instance 'auto_pc' of component 'design_1_auto_pc_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:344]
-INFO: [Synth 8-638] synthesizing module 'design_1_auto_pc_1' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_pc_1_stub.vhdl:91]
+INFO: [Synth 8-3491] module 'design_1_auto_pc_1' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_pc_1_stub.vhdl:6' bound to instance 'auto_pc' of component 'design_1_auto_pc_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:344]
+INFO: [Synth 8-638] synthesizing module 'design_1_auto_pc_1' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_pc_1_stub.vhdl:91]
 INFO: [Synth 8-256] done synthesizing module 'm00_couplers_imp_1R706YB' (0#1) [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:101]
 INFO: [Synth 8-638] synthesizing module 's00_couplers_imp_7HNO1D' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:468]
-INFO: [Synth 8-3491] module 'design_1_auto_us_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_us_0_stub.vhdl:6' bound to instance 'auto_us' of component 'design_1_auto_us_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:569]
-INFO: [Synth 8-638] synthesizing module 'design_1_auto_us_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_us_0_stub.vhdl:46]
+INFO: [Synth 8-3491] module 'design_1_auto_us_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_us_0_stub.vhdl:6' bound to instance 'auto_us' of component 'design_1_auto_us_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:569]
+INFO: [Synth 8-638] synthesizing module 'design_1_auto_us_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_us_0_stub.vhdl:46]
 INFO: [Synth 8-256] done synthesizing module 's00_couplers_imp_7HNO1D' (0#1) [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:468]
 INFO: [Synth 8-638] synthesizing module 's01_couplers_imp_1W60HW0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:992]
-INFO: [Synth 8-3491] module 'design_1_auto_us_1' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_us_1_stub.vhdl:6' bound to instance 'auto_us' of component 'design_1_auto_us_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:1200]
-INFO: [Synth 8-638] synthesizing module 'design_1_auto_us_1' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_us_1_stub.vhdl:84]
+INFO: [Synth 8-3491] module 'design_1_auto_us_1' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_us_1_stub.vhdl:6' bound to instance 'auto_us' of component 'design_1_auto_us_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:1200]
+INFO: [Synth 8-638] synthesizing module 'design_1_auto_us_1' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_us_1_stub.vhdl:84]
 INFO: [Synth 8-256] done synthesizing module 's01_couplers_imp_1W60HW0' (0#1) [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:992]
 INFO: [Synth 8-638] synthesizing module 's02_couplers_imp_8NCF02' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:1323]
-INFO: [Synth 8-3491] module 'design_1_auto_us_2' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_us_2_stub.vhdl:6' bound to instance 'auto_us' of component 'design_1_auto_us_2' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:1442]
-INFO: [Synth 8-638] synthesizing module 'design_1_auto_us_2' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_us_2_stub.vhdl:52]
+INFO: [Synth 8-3491] module 'design_1_auto_us_2' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_us_2_stub.vhdl:6' bound to instance 'auto_us' of component 'design_1_auto_us_2' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:1442]
+INFO: [Synth 8-638] synthesizing module 'design_1_auto_us_2' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_us_2_stub.vhdl:52]
 INFO: [Synth 8-256] done synthesizing module 's02_couplers_imp_8NCF02' (0#1) [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:1323]
-INFO: [Synth 8-3491] module 'design_1_xbar_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_xbar_0_stub.vhdl:6' bound to instance 'xbar' of component 'design_1_xbar_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:2226]
-INFO: [Synth 8-638] synthesizing module 'design_1_xbar_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_xbar_0_stub.vhdl:90]
+INFO: [Synth 8-3491] module 'design_1_xbar_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_xbar_0_stub.vhdl:6' bound to instance 'xbar' of component 'design_1_xbar_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:2226]
+INFO: [Synth 8-638] synthesizing module 'design_1_xbar_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_xbar_0_stub.vhdl:90]
 INFO: [Synth 8-256] done synthesizing module 'design_1_axi_mem_intercon_1' (0#1) [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:1601]
-INFO: [Synth 8-3491] module 'design_1_processing_system7_0_1' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_processing_system7_0_1_stub.vhdl:6' bound to instance 'processing_system7_0' of component 'design_1_processing_system7_0_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3338]
-INFO: [Synth 8-638] synthesizing module 'design_1_processing_system7_0_1' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_processing_system7_0_1_stub.vhdl:123]
+INFO: [Synth 8-3491] module 'design_1_lumasharpen_0_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_lumasharpen_0_0_stub.vhdl:6' bound to instance 'lumasharpen_0' of component 'design_1_lumasharpen_0_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3362]
+INFO: [Synth 8-638] synthesizing module 'design_1_lumasharpen_0_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_lumasharpen_0_0_stub.vhdl:28]
+INFO: [Synth 8-3491] module 'design_1_medianfilter_0_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_medianfilter_0_0_stub.vhdl:6' bound to instance 'medianfilter_0' of component 'design_1_medianfilter_0_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3381]
+INFO: [Synth 8-638] synthesizing module 'design_1_medianfilter_0_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_medianfilter_0_0_stub.vhdl:22]
+INFO: [Synth 8-3491] module 'design_1_processing_system7_0_1' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_processing_system7_0_1_stub.vhdl:6' bound to instance 'processing_system7_0' of component 'design_1_processing_system7_0_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3394]
+INFO: [Synth 8-638] synthesizing module 'design_1_processing_system7_0_1' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_processing_system7_0_1_stub.vhdl:123]
 INFO: [Synth 8-638] synthesizing module 'design_1_ps7_0_axi_periph_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:2443]
 INFO: [Synth 8-638] synthesizing module 's00_couplers_imp_UYSKKA' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:674]
-INFO: [Synth 8-3491] module 'design_1_auto_pc_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_pc_0_stub.vhdl:6' bound to instance 'auto_pc' of component 'design_1_auto_pc_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:854]
-INFO: [Synth 8-638] synthesizing module 'design_1_auto_pc_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_auto_pc_0_stub.vhdl:71]
+INFO: [Synth 8-3491] module 'design_1_auto_pc_0' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_pc_0_stub.vhdl:6' bound to instance 'auto_pc' of component 'design_1_auto_pc_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:854]
+INFO: [Synth 8-638] synthesizing module 'design_1_auto_pc_0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_auto_pc_0_stub.vhdl:71]
 INFO: [Synth 8-256] done synthesizing module 's00_couplers_imp_UYSKKA' (0#1) [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:674]
 INFO: [Synth 8-256] done synthesizing module 'design_1_ps7_0_axi_periph_1' (0#1) [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:2443]
-INFO: [Synth 8-3491] module 'design_1_rst_ps7_0_100M_6' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_rst_ps7_0_100M_6_stub.vhdl:6' bound to instance 'rst_ps7_0_100M' of component 'design_1_rst_ps7_0_100M_6' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3518]
-INFO: [Synth 8-638] synthesizing module 'design_1_rst_ps7_0_100M_6' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_rst_ps7_0_100M_6_stub.vhdl:22]
-INFO: [Synth 8-3491] module 'design_1_stream_adder_0_1' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_stream_adder_0_1_stub.vhdl:6' bound to instance 'stream_adder_0' of component 'design_1_stream_adder_0_1' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3531]
-INFO: [Synth 8-638] synthesizing module 'design_1_stream_adder_0_1' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-16040-PC-Remi/realtime/design_1_stream_adder_0_1_stub.vhdl:22]
-INFO: [Synth 8-3491] module 'design_1_xlconcat_0_0' declared at 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_xlconcat_0_0/synth/design_1_xlconcat_0_0.v:53' bound to instance 'xlconcat_0' of component 'design_1_xlconcat_0_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3544]
+INFO: [Synth 8-3491] module 'design_1_rst_ps7_0_100M_6' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_rst_ps7_0_100M_6_stub.vhdl:6' bound to instance 'rst_ps7_0_100M' of component 'design_1_rst_ps7_0_100M_6' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3574]
+INFO: [Synth 8-638] synthesizing module 'design_1_rst_ps7_0_100M_6' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/.Xil/Vivado-18456-PC-Remi/realtime/design_1_rst_ps7_0_100M_6_stub.vhdl:22]
+INFO: [Synth 8-3491] module 'design_1_xlconcat_0_0' declared at 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_xlconcat_0_0/synth/design_1_xlconcat_0_0.v:53' bound to instance 'xlconcat_0' of component 'design_1_xlconcat_0_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/synth/design_1.vhd:3587]
 INFO: [Synth 8-6157] synthesizing module 'design_1_xlconcat_0_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_xlconcat_0_0/synth/design_1_xlconcat_0_0.v:53]
 INFO: [Synth 8-6157] synthesizing module 'xlconcat_v2_1_6_xlconcat' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ipshared/6120/hdl/xlconcat_v2_1_vl_rfs.v:59]
 INFO: [Synth 8-6155] done synthesizing module 'xlconcat_v2_1_6_xlconcat' (0#1) [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ipshared/6120/hdl/xlconcat_v2_1_vl_rfs.v:59]
@@ -181,18 +183,18 @@ WARNING: [Synth 8-7129] Port In100[0] in module xlconcat_v2_1_6_xlconcat is eith
 WARNING: [Synth 8-7129] Port In101[0] in module xlconcat_v2_1_6_xlconcat is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished RTL Elaboration : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:17 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:17 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 1555.969 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.023 . Memory (MB): peak = 1556.145 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -203,8 +205,8 @@ Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pyn
 Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0/design_1_axi_dma_0_0_in_context.xdc] for cell 'design_1_i/axi_dma_0'
 Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_auto_pc_0/design_1_auto_pc_0/design_1_auto_pc_0_in_context.xdc] for cell 'design_1_i/ps7_0_axi_periph/s00_couplers/auto_pc'
 Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_auto_pc_0/design_1_auto_pc_0/design_1_auto_pc_0_in_context.xdc] for cell 'design_1_i/ps7_0_axi_periph/s00_couplers/auto_pc'
-Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_6/design_1_rst_ps7_0_100M_6/design_1_rst_ps7_0_100M_4_in_context.xdc] for cell 'design_1_i/rst_ps7_0_100M'
-Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_6/design_1_rst_ps7_0_100M_6/design_1_rst_ps7_0_100M_4_in_context.xdc] for cell 'design_1_i/rst_ps7_0_100M'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_6/design_1_rst_ps7_0_100M_6/design_1_rst_ps7_0_100M_6_in_context.xdc] for cell 'design_1_i/rst_ps7_0_100M'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_6/design_1_rst_ps7_0_100M_6/design_1_rst_ps7_0_100M_6_in_context.xdc] for cell 'design_1_i/rst_ps7_0_100M'
 Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_xbar_0/design_1_xbar_0/design_1_xbar_0_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/xbar'
 Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_xbar_0/design_1_xbar_0/design_1_xbar_0_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/xbar'
 Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_auto_us_0/design_1_auto_us_0/design_1_auto_us_0_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/s00_couplers/auto_us'
@@ -215,28 +217,30 @@ Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pyn
 Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_auto_us_2/design_1_auto_us_2/design_1_auto_us_2_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/s02_couplers/auto_us'
 Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_auto_pc_1/design_1_auto_pc_1/design_1_auto_pc_1_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/m00_couplers/auto_pc'
 Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_auto_pc_1/design_1_auto_pc_1/design_1_auto_pc_1_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/m00_couplers/auto_pc'
-Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_stream_adder_0_1/design_1_stream_adder_0_1/design_1_stream_adder_0_1_in_context.xdc] for cell 'design_1_i/stream_adder_0'
-Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_stream_adder_0_1/design_1_stream_adder_0_1/design_1_stream_adder_0_1_in_context.xdc] for cell 'design_1_i/stream_adder_0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_lumasharpen_0_0/design_1_lumasharpen_0_0/design_1_lumasharpen_0_0_in_context.xdc] for cell 'design_1_i/lumasharpen_0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_lumasharpen_0_0/design_1_lumasharpen_0_0/design_1_lumasharpen_0_0_in_context.xdc] for cell 'design_1_i/lumasharpen_0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_medianfilter_0_0/design_1_medianfilter_0_0/design_1_medianfilter_0_0_in_context.xdc] for cell 'design_1_i/medianfilter_0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/design_1/ip/design_1_medianfilter_0_0/design_1_medianfilter_0_0/design_1_medianfilter_0_0_in_context.xdc] for cell 'design_1_i/medianfilter_0'
 Parsing XDC File [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/dont_touch.xdc]
 Finished Parsing XDC File [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1555.969 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1556.145 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.046 . Memory (MB): peak = 1555.969 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1556.145 ; gain = 0.000
 INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:30 ; elapsed = 00:00:35 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Constraint Validation : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg400-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:30 ; elapsed = 00:00:35 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -513,13 +517,14 @@ Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/axi_mem_intercon/s01_c
 Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/axi_mem_intercon/s02_couplers/auto_us. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/axi_mem_intercon/m00_couplers/auto_pc. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/axi_mem_intercon. (constraint file  auto generated constraint).
-Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/stream_adder_0. (constraint file  auto generated constraint).
 Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/xlconcat_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/lumasharpen_0. (constraint file  auto generated constraint).
+Applied set_property KEEP_HIERARCHY = SOFT for design_1_i/medianfilter_0. (constraint file  auto generated constraint).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:30 ; elapsed = 00:00:36 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:30 ; elapsed = 00:00:36 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -542,25 +547,25 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:34 ; elapsed = 00:00:41 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:47 ; elapsed = 00:00:56 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:47 ; elapsed = 00:00:56 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Timing Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:47 ; elapsed = 00:00:56 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Technology Mapping : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -578,37 +583,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:56 ; elapsed = 00:01:06 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished IO Insertion : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:56 ; elapsed = 00:01:06 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:56 ; elapsed = 00:01:06 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:56 ; elapsed = 00:01:06 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:56 ; elapsed = 00:01:06 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:56 ; elapsed = 00:01:06 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -625,9 +630,10 @@ Report BlackBoxes:
 |5     |design_1_auto_us_2              |         1|
 |6     |design_1_auto_pc_0              |         1|
 |7     |design_1_axi_dma_0_0            |         1|
-|8     |design_1_processing_system7_0_1 |         1|
-|9     |design_1_rst_ps7_0_100M_6       |         1|
-|10    |design_1_stream_adder_0_1       |         1|
+|8     |design_1_lumasharpen_0_0        |         1|
+|9     |design_1_medianfilter_0_0       |         1|
+|10    |design_1_processing_system7_0_1 |         1|
+|11    |design_1_rst_ps7_0_100M_6       |         1|
 +------+--------------------------------+----------+
 
 Report Cell Usage: 
@@ -640,30 +646,31 @@ Report Cell Usage:
 |4     |design_1_auto_us_1_bbox              |     1|
 |5     |design_1_auto_us_2_bbox              |     1|
 |6     |design_1_axi_dma_0_0_bbox            |     1|
-|7     |design_1_processing_system7_0_1_bbox |     1|
-|8     |design_1_rst_ps7_0_100M_6_bbox       |     1|
-|9     |design_1_stream_adder_0_1_bbox       |     1|
-|10    |design_1_xbar_0_bbox                 |     1|
+|7     |design_1_lumasharpen_0_0_bbox        |     1|
+|8     |design_1_medianfilter_0_0_bbox       |     1|
+|9     |design_1_processing_system7_0_1_bbox |     1|
+|10    |design_1_rst_ps7_0_100M_6_bbox       |     1|
+|11    |design_1_xbar_0_bbox                 |     1|
 +------+-------------------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:56 ; elapsed = 00:01:06 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:23 ; elapsed = 00:00:25 . Memory (MB): peak = 1556.145 ; gain = 577.867
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 21 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:37 ; elapsed = 00:01:00 . Memory (MB): peak = 1555.969 ; gain = 577.586
-Synthesis Optimization Complete : Time (s): cpu = 00:00:56 ; elapsed = 00:01:06 . Memory (MB): peak = 1555.969 ; gain = 577.586
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:16 ; elapsed = 00:00:24 . Memory (MB): peak = 1556.145 ; gain = 577.867
+Synthesis Optimization Complete : Time (s): cpu = 00:00:24 ; elapsed = 00:00:26 . Memory (MB): peak = 1556.145 ; gain = 577.867
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.054 . Memory (MB): peak = 1555.969 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.062 . Memory (MB): peak = 1556.145 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1555.969 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1556.145 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Synth Design complete | Checksum: 933d6e6b
+Synth Design complete | Checksum: d9db9c1f
 INFO: [Common 17-83] Releasing license: Synthesis
-67 Infos, 102 Warnings, 0 Critical Warnings and 0 Errors encountered.
+69 Infos, 102 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:01:05 ; elapsed = 00:01:21 . Memory (MB): peak = 1557.090 ; gain = 1010.574
+synth_design: Time (s): cpu = 00:00:28 ; elapsed = 00:00:32 . Memory (MB): peak = 1556.145 ; gain = 1008.805
 INFO: [Common 17-1381] The checkpoint 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.runs/synth_1/design_1_wrapper.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Thu Oct 29 20:06:08 2026...
+INFO: [Common 17-206] Exiting Vivado at Wed Nov  4 17:39:31 2026...
