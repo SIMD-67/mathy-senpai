@@ -1,21 +1,5 @@
 # Parallelle median → lumasharpen pipe (PYNQ-Z1)
 
-Branch `parallel-pipe`. Eerst een 3×3 mediaanfilter om losse stoorpixels (salt-and-pepper) weg te
-halen, daarna lumasharpen voor een scherper beeld. Het beeld wordt in horizontale stroken verdeeld
-over 4 identieke filter-lanes in de FPGA, elk met een eigen DMA en een eigen HP-poort.
-
-## Wat er mis was
-
-De spookvogels links en rechts kwamen door één parameter: `lumasharpen` was gebouwd met de generic
-`IMG_WIDTH = 1920`, de foto (`python/input.jpg`) is 719 px breed. De lijnbuffers vertraagden dus
-1920 pixels in plaats van één rij. De "boven"- en "onder"-buur van elk 3×3-venster kwam daardoor
-uit 2 à 3 rijen verder en 237 px opzij (1920 = 3·719 − 237). De blur bevatte zo een verschoven kopie
-van het beeld, en `scherp = pixel + sterkte·(pixel − blur)` tekende die kopie aan beide kanten.
-
-Oplossing: de rijbreedte is geen synthese-constante meer maar een runtime-ingang (`cfg_width`).
-De Python-driver zet ze uit `img.shape`, dus ze kan niet meer afwijken van het beeld. De generic
-`MAX_WIDTH = 2048` bepaalt alleen nog de diepte van de lijnbuffers.
-
 ## Overzicht
 
 ```mermaid
@@ -28,7 +12,7 @@ flowchart LR
   subgraph PL["FPGA, 100 MHz"]
     GPIO["AXI GPIO<br/>cfg0 / cfg1"]
     subgraph L0["lane 0"]
-      D0["DMA 0"] --> M0["median 3x3<br/>R, G, B"] --> S0["lumasharpen"] --> E0["DMA 0"]
+      D0["DMA 0"] --> M0["median 3x3"] --> S0["lumasharpen"] --> E0["DMA 0"]
     end
     subgraph L1["lane 1"]
       D1["DMA 1"] --> M1["median 3x3"] --> S1["lumasharpen"] --> E1["DMA 1"]
@@ -59,14 +43,14 @@ AXI-Stream in ─► window3x3 ─► 3× mediaan van 9 (R, G, B) ─► window3
                  └────────── medianfilter.vhd ──────────┘    └──────── lumasharpen.vhd ────────┘
 ```
 
-| Bestand (`pynq_fpga/pynq_fpga.srcs/sources_1/new/`) | Rol |
-|---|---|
-| `window3x3.vhd` | Gedeelde venstergenerator: 2 BRAM-lijnbuffers, 3×3-venster, randen (clamp-to-edge), flush na TLAST, halo-rijen. Hier zit de breedte-fix. |
-| `mediansorting.vhd` | Sorteert 3 waarden (min, med, max), 1 kloktrap. |
-| `medianfiltering.vhd` | Mediaan van 9 uit 7 drie-sorteerders, 3 trappen. |
-| `medianfilter.vhd` | AXI-Stream mediaanfilter: `window3x3` + 3× `medianfiltering`. |
-| `lumasharpen.vhd` | AXI-Stream lumasharpen (CeeJay 1.5.0): `window3x3` + 5 rekentrappen. |
-| `filter_lane.vhd` | Eén lane: decodeert de GPIO-woorden, median → lumasharpen. |
+| Bestand (`pynq_fpga/pynq_fpga.srcs/sources_1/new/`) | Rol                                                                                                                                      |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `window3x3.vhd`                                     | Gedeelde venstergenerator: 2 BRAM-lijnbuffers, 3×3-venster, randen (clamp-to-edge), flush na TLAST, halo-rijen. Hier zit de breedte-fix. |
+| `mediansorting.vhd`                                 | Sorteert 3 waarden (min, med, max), 1 kloktrap.                                                                                          |
+| `medianfiltering.vhd`                               | Mediaan van 9 uit 7 drie-sorteerders, 3 trappen.                                                                                         |
+| `medianfilter.vhd`                                  | AXI-Stream mediaanfilter: `window3x3` + 3× `medianfiltering`.                                                                            |
+| `lumasharpen.vhd`                                   | AXI-Stream lumasharpen (CeeJay 1.5.0): `window3x3` + 5 rekentrappen.                                                                     |
+| `filter_lane.vhd`                                   | Eén lane: decodeert de GPIO-woorden, median → lumasharpen.                                                                               |
 
 ## Waar zit het parallelisme
 
@@ -83,7 +67,7 @@ AXI-Stream in ─► window3x3 ─► 3× mediaan van 9 (R, G, B) ─► window3
 ## Stroken en halo-rijen
 
 Een 3×3-filter heeft de rij boven en onder nodig. Met twee 3×3-trappen na elkaar zijn dat 2 extra
-rijen per binnenrand: de halo. Lane *i* leest rijen `[begin − 2, einde + 2)` en schrijft
+rijen per binnenrand: de halo. Lane _i_ leest rijen `[begin − 2, einde + 2)` en schrijft
 `[begin, einde)`. Elke trap gooit bij een binnenrand de ene rij weg die hij niet juist kon berekenen
 (`cfg_halo_top` / `cfg_halo_bot`) en verplaatst TLAST naar de laatste rij die wel doorgaat.
 Het resultaat is byte-identiek aan één lane over het hele beeld.
@@ -105,15 +89,15 @@ rij H └───────────────┘
 
 ## Configuratie (AXI GPIO, twee kanalen, naar alle lanes)
 
-| Register | Bits | Betekenis |
-|---|---|---|
-| `cfg0` (offset 0x0) | `[11:0]` | rijbreedte in pixels, 3..2048, **moet gelijk zijn aan het beeld** |
-| | `[13:12]` | sharpen-patroon (`01` = normaal, `00` = fast, `11` = pyramid) |
-| | `[14]` | show-modus: toont alleen wat de sharpen toevoegt |
-| | `[16+i]` | lane *i* heeft halo-rijen boven (niet de bovenste strook) |
-| | `[20+i]` | lane *i* heeft halo-rijen onder (niet de onderste strook) |
-| `cfg1` (offset 0x8) | `[15:0]` | sterkte, Q4.12 (0,65 → `0x0A66`) |
-| | `[31:16]` | clamp, Q0.16 (0,035 → `0x08F6`) |
+| Register            | Bits      | Betekenis                                                         |
+| ------------------- | --------- | ----------------------------------------------------------------- |
+| `cfg0` (offset 0x0) | `[11:0]`  | rijbreedte in pixels, 3..2048, **moet gelijk zijn aan het beeld** |
+|                     | `[13:12]` | sharpen-patroon (`01` = normaal, `00` = fast, `11` = pyramid)     |
+|                     | `[14]`    | show-modus: toont alleen wat de sharpen toevoegt                  |
+|                     | `[16+i]`  | lane _i_ heeft halo-rijen boven (niet de bovenste strook)         |
+|                     | `[20+i]`  | lane _i_ heeft halo-rijen onder (niet de onderste strook)         |
+| `cfg1` (offset 0x8) | `[15:0]`  | sterkte, Q4.12 (0,65 → `0x0A66`)                                  |
+|                     | `[31:16]` | clamp, Q0.16 (0,035 → `0x08F6`)                                   |
 
 Pixelformaat op de stream: 32 bit per pixel, `R | G<<8 | B<<16`, bovenste byte ongebruikt.
 De config moet stil staan terwijl er een frame door de lanes loopt.
