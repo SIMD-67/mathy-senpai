@@ -96,15 +96,15 @@ citestyle=numeric-comp, maxnames=99]{biblatex}  % make use of the biblatex packa
 % For example, omit the preface or the list of symbols.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Include a preface?
-\acknowledgementspagetrue
-\acknowledgements{preface}			% .tex file containing the preface
+%\acknowledgementspagetrue
+%\acknowledgements{preface}			% .tex file containing the preface
 % Include abstracts?
-\abstractpagetrue
-\abstracts{abstract}					% base filename for the Dutch and English abstracts
+%\abstractpagetrue
+%\abstracts{abstract}					% base filename for the Dutch and English abstracts
 % Include a list of figures?
 %\listoffigurespagetrue
 % Include a list of tables?
-%\listoftablespagetrue
+\listoftablespagetrue
 % Include a list of symbols?
 %\listofsymbolspagetrue
 %\listofsymbols{symbols}				% .tex file containing the list of symbols
@@ -115,23 +115,25 @@ citestyle=numeric-comp, maxnames=99]{biblatex}  % make use of the biblatex packa
 
 \programme{programme name}
 \specialisation{specialisation}
-\campus{ghenteng}                       % Select campus, language, and layout from campus-profiles.tex
+\campus{brugge}                       % Select campus, language, and layout from campus-profiles.tex
 % NL: denayer, geel, gent, groept, brugge
 % EN: denayereng, geeleng, ghenteng, groupteng, brugeseng
 % gent and ghenteng: extended-paper layout, two columns, maximum 20 content pages.
 % Optional override if your programme requires different rules:
 %\campussetup{layout=report,columns=1,max-content-pages=30}
-\title{Master's thesis title}
-\subtitle{Subtitle (optional)}
-\forenameA{first name}
-\surnameA{last name}
-\forenameB{} %keep empty if no 2nd author
-\surnameB{} %keep empty if no 2nd author
-\academicyear{2024 - 2025}
+\title{Verslag Computer Architecturen}
+\subtitle{Design of an on-chip (SIMD) coprocessor}
+\forenameA{Mathias}
+\surnameA{Bequet}
+\forenameB{Albéric} %keep empty if no 2nd author
+\surnameB{Simperl} %keep empty if no 2nd author
+\forenameC{Remi} %keep empty if no 2nd author
+\surnameC{Wynthein} %keep empty if no 2nd author
+\academicyear{2026 - 2027}
 
 
-\supervisorA[Supervisor(s)]{My supervisor}
-\supervisorB[Co-supervisor(s)]{My co-supervisor\\My company supervisor}
+\supervisorA[Supervisor(s)]{Ing. Verslype Sammy}
+\supervisorB[Co-supervisor(s)]{Leah Zhang}
 
 \loadLanguage% keep this untouched
 

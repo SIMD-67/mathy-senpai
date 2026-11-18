@@ -101,6 +101,8 @@
 \def\surnameA#1{\gdef\@surnameA{#1}}
 \def\forenameB#1{\gdef\@forenameB{#1}}
 \def\surnameB#1{\gdef\@surnameB{#1}}
+\def\forenameC#1{\gdef\@forenameC{#1}}
+\def\surnameC#1{\gdef\@surnameC{#1}}
 
 %% Matthias Faes: define campus parameter to make one template for all campusses
 \def\campus#1{\gdef\@campus{#1}}
@@ -121,6 +123,8 @@
 \def\@surnameA{Last name A}
 \def\@forenameB{First name B}
 \def\@surnameB{Last name B}
+\def\@forenameC{}
+\def\@surnameC{}
 \def\@opleiding{programme name}
 \def\@afdeling{specialisation}
 \def\@promotorAname{} 
@@ -284,7 +288,12 @@
 	    \ifx \@forenameB \@empty
 	    \else
 	    \vspace{6pt}
-	    \textsf{\LARGE\textbf{\@forenameB~\MakeUppercase{\@surnameB}}}
+	    \textsf{\LARGE\textbf{\@forenameB~\MakeUppercase{\@surnameB}}}\\
+	    \fi
+	    \ifx \@forenameC \@empty
+	    \else
+	    \vspace{6pt}
+	    \textsf{\LARGE\textbf{\@forenameC~\MakeUppercase{\@surnameC}}}
 	    \fi
 	    \end{flushright}
 	    \vspace{10em}
@@ -308,7 +317,7 @@
 	    }
 	    \ParallelRText{\noindent \vspace{1em}
 	    \large\begin{flushright}
-        \printDegree\\
+        % \printDegree\\
 	    \end{flushright}
 	    }
 	    \end{Parallel}
