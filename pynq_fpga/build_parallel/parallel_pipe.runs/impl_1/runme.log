@@ -1,0 +1,587 @@
+
+*** Running vivado
+    with args -log design_1_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source design_1_wrapper.tcl -notrace
+
+
+
+****** Vivado v2024.1 (64-bit)
+  **** SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+  **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+  **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+  **** Start of session at: Wed Nov 18 14:26:36 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:15 ; elapsed = 00:00:20 . Memory (MB): peak = 514.117 ; gain = 200.309
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2024.1/data/ip'.
+add_files: Time (s): cpu = 00:00:22 ; elapsed = 00:00:30 . Memory (MB): peak = 618.215 ; gain = 104.098
+Command: link_design -top design_1_wrapper -part xc7z020clg400-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Device 21-9227] Part: xc7z020clg400-1 does not have CEAM library.
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/design_1_axi_ctrl_0.dcp' for cell 'design_1_i/axi_ctrl'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.dcp' for cell 'design_1_i/axi_dma_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_1_0/design_1_axi_dma_1_0.dcp' for cell 'design_1_i/axi_dma_1'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_2_0/design_1_axi_dma_2_0.dcp' for cell 'design_1_i/axi_dma_2'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_3_0/design_1_axi_dma_3_0.dcp' for cell 'design_1_i/axi_dma_3'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_gpio_0_0/design_1_axi_gpio_0_0.dcp' for cell 'design_1_i/axi_gpio_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/design_1_axi_mem_0_0.dcp' for cell 'design_1_i/axi_mem_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/design_1_axi_mem_1_0.dcp' for cell 'design_1_i/axi_mem_1'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/design_1_axi_mem_2_0.dcp' for cell 'design_1_i/axi_mem_2'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/design_1_axi_mem_3_0.dcp' for cell 'design_1_i/axi_mem_3'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_lane_0_0/design_1_lane_0_0.dcp' for cell 'design_1_i/lane_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_lane_1_0/design_1_lane_1_0.dcp' for cell 'design_1_i/lane_1'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_lane_2_0/design_1_lane_2_0.dcp' for cell 'design_1_i/lane_2'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_lane_3_0/design_1_lane_3_0.dcp' for cell 'design_1_i/lane_3'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.dcp' for cell 'design_1_i/processing_system7_0'
+INFO: [Project 1-454] Reading design checkpoint 'd:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0.dcp' for cell 'design_1_i/rst_ps7_0_100M'
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1262.500 ; gain = 12.797
+INFO: [Netlist 29-17] Analyzing 2049 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2024.1
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0.xdc] for cell 'design_1_i/processing_system7_0/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_board.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0_board.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_rst_ps7_0_100M_0/design_1_rst_ps7_0_100M_0.xdc] for cell 'design_1_i/rst_ps7_0_100M/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_1/bd_d428_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_ctrl/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_1/bd_d428_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_ctrl/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_1/bd_d428_psr_aclk_0.xdc] for cell 'design_1_i/axi_ctrl/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_1/bd_d428_psr_aclk_0.xdc] for cell 'design_1_i/axi_ctrl/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_ar_node/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:55]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:59]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:70]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:85]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:88]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:91]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:94]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:97]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:100]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:104]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:107]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:110]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:113]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:116]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:122]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:125]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:128]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:131]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:134]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:137]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:140]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:143]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:146]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:149]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:152]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:155]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:158]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:161]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:164]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:167]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:171]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:174]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:178]
+WARNING: [Vivado_Tcl 4-935] Waiver ID 'CDC-1' is a duplicate and will not be added again. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:181]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc:184]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_12/bd_d428_arni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_r_node/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:55]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:59]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:70]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:85]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:88]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:91]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:94]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:97]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:100]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:104]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:107]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:110]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:113]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:116]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:122]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:125]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:128]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:131]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:134]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:137]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:140]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:143]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:146]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:149]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:152]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:155]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:158]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:161]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:164]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:167]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:171]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:174]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:178]
+WARNING: [Vivado_Tcl 4-935] Waiver ID 'CDC-1' is a duplicate and will not be added again. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:181]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc:184]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_13/bd_d428_rni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_aw_node/inst'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:49]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:55]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:59]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:66]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:70]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:82]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:85]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-4' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:88]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:91]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:94]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:97]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-2' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:100]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:104]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:107]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:110]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:113]
+INFO: [Common 17-14] Message 'Vivado 12-180' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:116]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:116]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:122]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:125]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:128]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-13' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:131]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:134]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-10' -to list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:137]
+INFO: [Common 17-14] Message 'Vivado_Tcl 4-921' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:137]
+WARNING: [Vivado_Tcl 4-935] Waiver ID 'CDC-1' is a duplicate and will not be added again. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc:181]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_14/bd_d428_awni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_15/bd_d428_wni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_w_node/inst'
+WARNING: [Vivado_Tcl 4-935] Waiver ID 'CDC-1' is a duplicate and will not be added again. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_15/bd_d428_wni_0_clocks.xdc:181]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_15/bd_d428_wni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_16/bd_d428_bni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_b_node/inst'
+WARNING: [Vivado_Tcl 4-935] Waiver ID 'CDC-1' is a duplicate and will not be added again. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_16/bd_d428_bni_0_clocks.xdc:181]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_16/bd_d428_bni_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/switchboards/i_nodes/i_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_21/bd_d428_sarn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_21/bd_d428_sarn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_22/bd_d428_srn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_22/bd_d428_srn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_23/bd_d428_sawn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_23/bd_d428_sawn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_24/bd_d428_swn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_24/bd_d428_swn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_25/bd_d428_sbn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_25/bd_d428_sbn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/s00_nodes/s00_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_27/bd_d428_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_27/bd_d428_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_28/bd_d428_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_28/bd_d428_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_29/bd_d428_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_29/bd_d428_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_30/bd_d428_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_30/bd_d428_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_31/bd_d428_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_31/bd_d428_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m00_nodes/m00_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_34/bd_d428_m01arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_34/bd_d428_m01arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_35/bd_d428_m01rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_35/bd_d428_m01rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_36/bd_d428_m01awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_36/bd_d428_m01awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_37/bd_d428_m01wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_37/bd_d428_m01wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_38/bd_d428_m01bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_38/bd_d428_m01bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m01_nodes/m01_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_41/bd_d428_m02arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_41/bd_d428_m02arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_42/bd_d428_m02rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_42/bd_d428_m02rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_43/bd_d428_m02awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_43/bd_d428_m02awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_44/bd_d428_m02wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_44/bd_d428_m02wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_45/bd_d428_m02bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_45/bd_d428_m02bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m02_nodes/m02_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_48/bd_d428_m03arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_48/bd_d428_m03arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_49/bd_d428_m03rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_49/bd_d428_m03rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_50/bd_d428_m03awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_50/bd_d428_m03awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_51/bd_d428_m03wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_51/bd_d428_m03wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_52/bd_d428_m03bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_52/bd_d428_m03bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m03_nodes/m03_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_55/bd_d428_m04arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_55/bd_d428_m04arn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_56/bd_d428_m04rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_56/bd_d428_m04rn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_57/bd_d428_m04awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_57/bd_d428_m04awn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_58/bd_d428_m04wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_58/bd_d428_m04wn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_59/bd_d428_m04bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/bd_0/ip/ip_59/bd_d428_m04bn_0_clocks.xdc] for cell 'design_1_i/axi_ctrl/inst/m04_nodes/m04_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/smartconnect.xdc] for cell 'design_1_i/axi_ctrl/inst'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/smartconnect.xdc:10]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_ctrl_0/smartconnect.xdc] for cell 'design_1_i/axi_ctrl/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_gpio_0_0/design_1_axi_gpio_0_0_board.xdc] for cell 'design_1_i/axi_gpio_0/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_gpio_0_0/design_1_axi_gpio_0_0_board.xdc] for cell 'design_1_i/axi_gpio_0/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_gpio_0_0/design_1_axi_gpio_0_0.xdc] for cell 'design_1_i/axi_gpio_0/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_gpio_0_0/design_1_axi_gpio_0_0.xdc] for cell 'design_1_i/axi_gpio_0/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.xdc] for cell 'design_1_i/axi_dma_0/U0'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.xdc:61]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.xdc] for cell 'design_1_i/axi_dma_0/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_1/bd_e0bf_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_mem_0/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_1/bd_e0bf_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_mem_0/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_1/bd_e0bf_psr_aclk_0.xdc] for cell 'design_1_i/axi_mem_0/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_1/bd_e0bf_psr_aclk_0.xdc] for cell 'design_1_i/axi_mem_0/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_11/bd_e0bf_sarn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s00_nodes/s00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_11/bd_e0bf_sarn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s00_nodes/s00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_12/bd_e0bf_srn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s00_nodes/s00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_12/bd_e0bf_srn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s00_nodes/s00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_17/bd_e0bf_sawn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s01_nodes/s01_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_17/bd_e0bf_sawn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s01_nodes/s01_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_18/bd_e0bf_swn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s01_nodes/s01_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_18/bd_e0bf_swn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s01_nodes/s01_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_19/bd_e0bf_sbn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s01_nodes/s01_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_19/bd_e0bf_sbn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/s01_nodes/s01_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_21/bd_e0bf_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_21/bd_e0bf_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_22/bd_e0bf_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_22/bd_e0bf_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_23/bd_e0bf_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_23/bd_e0bf_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_24/bd_e0bf_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_24/bd_e0bf_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_25/bd_e0bf_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/bd_0/ip/ip_25/bd_e0bf_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_mem_0/inst/m00_nodes/m00_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/smartconnect.xdc] for cell 'design_1_i/axi_mem_0/inst'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/smartconnect.xdc:1]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_0_0/smartconnect.xdc] for cell 'design_1_i/axi_mem_0/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_1_0/design_1_axi_dma_1_0.xdc] for cell 'design_1_i/axi_dma_1/U0'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_1_0/design_1_axi_dma_1_0.xdc:61]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_1_0/design_1_axi_dma_1_0.xdc] for cell 'design_1_i/axi_dma_1/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_1/bd_20ee_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_mem_1/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_1/bd_20ee_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_mem_1/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_1/bd_20ee_psr_aclk_0.xdc] for cell 'design_1_i/axi_mem_1/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_1/bd_20ee_psr_aclk_0.xdc] for cell 'design_1_i/axi_mem_1/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_11/bd_20ee_sarn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s00_nodes/s00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_11/bd_20ee_sarn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s00_nodes/s00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_12/bd_20ee_srn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s00_nodes/s00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_12/bd_20ee_srn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s00_nodes/s00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_17/bd_20ee_sawn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s01_nodes/s01_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_17/bd_20ee_sawn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s01_nodes/s01_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_18/bd_20ee_swn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s01_nodes/s01_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_18/bd_20ee_swn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s01_nodes/s01_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_19/bd_20ee_sbn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s01_nodes/s01_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_19/bd_20ee_sbn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/s01_nodes/s01_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_21/bd_20ee_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_21/bd_20ee_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_22/bd_20ee_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_22/bd_20ee_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_23/bd_20ee_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_23/bd_20ee_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_24/bd_20ee_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_24/bd_20ee_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_25/bd_20ee_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/bd_0/ip/ip_25/bd_20ee_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_mem_1/inst/m00_nodes/m00_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/smartconnect.xdc] for cell 'design_1_i/axi_mem_1/inst'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/smartconnect.xdc:1]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_1_0/smartconnect.xdc] for cell 'design_1_i/axi_mem_1/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_2_0/design_1_axi_dma_2_0.xdc] for cell 'design_1_i/axi_dma_2/U0'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_2_0/design_1_axi_dma_2_0.xdc:61]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_2_0/design_1_axi_dma_2_0.xdc] for cell 'design_1_i/axi_dma_2/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_1/bd_201e_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_mem_2/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_1/bd_201e_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_mem_2/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_1/bd_201e_psr_aclk_0.xdc] for cell 'design_1_i/axi_mem_2/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_1/bd_201e_psr_aclk_0.xdc] for cell 'design_1_i/axi_mem_2/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_11/bd_201e_sarn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s00_nodes/s00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_11/bd_201e_sarn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s00_nodes/s00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_12/bd_201e_srn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s00_nodes/s00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_12/bd_201e_srn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s00_nodes/s00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_17/bd_201e_sawn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s01_nodes/s01_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_17/bd_201e_sawn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s01_nodes/s01_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_18/bd_201e_swn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s01_nodes/s01_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_18/bd_201e_swn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s01_nodes/s01_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_19/bd_201e_sbn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s01_nodes/s01_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_19/bd_201e_sbn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/s01_nodes/s01_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_21/bd_201e_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_21/bd_201e_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_22/bd_201e_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_22/bd_201e_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_23/bd_201e_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_23/bd_201e_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_24/bd_201e_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_24/bd_201e_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_25/bd_201e_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/bd_0/ip/ip_25/bd_201e_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_mem_2/inst/m00_nodes/m00_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/smartconnect.xdc] for cell 'design_1_i/axi_mem_2/inst'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/smartconnect.xdc:1]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_2_0/smartconnect.xdc] for cell 'design_1_i/axi_mem_2/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_3_0/design_1_axi_dma_3_0.xdc] for cell 'design_1_i/axi_dma_3/U0'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_3_0/design_1_axi_dma_3_0.xdc:61]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_3_0/design_1_axi_dma_3_0.xdc] for cell 'design_1_i/axi_dma_3/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_1/bd_e04f_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_mem_3/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_1/bd_e04f_psr_aclk_0_board.xdc] for cell 'design_1_i/axi_mem_3/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_1/bd_e04f_psr_aclk_0.xdc] for cell 'design_1_i/axi_mem_3/inst/clk_map/psr_aclk/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_1/bd_e04f_psr_aclk_0.xdc] for cell 'design_1_i/axi_mem_3/inst/clk_map/psr_aclk/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_11/bd_e04f_sarn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s00_nodes/s00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_11/bd_e04f_sarn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s00_nodes/s00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_12/bd_e04f_srn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s00_nodes/s00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_12/bd_e04f_srn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s00_nodes/s00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_17/bd_e04f_sawn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s01_nodes/s01_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_17/bd_e04f_sawn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s01_nodes/s01_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_18/bd_e04f_swn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s01_nodes/s01_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_18/bd_e04f_swn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s01_nodes/s01_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_19/bd_e04f_sbn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s01_nodes/s01_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_19/bd_e04f_sbn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/s01_nodes/s01_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_21/bd_e04f_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_ar_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_21/bd_e04f_m00arn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_ar_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_22/bd_e04f_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_r_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_22/bd_e04f_m00rn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_r_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_23/bd_e04f_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_aw_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_23/bd_e04f_m00awn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_aw_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_24/bd_e04f_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_w_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_24/bd_e04f_m00wn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_w_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_25/bd_e04f_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_b_node/inst'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/bd_0/ip/ip_25/bd_e04f_m00bn_0_clocks.xdc] for cell 'design_1_i/axi_mem_3/inst/m00_nodes/m00_b_node/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/smartconnect.xdc] for cell 'design_1_i/axi_mem_3/inst'
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/smartconnect.xdc:1]
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/smartconnect.xdc] for cell 'design_1_i/axi_mem_3/inst'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0_clocks.xdc] for cell 'design_1_i/axi_dma_0/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0_clocks.xdc] for cell 'design_1_i/axi_dma_0/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_1_0/design_1_axi_dma_1_0_clocks.xdc] for cell 'design_1_i/axi_dma_1/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_1_0/design_1_axi_dma_1_0_clocks.xdc] for cell 'design_1_i/axi_dma_1/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_2_0/design_1_axi_dma_2_0_clocks.xdc] for cell 'design_1_i/axi_dma_2/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_2_0/design_1_axi_dma_2_0_clocks.xdc] for cell 'design_1_i/axi_dma_2/U0'
+Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_3_0/design_1_axi_dma_3_0_clocks.xdc] for cell 'design_1_i/axi_dma_3/U0'
+Finished Parsing XDC File [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_dma_3_0/design_1_axi_dma_3_0_clocks.xdc] for cell 'design_1_i/axi_dma_3/U0'
+INFO: [Project 1-1714] 254 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Project 1-1687] 3421 scoped IP constraints or related sub-commands were skipped due to synthesis logic optimizations usually triggered by constant connectivity or unconnected output pins. To review the skipped constraints and messages, run the command 'set_param netlist.IPMsgFiltering false' before opening the design.
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.035 . Memory (MB): peak = 2193.562 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 472 instances were transformed.
+  RAM16X1D => RAM32X1D (RAMD32(x2)): 4 instances
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 444 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 24 instances
+
+31 Infos, 114 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:50 ; elapsed = 00:01:05 . Memory (MB): peak = 2193.562 ; gain = 1575.348
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 2193.562 ; gain = 0.000
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: e6c31cbf
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2193.562 ; gain = 0.000
+
+Starting Logic Optimization Task
+
+Phase 1 Initialization
+
+Phase 1.1 Core Generation And Design Setup
+Phase 1.1 Core Generation And Design Setup | Checksum: e6c31cbf
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.014 . Memory (MB): peak = 2563.379 ; gain = 0.000
+
+Phase 1.2 Setup Constraints And Sort Netlist
+Phase 1.2 Setup Constraints And Sort Netlist | Checksum: e6c31cbf
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.052 . Memory (MB): peak = 2563.379 ; gain = 0.000
+Phase 1 Initialization | Checksum: e6c31cbf
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.058 . Memory (MB): peak = 2563.379 ; gain = 0.000
+
+Phase 2 Timer Update And Timing Data Collection
+
+Phase 2.1 Timer Update
+Phase 2.1 Timer Update | Checksum: e6c31cbf
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2612.766 ; gain = 49.387
+
+Phase 2.2 Timing Data Collection
+Phase 2.2 Timing Data Collection | Checksum: e6c31cbf
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2612.766 ; gain = 49.387
+Phase 2 Timer Update And Timing Data Collection | Checksum: e6c31cbf
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2612.766 ; gain = 49.387
+
+Phase 3 Retarget
+INFO: [Opt 31-1834] Total Chains To Be Transformed Were: 0 AND Number of Transformed insts Created are: 0
+INFO: [Opt 31-1566] Pulled 22 inverters resulting in an inversion of 347 pins
+INFO: [Opt 31-138] Pushed 61 inverter(s) to 353 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 3 Retarget | Checksum: 17db93875
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 2612.766 ; gain = 49.387
+Retarget | Checksum: 17db93875
+INFO: [Opt 31-389] Phase Retarget created 208 cells and removed 484 cells
+INFO: [Opt 31-1021] In phase Retarget, 300 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 Constant propagation
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 3 load pin(s).
+Phase 4 Constant propagation | Checksum: 1a26f5f50
+
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2612.766 ; gain = 49.387
+Constant propagation | Checksum: 1a26f5f50
+INFO: [Opt 31-389] Phase Constant propagation created 130 cells and removed 1169 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 300 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 5 Sweep
+Phase 5 Sweep | Checksum: 1607ba6e0
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2612.766 ; gain = 49.387
+Sweep | Checksum: 1607ba6e0
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 782 cells
+INFO: [Opt 31-1021] In phase Sweep, 379 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 6 BUFG optimization
+Phase 6 BUFG optimization | Checksum: 1607ba6e0
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2612.766 ; gain = 49.387
+BUFG optimization | Checksum: 1607ba6e0
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 7 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 7 Shift Register Optimization | Checksum: 1607ba6e0
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 2612.766 ; gain = 49.387
+Shift Register Optimization | Checksum: 1607ba6e0
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 8 Post Processing Netlist
+INFO: [Opt 31-1566] Pulled 4 inverters resulting in an inversion of 4 pins
+Phase 8 Post Processing Netlist | Checksum: 1825fb447
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 2612.766 ; gain = 49.387
+Post Processing Netlist | Checksum: 1825fb447
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 4 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 330 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 9 Finalization
+
+Phase 9.1 Finalizing Design Cores and Updating Shapes
+Phase 9.1 Finalizing Design Cores and Updating Shapes | Checksum: 1437a36c0
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2612.766 ; gain = 49.387
+
+Phase 9.2 Verifying Netlist Connectivity
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.071 . Memory (MB): peak = 2612.766 ; gain = 0.000
+Phase 9.2 Verifying Netlist Connectivity | Checksum: 1437a36c0
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2612.766 ; gain = 49.387
+Phase 9 Finalization | Checksum: 1437a36c0
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2612.766 ; gain = 49.387
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |             208  |             484  |                                            300  |
+|  Constant propagation         |             130  |            1169  |                                            300  |
+|  Sweep                        |               0  |             782  |                                            379  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               4  |                                            330  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+Ending Logic Optimization Task | Checksum: 1437a36c0
+
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 2612.766 ; gain = 49.387
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 40 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
+Number of BRAM Ports augmented: 24 newly gated: 0 Total Ports: 80
+Ending PowerOpt Patch Enables Task | Checksum: af8ea72b
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.225 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Ending Power Optimization Task | Checksum: af8ea72b
+
+Time (s): cpu = 00:00:22 ; elapsed = 00:00:13 . Memory (MB): peak = 2989.828 ; gain = 377.062
+
+Starting Final Cleanup Task
+
+Starting Logic Optimization Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Logic Optimization Task | Checksum: 180c7664c
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Ending Final Cleanup Task | Checksum: 180c7664c
+
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:06 . Memory (MB): peak = 2989.828 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: 180c7664c
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 2989.828 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+61 Infos, 114 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:47 ; elapsed = 00:00:34 . Memory (MB): peak = 2989.828 ; gain = 796.266
+INFO: [Vivado 12-24828] Executing command : report_drc -file design_1_wrapper_drc_opted.rpt -pb design_1_wrapper_drc_opted.pb -rpx design_1_wrapper_drc_opted.rpx
+Command: report_drc -file design_1_wrapper_drc_opted.rpt -pb design_1_wrapper_drc_opted.pb -rpx design_1_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/impl_1/design_1_wrapper_drc_opted.rpt.
+report_drc completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Wrote PlaceDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.019 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Wrote PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.133 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Writing XDEF routing special nets.
+Wrote RouteStorage: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.143 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Wrote Netlist Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Wrote Device Cache: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Write Physdb Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.195 . Memory (MB): peak = 2989.828 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/impl_1/design_1_wrapper_opt.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:14 ; elapsed = 00:00:10 . Memory (MB): peak = 2989.828 ; gain = 0.000
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-83] Releasing license: Implementation
+INFO: [DRC 23-27] Running DRC with 2 threads

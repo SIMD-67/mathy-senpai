@@ -1,0 +1,453 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Wed Nov 18 14:19:35 2026
+# Process ID: 27600
+# Current directory: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_lane_2_0_synth_1
+# Command line: vivado.exe -log design_1_lane_2_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_lane_2_0.tcl
+# Log file: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_lane_2_0_synth_1/design_1_lane_2_0.vds
+# Journal file: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_lane_2_0_synth_1\vivado.jou
+# Running On        :PC-Remi
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :26300
+# Processor Detail  :13th Gen Intel(R) Core(TM) i7-1360P
+# CPU Frequency     :2611 MHz
+# CPU Physical cores:12
+# CPU Logical cores :16
+# Host memory       :16870 MB
+# Swap memory       :14495 MB
+# Total Virtual     :31365 MB
+# Available Virtual :3821 MB
+#-----------------------------------------------------------
+source design_1_lane_2_0.tcl -notrace
+create_project: Time (s): cpu = 00:00:16 ; elapsed = 00:00:20 . Memory (MB): peak = 513.805 ; gain = 201.504
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2024.1/data/ip'.
+WARNING: [IP_Flow 19-4995] The host OS only allows 260 characters in a normal path. The IP cache path is more than 80 characters. If you experience issues with IP caching, please consider changing the IP cache to a location with a shorter path. Alternately consider using the OS subst command to map part of the path to a drive letter. 
+Current IP cache path is d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.cache/ip 
+Command: synth_design -top design_1_lane_2_0 -part xc7z020clg400-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Device 21-9227] Part: xc7z020clg400-1 does not have CEAM library.
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 22032
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1401.336 ; gain = 446.203
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'design_1_lane_2_0' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_lane_2_0/synth/design_1_lane_2_0.vhd:73]
+	Parameter LANE bound to: 2 - type: integer 
+	Parameter MAX_WIDTH bound to: 2048 - type: integer 
+INFO: [Synth 8-3491] module 'filter_lane' declared at 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/filter_lane.vhd:24' bound to instance 'U0' of component 'filter_lane' [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_lane_2_0/synth/design_1_lane_2_0.vhd:121]
+INFO: [Synth 8-638] synthesizing module 'filter_lane' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/filter_lane.vhd:50]
+INFO: [Synth 8-638] synthesizing module 'medianfilter' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/medianfilter.vhd:46]
+INFO: [Synth 8-638] synthesizing module 'window3x3' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/window3x3.vhd:59]
+INFO: [Synth 8-256] done synthesizing module 'window3x3' (0#1) [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/window3x3.vhd:59]
+INFO: [Synth 8-638] synthesizing module 'medianfiltering' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/medianfiltering.vhd:14]
+INFO: [Synth 8-638] synthesizing module 'mediansorting' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/mediansorting.vhd:20]
+INFO: [Synth 8-256] done synthesizing module 'mediansorting' (0#1) [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/mediansorting.vhd:20]
+INFO: [Synth 8-256] done synthesizing module 'medianfiltering' (0#1) [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/medianfiltering.vhd:14]
+INFO: [Synth 8-256] done synthesizing module 'medianfilter' (0#1) [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/medianfilter.vhd:46]
+INFO: [Synth 8-638] synthesizing module 'lumasharpen' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/lumasharpen.vhd:79]
+INFO: [Synth 8-638] synthesizing module 'window3x3__parameterized0' [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/window3x3.vhd:59]
+INFO: [Synth 8-256] done synthesizing module 'window3x3__parameterized0' (0#1) [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/window3x3.vhd:59]
+INFO: [Synth 8-256] done synthesizing module 'lumasharpen' (0#1) [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/lumasharpen.vhd:79]
+INFO: [Synth 8-256] done synthesizing module 'filter_lane' (0#1) [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/filter_lane.vhd:50]
+INFO: [Synth 8-256] done synthesizing module 'design_1_lane_2_0' (0#1) [d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_lane_2_0/synth/design_1_lane_2_0.vhd:73]
+WARNING: [Synth 8-7129] Port s_axis_tdata[31] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[30] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[29] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[28] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[27] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[26] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[25] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[24] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[31] in module medianfilter is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[30] in module medianfilter is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[29] in module medianfilter is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[28] in module medianfilter is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[27] in module medianfilter is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[26] in module medianfilter is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[25] in module medianfilter is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[24] in module medianfilter is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[31] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[30] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[29] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[28] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[27] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[26] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[25] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[24] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[23] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[21] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[20] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[19] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[17] in module filter_lane is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[16] in module filter_lane is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1535.480 ; gain = 580.348
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1535.480 ; gain = 580.348
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1535.480 ; gain = 580.348
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.047 . Memory (MB): peak = 1535.480 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1548.742 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.153 . Memory (MB): peak = 1567.957 ; gain = 19.215
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:24 ; elapsed = 00:00:26 . Memory (MB): peak = 1567.957 ; gain = 612.824
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:24 ; elapsed = 00:00:26 . Memory (MB): peak = 1567.957 ; gain = 612.824
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:24 ; elapsed = 00:00:26 . Memory (MB): peak = 1567.957 ; gain = 612.824
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:26 ; elapsed = 00:00:28 . Memory (MB): peak = 1567.957 ; gain = 612.824
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   26 Bit       Adders := 5     
+	   3 Input   22 Bit       Adders := 1     
+	   2 Input   21 Bit       Adders := 1     
+	   4 Input   18 Bit       Adders := 2     
+	   2 Input   17 Bit       Adders := 1     
+	   2 Input   13 Bit       Adders := 4     
+	   2 Input   12 Bit       Adders := 4     
+	   2 Input   11 Bit       Adders := 4     
++---Registers : 
+	              360 Bit    Registers := 1     
+	              216 Bit    Registers := 1     
+	               48 Bit    Registers := 1     
+	               40 Bit    Registers := 12    
+	               32 Bit    Registers := 1     
+	               26 Bit    Registers := 1     
+	               24 Bit    Registers := 15    
+	               22 Bit    Registers := 2     
+	               18 Bit    Registers := 2     
+	               17 Bit    Registers := 1     
+	               16 Bit    Registers := 1     
+	               12 Bit    Registers := 4     
+	               11 Bit    Registers := 4     
+	                8 Bit    Registers := 63    
+	                1 Bit    Registers := 63    
++---RAMs : 
+	              80K Bit	(2048 X 40 bit)          RAMs := 2     
+	              48K Bit	(2048 X 24 bit)          RAMs := 2     
++---Muxes : 
+	   2 Input   40 Bit        Muxes := 12    
+	   4 Input   26 Bit        Muxes := 1     
+	   2 Input   26 Bit        Muxes := 2     
+	   2 Input   24 Bit        Muxes := 12    
+	   3 Input   21 Bit        Muxes := 1     
+	   3 Input   20 Bit        Muxes := 1     
+	   3 Input   19 Bit        Muxes := 2     
+	   3 Input   13 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 160   
+	   2 Input    1 Bit        Muxes := 26    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-6014] Unused sequential element s6_prod_reg was removed.  [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/lumasharpen.vhd:242]
+WARNING: [Synth 8-3936] Found unconnected internal register 's6_prod_reg' and it is trimmed from '48' to '28' bits. [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/lumasharpen.vhd:242]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rgb7_reg' and it is trimmed from '24' to '8' bits. [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/lumasharpen.vhd:255]
+WARNING: [Synth 8-3936] Found unconnected internal register 'rgb6_reg' and it is trimmed from '24' to '8' bits. [D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.srcs/sources_1/new/lumasharpen.vhd:243]
+DSP Report: Generating DSP lim_reg_reg, operation Mode is: (A*(B:0xff))'.
+DSP Report: register lim_reg_reg is absorbed into DSP lim_reg_reg.
+DSP Report: operator lim_reg0 is absorbed into DSP lim_reg_reg.
+DSP Report: Generating DSP g_reg_reg, operation Mode is: (A*B)'.
+DSP Report: register g_reg_reg is absorbed into DSP g_reg_reg.
+DSP Report: operator g_reg0 is absorbed into DSP g_reg_reg.
+DSP Report: Generating DSP s6_prod0, operation Mode is: (D'-A2)*B.
+DSP Report: register s6_prod0 is absorbed into DSP s6_prod0.
+DSP Report: register s6_prod0 is absorbed into DSP s6_prod0.
+DSP Report: register s5_d_reg is absorbed into DSP s6_prod0.
+DSP Report: operator s5_d0 is absorbed into DSP s6_prod0.
+DSP Report: operator s6_prod0 is absorbed into DSP s6_prod0.
+DSP Report: operator s6_prod0 is absorbed into DSP s6_prod0.
+DSP Report: Generating DSP s6_prod_reg, operation Mode is: (PCIN>>17)+(D'-A2)*B.
+DSP Report: register s6_prod_reg is absorbed into DSP s6_prod_reg.
+DSP Report: register s6_prod_reg is absorbed into DSP s6_prod_reg.
+DSP Report: register s6_prod_reg is absorbed into DSP s6_prod_reg.
+DSP Report: register s5_d_reg is absorbed into DSP s6_prod_reg.
+DSP Report: operator s6_prod0 is absorbed into DSP s6_prod_reg.
+DSP Report: operator s6_prod0 is absorbed into DSP s6_prod_reg.
+DSP Report: operator s5_d0 is absorbed into DSP s6_prod_reg.
+WARNING: [Synth 8-7129] Port s_axis_tdata[31] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[30] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[29] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[28] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[27] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[26] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[25] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[24] in module lumasharpen is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[31] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[30] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[29] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[28] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[27] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[26] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[25] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[24] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[23] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[21] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[20] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[19] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[17] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port cfg0[16] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[31] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[30] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[29] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[28] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[27] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[26] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[25] in module design_1_lane_2_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s_axis_tdata[24] in module design_1_lane_2_0 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 1567.957 ; gain = 612.824
+---------------------------------------------------------------------------------
+ Sort Area is  s6_prod0_4 : 0 0 : 3651 4372 : Used 1 time 0
+ Sort Area is  s6_prod0_4 : 0 1 : 721 4372 : Used 1 time 0
+ Sort Area is  g_reg_reg_2 : 0 0 : 1501 1501 : Used 1 time 0
+ Sort Area is  lim_reg_reg_0 : 0 0 : 485 485 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name       | RTL Object                    | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|design_1_lane_2_0 | U0/u_median/u_win/lb2_mem_reg | 2 K x 24(READ_FIRST)   | W |   | 2 K x 24(WRITE_FIRST)  |   | R | Port A and B     | 1      | 1      | 
+|design_1_lane_2_0 | U0/u_median/u_win/lb1_mem_reg | 2 K x 24(READ_FIRST)   | W | R |                        |   |   | Port A           | 1      | 1      | 
+|\U0/u_sharpen     | u_win/lb2_mem_reg             | 2 K x 40(READ_FIRST)   | W |   | 2 K x 40(WRITE_FIRST)  |   | R | Port A and B     | 1      | 2      | 
+|\U0/u_sharpen     | u_win/lb1_mem_reg             | 2 K x 40(READ_FIRST)   | W | R |                        |   |   | Port A           | 1      | 2      | 
++------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping          | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|lumasharpen | (A*(B:0xff))'        | 16     | 8      | -      | -      | 24     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|lumasharpen | (A*B)'               | 16     | 13     | -      | -      | 29     | 0    | 0    | -    | -    | -     | 1    | 0    | 
+|lumasharpen | (D'-A2)*B            | 25     | 18     | -      | 22     | 48     | 1    | 0    | -    | 1    | 1     | 0    | 0    | 
+|lumasharpen | (PCIN>>17)+(D'-A2)*B | 25     | 3      | -      | 22     | 28     | 1    | 0    | -    | 1    | 1     | 0    | 1    | 
++------------+----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:06 ; elapsed = 00:01:09 . Memory (MB): peak = 1567.957 ; gain = 612.824
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:01:06 ; elapsed = 00:01:10 . Memory (MB): peak = 1568.898 ; gain = 613.766
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name       | RTL Object                    | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|design_1_lane_2_0 | U0/u_median/u_win/lb2_mem_reg | 2 K x 24(READ_FIRST)   | W |   | 2 K x 24(WRITE_FIRST)  |   | R | Port A and B     | 1      | 1      | 
+|design_1_lane_2_0 | U0/u_median/u_win/lb1_mem_reg | 2 K x 24(READ_FIRST)   | W | R |                        |   |   | Port A           | 1      | 1      | 
+|\U0/u_sharpen     | u_win/lb2_mem_reg             | 2 K x 40(READ_FIRST)   | W |   | 2 K x 40(WRITE_FIRST)  |   | R | Port A and B     | 1      | 2      | 
+|\U0/u_sharpen     | u_win/lb1_mem_reg             | 2 K x 40(READ_FIRST)   | W | R |                        |   |   | Port A           | 1      | 2      | 
++------------------+-------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+INFO: [Synth 8-7052] The timing for the instance U0/u_median/u_win/lb1_mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/u_median/u_win/lb1_mem_reg_1 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+INFO: [Synth 8-7052] The timing for the instance U0/u_sharpen/u_win/lb1_mem_reg_0 (implemented as a Block RAM) might be sub-optimal as no optional output register could be merged into the ram block. Providing additional output register may help in improving timing.
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:01:08 ; elapsed = 00:01:12 . Memory (MB): peak = 1597.496 ; gain = 642.363
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:01:20 ; elapsed = 00:01:24 . Memory (MB): peak = 1612.293 ; gain = 657.160
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:01:20 ; elapsed = 00:01:24 . Memory (MB): peak = 1612.293 ; gain = 657.160
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:20 ; elapsed = 00:01:24 . Memory (MB): peak = 1612.293 ; gain = 657.160
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:01:20 ; elapsed = 00:01:24 . Memory (MB): peak = 1612.293 ; gain = 657.160
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:01:20 ; elapsed = 00:01:24 . Memory (MB): peak = 1612.293 ; gain = 657.160
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:01:20 ; elapsed = 00:01:24 . Memory (MB): peak = 1612.293 ; gain = 657.160
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Static Shift Register Report:
++------------------+---------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|Module Name       | RTL Name                        | Length | Width | Reset Signal | Pull out first Reg | Pull out last Reg | SRL16E | SRLC32E | 
++------------------+---------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+|design_1_lane_2_0 | U0/u_sharpen/rgb7_reg[7]        | 6      | 8     | NO           | NO                 | YES               | 8      | 0       | 
+|design_1_lane_2_0 | U0/u_sharpen/v0[-1111111104]__0 | 6      | 16    | NO           | NO                 | YES               | 16     | 0       | 
+|design_1_lane_2_0 | U0/u_sharpen/sd7_reg[drop]      | 6      | 2     | YES          | NO                 | YES               | 2      | 0       | 
+|design_1_lane_2_0 | U0/u_sharpen/sd7_reg[v]         | 7      | 1     | YES          | NO                 | YES               | 1      | 0       | 
++------------------+---------------------------------+--------+-------+--------------+--------------------+-------------------+--------+---------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++------------+-----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name | DSP Mapping           | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++------------+-----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|lumasharpen | (A*B)'                | 16     | 8      | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|lumasharpen | (A*B)'                | 16     | 13     | -      | -      | 29     | 0    | 0    | -    | -    | -     | 0    | 1    | 
+|lumasharpen | (D'-A')'*B            | 21     | 17     | -      | 21     | 0      | 1    | 0    | -    | 0    | 1     | 0    | 0    | 
+|lumasharpen | (PCIN>>17+(D'-A)'*B)' | 0      | 2      | -      | 21     | 28     | 0    | 0    | -    | 0    | 1     | 0    | 1    | 
++------------+-----------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |   291|
+|2     |DSP48E1  |     4|
+|5     |LUT1     |    66|
+|6     |LUT2     |   191|
+|7     |LUT3     |   404|
+|8     |LUT4     |   776|
+|9     |LUT5     |   803|
+|10    |LUT6     |   520|
+|11    |RAMB18E1 |     3|
+|14    |RAMB36E1 |     5|
+|17    |SRL16E   |    27|
+|18    |FDRE     |  1481|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:01:21 ; elapsed = 00:01:24 . Memory (MB): peak = 1612.293 ; gain = 657.160
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 35 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:01:07 ; elapsed = 00:01:21 . Memory (MB): peak = 1612.293 ; gain = 624.684
+Synthesis Optimization Complete : Time (s): cpu = 00:01:21 ; elapsed = 00:01:25 . Memory (MB): peak = 1612.293 ; gain = 657.160
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.113 . Memory (MB): peak = 1621.430 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 303 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1625.113 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: c9fbd1e1
+INFO: [Common 17-83] Releasing license: Synthesis
+39 Infos, 66 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:01:32 ; elapsed = 00:01:38 . Memory (MB): peak = 1625.113 ; gain = 1097.691
+INFO: [Coretcl 2-1174] Renamed 29 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 1625.113 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_lane_2_0_synth_1/design_1_lane_2_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_lane_2_0_utilization_synth.rpt -pb design_1_lane_2_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Nov 18 14:21:42 2026...

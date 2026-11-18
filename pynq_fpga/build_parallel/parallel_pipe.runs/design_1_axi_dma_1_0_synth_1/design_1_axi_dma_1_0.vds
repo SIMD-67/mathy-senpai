@@ -1,0 +1,34 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Wed Nov 18 14:17:51 2026
+# Process ID: 11624
+# Current directory: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_axi_dma_1_0_synth_1
+# Command line: vivado.exe -log design_1_axi_dma_1_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_axi_dma_1_0.tcl
+# Log file: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_axi_dma_1_0_synth_1/design_1_axi_dma_1_0.vds
+# Journal file: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_axi_dma_1_0_synth_1\vivado.jou
+# Running On        :PC-Remi
+# Platform          :Windows Server 2016 or Windows 10
+# Operating System  :26300
+# Processor Detail  :13th Gen Intel(R) Core(TM) i7-1360P
+# CPU Frequency     :2611 MHz
+# CPU Physical cores:12
+# CPU Logical cores :16
+# Host memory       :16870 MB
+# Swap memory       :14495 MB
+# Total Virtual     :31365 MB
+# Available Virtual :2940 MB
+#-----------------------------------------------------------
+source design_1_axi_dma_1_0.tcl -notrace
+create_project: Time (s): cpu = 00:00:23 ; elapsed = 00:00:28 . Memory (MB): peak = 515.176 ; gain = 202.348
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_axi_dma_1_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry 44aaccf03b9fad44 to dir: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_axi_dma_1_0_synth_1
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0.dcp to D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_axi_dma_1_0_synth_1/design_1_axi_dma_1_0.dcp.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0_sim_netlist.v to D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_axi_dma_1_0_synth_1/design_1_axi_dma_1_0_sim_netlist.v.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0_sim_netlist.vhdl to D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_axi_dma_1_0_synth_1/design_1_axi_dma_1_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0_stub.v to D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_axi_dma_1_0_synth_1/design_1_axi_dma_1_0_stub.v.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0_stub.vhdl to D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/design_1_axi_dma_1_0_synth_1/design_1_axi_dma_1_0_stub.vhdl.
+INFO: [IP_Flow 19-4838] Using cached IP synthesis design for IP design_1_axi_dma_1_0, cache-ID = 44aaccf03b9fad44.
+INFO: [Common 17-206] Exiting Vivado at Wed Nov 18 14:18:35 2026...
