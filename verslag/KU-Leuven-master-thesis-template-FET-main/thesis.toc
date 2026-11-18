@@ -1,8 +1,0 @@
-\babel@toc {dutch}{}\relax 
-\contentsline {chapter}{\numberline {1}Changes w.r.t. the default template}{1}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Example text}{1}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Template features}{2}{section.1.2}%
-\contentsline {chapter}{\numberline {A}An appendix}{9}{appendix.A}%
-\contentsline {chapter}{\numberline {B}Scientific article describing this thesis}{10}{appendix.B}%
-\contentsline {chapter}{\numberline {C}Poster}{12}{appendix.C}%
-\contentsline {chapter}{\numberline {D}GenAI code of conduct}{13}{appendix.D}%
