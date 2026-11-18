@@ -1,0 +1,139 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[top=2.5cm,bottom=2cm,left=2cm,right=1.5cm,columnsep=5mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{cuted}
+
+\pagestyle{empty}
+\setlength{\parindent}{0.4cm}
+
+% Section styles: 12pt small caps centered; subsections 10pt italic left
+\titleformat{\section}{\centering\normalsize\scshape}{\Roman{section}.\ }{0pt}{}
+\titleformat{\subsection}{\itshape\normalsize}{\Alph{subsection}.\ }{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\captionsetup[table]{font=footnotesize,labelsep=period,justification=centering,textfont=sc}
+\captionsetup[figure]{font=footnotesize,labelsep=period,labelformat=simple,name={Fig.}}
+
+\begin{document}
+
+\twocolumn[
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries Preparing the Camera-Ready Paper for Conference Electronics -- ET2026\par}
+  \vspace{6pt}
+  {\fontsize{14}{17}\selectfont First A. Author, Second B. Author and Third C. Author\par}
+  {\fontsize{12}{15}\selectfont Faculty of Engineering Technology, KU Leuven, Bruges\par}
+\end{center}
+\vspace{6pt}
+]
+
+\begingroup
+\footnotesize
+\noindent\textit{Abstract}\,--- \textbf{These instructions give you basic guidelines for preparing conference Electronics -- ET2026 papers. The recommended text processor must be not older than Microsoft Word 2007. The abstract is a brief (50--80 words) synopsis of the paper. Use up to 5 keywords.}
+
+\medskip
+\noindent\textit{Keywords}\,--- \textbf{component; formatting; style; styling; insert (key words); up to five, in alphabetical order.}
+\endgroup
+
+\begingroup
+\renewcommand{\thefootnote}{}
+\footnotetext{\fontsize{9}{11}\selectfont Department of Electronics, Faculty of Electronic Engineering and Technologies, Technical University of Sofia, 8 Kliment Ohridski blvd., 1000 Sofia, Bulgaria, \{e-mail\_a, e-mail\_b, e-mail\_c\}@tu-sofia.bg}
+\endgroup
+
+\section{Introduction}
+Authors must submit a softcopy version of the paper in MS Word format using the conference site. The length of the papers should be 4--6 pages (8 pages for Invited Papers), including all tables, figures and references.
+
+\subsection{Layout}
+In formatting your A4-size paper (210$\times$297\,mm), set the margins as given in Table~\ref{tab:layout}. Manuscript have to be prepared in two columns separated by 5\,mm.
+
+\begin{table}[ht]
+\caption{Page Layout Description}\label{tab:layout}
+\centering\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Top margin & 2.5\,cm \\
+Bottom margin & 2\,cm \\
+Left margin & 2\,cm \\
+Right margin & 1.5\,cm \\
+Column spacing & 0.5\,cm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Fonts, Sectioning, Figures and Tables}
+Times New Roman 10 point font should be used for normal text. Try to follow the font sizes specified in Table~\ref{tab:fonts}, as best you can. Note: authors' affiliations (institution, address and e-mail) should be given in the bottom of the first column using 9pt font. Please do not write telephone and fax number.
+
+Figures and tables should be one column wide. In some rare cases it is allowed to use two columns wide figures and tables located at the top or at the bottom of the page.
+
+All half-tone illustrations (pictures/photographs) should be clear black and white prints. Figure format *.bmp, pictures/photograph format -- *.jpg.
+
+\begin{figure}[ht]
+\centering
+\fbox{\parbox[c][4cm][c]{0.85\columnwidth}{\centering\footnotesize (Figure placeholder -- replace with\\ \texttt{\textbackslash includegraphics\{your\_figure\}})}}
+\caption{Example of a figure}\label{fig:example}
+\end{figure}
+
+Try to place the figures and tables after their first mention in the text.
+
+\begin{table*}[t]
+\caption{Font Sizes}\label{tab:fonts}
+\centering\footnotesize
+\begin{tabular}{@{}rccl@{}}
+\toprule
+\textbf{Font Size} & \textbf{Bold} & \textbf{Italic} & \textbf{Text} \\
+\midrule
+22 & Yes & & \textbf{Paper title -- Centered} \\
+14 & & & Authors' full names -- Centered, \textbf{Spacing before 6pt} \\
+9 & & & Authors' affiliations \\
+9 & \textsc{Yes} & & \textbf{Abstract and keywords} \\
+10 & & & Main text in two columns \\
+12 \textsc{Small Caps} & & & Sections (\textsc{Introduction, Conclusion, References} etc.) -- centered \\
+10 & & \textsc{Yes} & \textit{Subsection -- Left} \\
+10 \textsc{Small Caps} & & & \textsc{References} \\
+9 & & & Text in the references \\
+9 \textsc{Small Caps} & & & \textsc{Table names -- centered} \\
+9 & & & Table text \\
+9 & & & Figure captions -- centered \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Equations}
+Identify applicable funding agency here. If none, delete this text box.
+
+Equations should be centered and labelled consecutively with equation numbers in parentheses flush with the right margin. The example of equations is Eq.~\ref{eq:1}:
+\begin{equation}\label{eq:1}
+  \frac{du_{out}}{dt} = 2\pi f\,U_{out,m}\cos\omega t
+\end{equation}
+
+\section{Conclusion}
+The instructions for preparing of camera-ready papers for the conference Electronics -- ET2026 are given.
+
+\section*{\centering\normalsize\scshape Acknowledgment}
+The preferred spelling of the word ``acknowledgment'' in America is without an ``e'' after the ``g.'' Avoid the stilted expression ``one of us (R. B. G.) thanks \ldots''. Instead, try ``R. B. G. thanks\ldots''. Put sponsor acknowledgments in the unnumbered footnote on the first page.
+
+\section*{\centering\normalsize\scshape References}
+Unless there are six authors or more give all authors' names; do not use ``et al.''. Papers that have not been published, even if they have been submitted for publication, should be cited as ``unpublished'' \cite{b4}. Papers that have been accepted for publication should be cited as ``in press'' \cite{b5}. Capitalize only the first word in a paper title, except for proper nouns and element symbols.
+
+For papers published in translation journals, please give the English citation first, followed by the original foreign-language citation \cite{b6}.
+
+\begingroup
+\footnotesize
+\begin{thebibliography}{9}
+\bibitem{b1} G. Eason, B. Noble, and I. N. Sneddon, ``On certain integrals of Lipschitz-Hankel type involving products of Bessel functions,'' Phil. Trans. Roy. Soc. London, vol. A247, pp. 529--551, April 1955.
+\bibitem{b2} J. Clerk Maxwell, A Treatise on Electricity and Magnetism, 3rd ed., vol. 2. Oxford: Clarendon, 1892, pp.~68--73.
+\bibitem{b3} I. S. Jacobs and C. P. Bean, ``Fine particles, thin films and exchange anisotropy,'' in Magnetism, vol. III, G. T. Rado and H. Suhl, Eds. New York: Academic, 1963, pp. 271--350.
+\bibitem{b4} K. Elissa, ``Title of paper if known,'' unpublished.
+\bibitem{b5} R. Nicole, ``Title of paper with only first word capitalized,'' J. Name Stand. Abbrev., in press.
+\bibitem{b6} Y. Yorozu, M. Hirano, K. Oka, and Y. Tagawa, ``Electron spectroscopy studies on magneto-optical media and plastic substrate interface,'' IEEE Transl. J. Magn. Japan, vol. 2, pp. 740--741, August 1987 [Digests 9th Annual Conf. Magnetics Japan, p. 301, 1982].
+\bibitem{b7} M. Young, The Technical Writer's Handbook. Mill Valley, CA: University Science, 1989.
+\end{thebibliography}
+\endgroup
+
+\end{document}
