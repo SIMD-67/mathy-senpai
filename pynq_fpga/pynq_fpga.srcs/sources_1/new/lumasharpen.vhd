@@ -39,7 +39,7 @@
 --   luma       Q8.8   = 54*R + 183*G + 19*B   (BT.709, coefficients sum to 256)
 --   cfg_strength Q4.12 (0.65 -> 0x0A66)
 --   cfg_clamp    Q0.16 (0.035 -> 0x08F6)       fraction of full scale
--- Latency: 9 clocks + cfg_width + 1 pixels (the line-buffer fill).
+-- Latency: 10 clocks + cfg_width + 1 pixels (the line-buffer fill).
 ----------------------------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
@@ -134,7 +134,10 @@ architecture Behavioral of lumasharpen is
     signal rgb3      : std_logic_vector(23 downto 0);   -- centre pixel
 
     ---------------------------------------------------------------- later stages
-    signal sd4, sd5, sd6, sd7 : side_t := SIDE_0;
+    signal sd3b, sd4, sd5, sd6, sd7 : side_t := SIDE_0;
+    signal rgb3b : std_logic_vector(23 downto 0) := (others => '0');
+    -- stage 3b: neighbour partial sums, registered so the adder tree is not one long path into the DSP
+    signal s3_ca, s3_cd, s3_e, s3_c : unsigned(23 downto 0) := (others => '0');
     signal rgb4, rgb5, rgb6, rgb7 : std_logic_vector(23 downto 0) := (others => '0');
     signal s4_s, s4_wc : unsigned(23 downto 0) := (others => '0');
     signal s5_d     : signed(24 downto 0) := (others => '0');
@@ -200,15 +203,22 @@ begin
     begin
         if rising_edge(clk) then
             if resetn = '0' then
-                sd4 <= SIDE_0; sd5 <= SIDE_0; sd6 <= SIDE_0; sd7 <= SIDE_0;
+                sd3b <= SIDE_0; sd4 <= SIDE_0; sd5 <= SIDE_0; sd6 <= SIDE_0; sd7 <= SIDE_0;
                 o_valid <= '0';
                 o_last  <= '0';
             elsif ce = '1' then
+                -- stage 3b: partial sums of the window
+                s3_ca <= ext24(a(0,0)) + ext24(a(0,2)) + ext24(a(2,0)) + ext24(a(2,2));
+                s3_cd <= ext24(a(0,0)) + ext24(a(2,2));
+                s3_e  <= ext24(a(0,1)) + ext24(a(1,0)) + ext24(a(1,2)) + ext24(a(2,1));
+                s3_c  <= ext24(a(1,1));
+                sd3b <= sd3; rgb3b <= rgb3;
+
                 -- stage 4: weighted neighbour sum S and W*centre (W = 18 / 16 / 8)
-                corner_all  := ext24(a(0,0)) + ext24(a(0,2)) + ext24(a(2,0)) + ext24(a(2,2));
-                corner_diag := ext24(a(0,0)) + ext24(a(2,2));
-                edge        := ext24(a(0,1)) + ext24(a(1,0)) + ext24(a(1,2)) + ext24(a(2,1));
-                c           := ext24(a(1,1));
+                corner_all  := s3_ca;
+                corner_diag := s3_cd;
+                edge        := s3_e;
+                c           := s3_c;
                 case cfg_pattern is
                     when "00" =>
                         sv  := corner_diag + shift_left(edge, 1) + shift_left(c, 3);
@@ -222,7 +232,7 @@ begin
                 end case;
                 s4_s  <= sv;
                 s4_wc <= wcv;
-                sd4 <= sd3; rgb4 <= rgb3;
+                sd4 <= sd3b; rgb4 <= rgb3b;
 
                 -- stage 5: D = W*(luma - blur), signed, units of 1/256 level * W
                 s5_d <= signed(resize(s4_wc, 25)) - signed(resize(s4_s, 25));

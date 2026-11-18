@@ -39,7 +39,7 @@ Binnen één lane (`filter_lane.vhd`), alles 1 pixel per klok:
 
 ```
 AXI-Stream in ─► window3x3 ─► 3× mediaan van 9 (R, G, B) ─► window3x3 ─► lumasharpen-rekenwerk ─► AXI-Stream uit
-                 2 lijnbuffers   3 pipelinetrappen           2 lijnbuffers   5 pipelinetrappen
+                 2 lijnbuffers   3 pipelinetrappen           2 lijnbuffers   6 pipelinetrappen
                  └────────── medianfilter.vhd ──────────┘    └──────── lumasharpen.vhd ────────┘
 ```
 
@@ -49,7 +49,7 @@ AXI-Stream in ─► window3x3 ─► 3× mediaan van 9 (R, G, B) ─► window3
 | `mediansorting.vhd`                                 | Sorteert 3 waarden (min, med, max), 1 kloktrap.                                                                                          |
 | `medianfiltering.vhd`                               | Mediaan van 9 uit 7 drie-sorteerders, 3 trappen.                                                                                         |
 | `medianfilter.vhd`                                  | AXI-Stream mediaanfilter: `window3x3` + 3× `medianfiltering`.                                                                            |
-| `lumasharpen.vhd`                                   | AXI-Stream lumasharpen (CeeJay 1.5.0): `window3x3` + 5 rekentrappen.                                                                     |
+| `lumasharpen.vhd`                                   | AXI-Stream lumasharpen (CeeJay 1.5.0): `window3x3` + 6 rekentrappen.                                                                     |
 | `filter_lane.vhd`                                   | Eén lane: decodeert de GPIO-woorden, median → lumasharpen.                                                                               |
 
 ## Waar zit het parallelisme
@@ -94,6 +94,7 @@ rij H └───────────────┘
 | `cfg0` (offset 0x0) | `[11:0]`  | rijbreedte in pixels, 3..2048, **moet gelijk zijn aan het beeld** |
 |                     | `[13:12]` | sharpen-patroon (`01` = normaal, `00` = fast, `11` = pyramid)     |
 |                     | `[14]`    | show-modus: toont alleen wat de sharpen toevoegt                  |
+|                     | `[15]`    | 1 = mediaan overslaan (schone beelden: enkel sharpen)             |
 |                     | `[16+i]`  | lane _i_ heeft halo-rijen boven (niet de bovenste strook)         |
 |                     | `[20+i]`  | lane _i_ heeft halo-rijen onder (niet de onderste strook)         |
 | `cfg1` (offset 0x8) | `[15:0]`  | sterkte, Q4.12 (0,65 → `0x0A66`)                                  |
@@ -106,7 +107,7 @@ De config moet stil staan terwijl er een frame door de lanes loopt.
 
 - Doorvoer per lane: 1 pixel per klok = 100 Mpixel/s. Een 1080p-frame (2,07 Mpixel) duurt dus
   minstens 20,7 ms op één lane en minstens 5,2 ms op vier.
-- Vertraging per lane: ongeveer 2 rijen + 18 klokken (één rij per 3×3-trap).
+- Vertraging per lane: ongeveer 2 rijen + 19 klokken (één rij per 3×3-trap).
 - Verwacht geen volle 4×: vier lanes op volle snelheid vragen samen 1,6 GB/s lezen en 1,6 GB/s
   schrijven, waarschijnlijk meer dan het DDR3-geheugen van het bord aankan. Op kleine beelden (719×380 duurt
   2,7 ms op één lane) weegt de Python-overhead per transfer ook door. Meet het met een groot beeld,

@@ -60,12 +60,12 @@ def sharpen(img, strength=STRENGTH, clamp=CLAMP, pattern=PATTERN):
     return out
 
 
-def lane(rows, halo_top=0, halo_bot=0, **cfg):
+def lane(rows, halo_top=0, halo_bot=0, bypass=0, **cfg):
     """What one filter_lane sends back for the rows it is fed.
 
     Each of the two stages drops its first / last row when the halo flag is set."""
     out = rows
-    for stage in (median, lambda r: sharpen(r, **cfg)):
+    for stage in (lambda r: r if bypass else median(r), lambda r: sharpen(r, **cfg)):
         out = stage(out)
         out = out[1 if halo_top else 0:len(out) - (1 if halo_bot else 0)]
     return out
@@ -80,10 +80,10 @@ def stripes(height, lanes):
             for i in range(lanes)]
 
 
-def parallel(img, lanes, **cfg):
+def parallel(img, lanes, bypass=0, **cfg):
     out = []
     for a, b, top, bot in stripes(len(img), lanes):
-        out += lane(img[a:b], top, bot, **cfg)
+        out += lane(img[a:b], top, bot, bypass, **cfg)
     return out
 
 
@@ -108,6 +108,8 @@ def _selftest():
     rng = random.Random(1)
     flat = [[0x406080] * 9 for _ in range(6)]
     assert sharpen(flat) == flat, "flat image must pass the sharpener untouched"
+    assert sharpen(salt_img := _noisy(rng, 12, 7), strength=0) == salt_img, \
+        "strength 0 must be a pass-through (the driver's median-only mode relies on it)"
     salt = [row[:] for row in flat]
     salt[2][4] = 0xFFFFFF
     assert median(salt) == flat, "median must remove a single hot pixel"
@@ -119,6 +121,7 @@ def _selftest():
         full = lane(img)
         for n in (2, 3, 4):
             assert parallel(img, n) == full, "stripes differ from full frame: %dx%d, %d lanes" % (w, h, n)
+        assert parallel(img, 3, 1) == lane(img, bypass=1) == sharpen(img), "bypass must equal sharpen alone"
     print("golden self-test: OK")
 
 
@@ -131,15 +134,18 @@ def _write_vectors(path):
              (img[4:10], 1, 0),        # bottom stripe -> rows 6..9
              (img[2:7], 1, 1),         # middle stripe that leaves a single row
              (_noisy(rng, 7, 5), 0, 0),    # other width, no reset in between
-             (_noisy(rng, 16, 2), 0, 0)]   # minimum height
+             (_noisy(rng, 16, 2), 0, 0),   # minimum height
+             (img[1:9], 1, 1, 1),          # median bypassed, middle stripe
+             (img, 0, 0, 1)]               # median bypassed, full frame
     full = lane(img)
     assert lane(img[1:9], 1, 1) == full[3:7] and lane(img[2:7], 1, 1) == full[4:5]
     with open(path, "w") as f:
-        for rows, top, bot in cases:
-            out = lane(rows, top, bot)
+        for rows, top, bot, *bp in cases:
+            bp = bp[0] if bp else 0
+            out = lane(rows, top, bot, bp)
             pin = [p for r in rows for p in r]
             pout = [p for r in out for p in r]
-            f.write("%d %d %d %d %d\n" % (len(rows[0]), len(pin), len(pout), top, bot))
+            f.write("%d %d %d %d %d %d\n" % (len(rows[0]), len(pin), len(pout), top, bot, bp))
             f.write("".join("%d\n" % p for p in pin + pout))
     print("wrote %s: %d cases" % (path, len(cases)))
 

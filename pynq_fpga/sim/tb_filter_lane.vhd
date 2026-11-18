@@ -7,7 +7,7 @@
 -- gaps in tvalid / tready, even cases at full speed.  No reset between cases,
 -- the width changes on the fly, like on the board.
 --
--- vectors.dat, per case:  "W NIN NOUT HALO_TOP HALO_BOT", then NIN input words,
+-- vectors.dat, per case:  "W NIN NOUT HALO_TOP HALO_BOT BYPASS", then NIN input words,
 -- then NOUT expected words, one decimal number per line.
 --
 -- Ends with "tb_filter_lane: PASS" or stops with a failure.
@@ -53,6 +53,7 @@ begin
         variable ht, hb         : integer;
         variable ic, oc, idle   : integer;
         variable ncase          : integer := 0;
+        variable bp             : integer;
         variable c0             : std_logic_vector(31 downto 0);
         variable sv             : std_logic;
         variable seed1          : positive := 11;
@@ -66,7 +67,7 @@ begin
 
         while not endfile(f) loop
             readline(f, l);
-            read(l, w); read(l, nin); read(l, nout); read(l, ht); read(l, hb);
+            read(l, w); read(l, nin); read(l, nout); read(l, ht); read(l, hb); read(l, bp);
             for i in 0 to nin - 1  loop readline(f, l); read(l, inp(i));  end loop;
             for i in 0 to nout - 1 loop readline(f, l); read(l, expd(i)); end loop;
 
@@ -74,6 +75,7 @@ begin
             c0 := (others => '0');
             c0(11 downto 0)  := std_logic_vector(to_unsigned(w, 12));
             c0(13 downto 12) := "01";
+            if bp = 1 then c0(15) := '1'; end if;
             if ht = 0 then c0(19 downto 16) := "1111"; end if;
             if hb = 0 then c0(23 downto 20) := "1111"; end if;
             c0(16 + LANE) := not c0(16 + LANE);

@@ -27,6 +27,7 @@ entity medianfilter is
         cfg_width     : in  STD_LOGIC_VECTOR(11 downto 0);   -- pixels per row
         cfg_halo_top  : in  STD_LOGIC := '0';   -- drop first output row
         cfg_halo_bot  : in  STD_LOGIC := '0';   -- drop last output row
+        cfg_bypass    : in  STD_LOGIC := '0';   -- '1': pass the centre pixel through (no median)
 
         -- S_AXIS: pixels in
         s_axis_tdata  : in  STD_LOGIC_VECTOR(31 downto 0);
@@ -73,7 +74,9 @@ begin
 
     g_ch : for ch in 0 to 2 generate            -- 0 = R, 1 = G, 2 = B
         g_tap : for k in 0 to 8 generate
-            y_in(ch)(k*8+7 downto k*8) <= taps(k*DW + ch*8 + 7 downto k*DW + ch*8);
+            -- bypass: all 9 inputs = centre (tap 4), so the network returns it with the same latency
+            y_in(ch)(k*8+7 downto k*8) <= taps(k*DW + ch*8 + 7 downto k*DW + ch*8) when cfg_bypass = '0'
+                                     else taps(4*DW + ch*8 + 7 downto 4*DW + ch*8);
         end generate;
         u_med : entity work.medianfiltering
             port map (clk => clk, ce => ce, y_in => y_in(ch), y_out => med(ch));

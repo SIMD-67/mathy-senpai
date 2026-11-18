@@ -9,7 +9,9 @@ or in a notebook:
 
     from pynq_parallel_pipe import ParallelPipe
     pipe = ParallelPipe()
-    out, seconds = pipe.run(rgb_array, lanes=4)
+    out, seconds = pipe.run(rgb_array, lanes=4)       # median -> sharpen in one pass
+    out, seconds = pipe.median(rgb_array)             # median only
+    out, seconds = pipe.sharpen(rgb_array)            # sharpen only
 
 Needs PYNQ >= 2.6 (DMA transfer with start/nbytes).
 """
@@ -28,8 +30,17 @@ class ParallelPipe:
         self.gpio = self.ol.axi_gpio_0
         self.dmas = [getattr(self.ol, "axi_dma_%d" % i) for i in range(4) if hasattr(self.ol, "axi_dma_%d" % i)]
 
-    def run(self, rgb, lanes=None, strength=0.65, clamp=0.035, pattern=1):
-        """rgb: uint8 array (H, W, 3).  Returns (filtered uint8 (H, W, 3), seconds in the FPGA)."""
+    def median(self, rgb, lanes=None):
+        """Median only.  Strength 0 makes the sharpen stage add nothing, so it passes pixels through."""
+        return self.run(rgb, lanes, strength=0)
+
+    def sharpen(self, rgb, lanes=None, strength=0.65, clamp=0.035, pattern=1):
+        """Lumasharpen only (median bypassed, cfg0[15]: needs the bitstream that has the bypass)."""
+        return self.run(rgb, lanes, strength, clamp, pattern, denoise=False)
+
+    def run(self, rgb, lanes=None, strength=0.65, clamp=0.035, pattern=1, denoise=True):
+        """rgb: uint8 array (H, W, 3).  denoise=False skips the median (clean images, sharpen only).
+        Returns (filtered uint8 (H, W, 3), seconds in the FPGA)."""
         lanes = lanes or len(self.dmas)
         h, w = rgb.shape[:2]
         assert 3 <= w <= MAX_WIDTH, "width must be 3..%d" % MAX_WIDTH
@@ -47,7 +58,7 @@ class ParallelPipe:
         cuts = [h * i // lanes for i in range(lanes + 1)]
         top = [i > 0 for i in range(lanes)]
         bot = [i < lanes - 1 for i in range(lanes)]
-        cfg0 = w | pattern << 12
+        cfg0 = w | pattern << 12 | (not denoise) << 15
         for i in range(lanes):
             cfg0 |= top[i] << (16 + i) | bot[i] << (20 + i)
         # the row length goes to the hardware here: it can no longer disagree with the image

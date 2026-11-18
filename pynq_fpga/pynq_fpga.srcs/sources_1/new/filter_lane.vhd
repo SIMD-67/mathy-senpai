@@ -9,6 +9,7 @@
 --   cfg0 [11:0]   row length in pixels (3 .. MAX_WIDTH), MUST match the image
 --        [13:12]  lumasharpen pattern ("01" = normal)
 --        [14]     lumasharpen show mode
+--        [15]     1 = bypass the median (clean images: sharpen only)
 --        [16+LANE] this lane's stripe has halo rows above it (not the top stripe)
 --        [20+LANE] this lane's stripe has halo rows below it (not the bottom stripe)
 --   cfg1 [15:0]   sharpen strength, Q4.12  (0.65  -> 0x0A66)
@@ -59,6 +60,7 @@ begin
         port map (
             clk => clk, resetn => resetn,
             cfg_width => cfg0(11 downto 0), cfg_halo_top => halo_top, cfg_halo_bot => halo_bot,
+            cfg_bypass => cfg0(15),
             s_axis_tdata => s_axis_tdata, s_axis_tvalid => s_axis_tvalid,
             s_axis_tready => s_axis_tready, s_axis_tlast => s_axis_tlast,
             m_axis_tdata => mid_tdata, m_axis_tvalid => mid_tvalid,
