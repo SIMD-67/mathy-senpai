@@ -3408,11 +3408,11 @@
           "axi_mem_intercon/S01_ACLK",
           "axi_dma_0/m_axi_s2mm_aclk",
           "axi_mem_intercon/S02_ACLK",
-          "lumasharpen_0/clk",
           "processing_system7_0/M_AXI_GP0_ACLK",
           "processing_system7_0/S_AXI_HP0_ACLK",
           "rst_ps7_0_100M/slowest_sync_clk",
-          "medianfilter_0/clk"
+          "medianfilter_0/clk",
+          "lumasharpen_0/clk"
         ]
       },
       "processing_system7_0_FCLK_RESET0_N": {
@@ -3433,8 +3433,8 @@
           "axi_mem_intercon/ARESETN",
           "axi_mem_intercon/S01_ARESETN",
           "axi_mem_intercon/S02_ARESETN",
-          "lumasharpen_0/resetn",
-          "medianfilter_0/resetn"
+          "medianfilter_0/resetn",
+          "lumasharpen_0/resetn"
         ]
       },
       "xlconcat_0_dout": {

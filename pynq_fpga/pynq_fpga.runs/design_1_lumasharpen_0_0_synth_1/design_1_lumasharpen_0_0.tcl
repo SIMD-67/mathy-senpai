@@ -56,7 +56,6 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "design_1_lumasharpen_0_0_synth_1" START { ROLLUP_AUTO }
-set_param chipscope.maxJobs 4
 set_param project.vivado.isBlockSynthRun true
 OPTRACE "Creating in-memory project" START { }
 set_param ips.modRefOverrideMrefDirPath d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/pynq_fpga.gen/sources_1/bd/mref
