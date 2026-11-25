@@ -1,0 +1,125 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{hyperref}
+
+\graphicspath{{./figs/}}
+
+\title{Design of an on-chip (SIMD) coprocessor}
+
+\author{
+\IEEEauthorblockN{Mathias Bequet}
+\IEEEauthorblockA{
+KU Leuven, Bruges Campus\\
+Faculty of Engineering Technology\\
+Bruges, Belgium\\
+}
+\and
+\IEEEauthorblockN{Alb\'eric Simperl}
+\IEEEauthorblockA{
+KU Leuven, Bruges Campus\\
+Faculty of Engineering Technology\\
+Bruges, Belgium\\
+}
+\and
+\IEEEauthorblockN{Remi Wynthein}
+\IEEEauthorblockA{
+KU Leuven, Bruges Campus\\
+Faculty of Engineering Technology\\
+Bruges, Belgium\\
+}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Replace this text with a concise summary of the project. Describe the problem,
+the proposed on-chip SIMD coprocessor, the implementation approach, and the
+main results.
+\end{abstract}
+
+\begin{IEEEkeywords}
+SIMD, FPGA, coprocessor, computer architecture
+\end{IEEEkeywords}
+
+\section{Introduction}
+Replace this paragraph with the motivation and the research context.
+
+This paper presents the design and implementation of an on-chip SIMD
+coprocessor. The remaining sections describe the architecture, implementation,
+experimental setup, and results.
+
+\section{Related Work}
+Summarize the relevant prior work and explain how this project differs.
+
+\section{System Architecture}
+\subsection{Hardware Architecture}
+Describe the processing system, programmable logic, memory interfaces, and
+data flow.
+
+\subsection{SIMD Processing Elements}
+Describe the processing elements, data parallelism, instruction or control
+flow, and resource organization.
+
+\section{Implementation}
+Explain the hardware implementation and the software integration.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{example.jpg}
+\caption{Replace this example figure with a system or architecture figure.}
+\label{fig:architecture}
+\end{figure}
+
+\section{Experimental Setup}
+Describe the FPGA board, toolchain, test vectors, benchmarks, and measurement
+method.
+
+\section{Results}
+Present the measured execution time, throughput, resource usage, correctness,
+and any relevant comparisons.
+
+\begin{table}[!t]
+\caption{Example result table}
+\label{tab:results}
+\centering
+\begin{tabular}{lcc}
+\hline
+Metric & Baseline & SIMD coprocessor \\
+\hline
+Execution time & -- & -- \\
+Throughput & -- & -- \\
+LUT usage & -- & -- \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+Discuss the interpretation of the results, limitations, and possible
+trade-offs.
+
+\section{Conclusion}
+Summarize the main contributions and conclusions. Mention the next steps or
+possible improvements.
+
+\section*{Acknowledgment}
+The authors thank Ing. Sammy Verslype and Leah Zhang for their supervision.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{00}
+
+\bibitem{example}
+Replace this entry with an actual reference, or create a separate \texttt{.bib}
+file and use \texttt{biblatex} or \texttt{bibtex}.
+
+\end{thebibliography}
+
+\end{document}

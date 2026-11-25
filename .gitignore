@@ -1,1 +1,37 @@
-/pynq_fpga/pynq_fpga.cache
+# Vivado: alles wordt opnieuw gebouwd door pynq_fpga/build_parallel.tcl
+pynq_fpga/build_parallel/
+pynq_fpga/*.cache/
+pynq_fpga/*.gen/
+pynq_fpga/*.runs/
+pynq_fpga/*.hw/
+pynq_fpga/*.ip_user_files/
+pynq_fpga/*.sim/
+pynq_fpga/*.xpr
+.Xil/
+*.jou
+*.log
+*.str
+*.dcp
+vivado*.backup.*
+hs_err_pid*
+
+# LaTeX: build-output (de .gitignore in verslag/ dekt de aux-files)
+verslag/**/*.pdf
+!verslag/**/covers/*.pdf
+verslag/**/*.bbl
+verslag/**/*.bcf
+verslag/**/*.run.xml
+
+# Python / editor / OS
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+
+# losse werkbestanden
+plan.txt
+botfd/
+parallel_pipe_build.zip
+Claude outputs/
+NA/
