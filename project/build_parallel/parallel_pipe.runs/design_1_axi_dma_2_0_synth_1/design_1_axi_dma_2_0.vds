@@ -1,0 +1,33 @@
+#-----------------------------------------------------------
+# Vivado v2024.1 (64-bit)
+# SW Build 5076996 on Wed May 22 18:36:09 MDT 2024
+# IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
+# SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
+# Start of session at: Wed Nov 25 17:48:34 2026
+# Process ID: 47491
+# Current directory: /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.runs/design_1_axi_dma_2_0_synth_1
+# Command line: vivado -log design_1_axi_dma_2_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_axi_dma_2_0.tcl
+# Log file: /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.runs/design_1_axi_dma_2_0_synth_1/design_1_axi_dma_2_0.vds
+# Journal file: /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.runs/design_1_axi_dma_2_0_synth_1/vivado.jou
+# Running On        :desktop
+# Platform          :cachyos
+# Operating System  :CachyOS
+# Processor Detail  :11th Gen Intel(R) Core(TM) i9-11900KF @ 3.50GHz
+# CPU Frequency     :3584.306 MHz
+# CPU Physical cores:8
+# CPU Logical cores :16
+# Host memory       :33369 MB
+# Swap memory       :33368 MB
+# Total Virtual     :66738 MB
+# Available Virtual :51155 MB
+#-----------------------------------------------------------
+source design_1_axi_dma_2_0.tcl -notrace
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: design_1_axi_dma_2_0
+INFO: [IP_Flow 19-6922] IPCACHE: Exporting cached entry 44aaccf03b9fad44 to dir: /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.runs/design_1_axi_dma_2_0_synth_1
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0.dcp to /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.runs/design_1_axi_dma_2_0_synth_1/design_1_axi_dma_2_0.dcp.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0_stub.v to /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.runs/design_1_axi_dma_2_0_synth_1/design_1_axi_dma_2_0_stub.v.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0_stub.vhdl to /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.runs/design_1_axi_dma_2_0_synth_1/design_1_axi_dma_2_0_stub.vhdl.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0_sim_netlist.v to /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.runs/design_1_axi_dma_2_0_synth_1/design_1_axi_dma_2_0_sim_netlist.v.
+INFO: [IP_Flow 19-6928] IPCACHE: copied cached file /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.cache/ip/2024.1/4/4/44aaccf03b9fad44/design_1_axi_dma_0_0_sim_netlist.vhdl to /home/alberic/school/mathy-senpai/project/build_parallel/parallel_pipe.runs/design_1_axi_dma_2_0_synth_1/design_1_axi_dma_2_0_sim_netlist.vhdl.
+INFO: [IP_Flow 19-4838] Using cached IP synthesis design for IP design_1_axi_dma_2_0, cache-ID = 44aaccf03b9fad44.
+INFO: [Common 17-206] Exiting Vivado at Wed Nov 25 17:48:40 2026...

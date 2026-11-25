@@ -1,0 +1,65 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.502238",
+   "Default View_TopLeft":"10,-285",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 6 -x 1920 -y 960 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 6 -x 1920 -y 990 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 5 -x 1670 -y 1020 -defaultsOSRD
+preplace inst rst_ps7_0_100M -pg 1 -lvl 1 -x 200 -y 1060 -defaultsOSRD
+preplace inst axi_ctrl -pg 1 -lvl 2 -x 570 -y 790 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 3 -x 950 -y 820 -defaultsOSRD
+preplace inst axi_dma_0 -pg 1 -lvl 3 -x 950 -y 370 -defaultsOSRD
+preplace inst lane_0 -pg 1 -lvl 2 -x 570 -y 350 -defaultsOSRD
+preplace inst axi_mem_0 -pg 1 -lvl 4 -x 1290 -y 340 -defaultsOSRD
+preplace inst axi_dma_1 -pg 1 -lvl 3 -x 950 -y 130 -defaultsOSRD
+preplace inst lane_1 -pg 1 -lvl 2 -x 570 -y 110 -defaultsOSRD
+preplace inst axi_mem_1 -pg 1 -lvl 4 -x 1290 -y 100 -defaultsOSRD
+preplace inst axi_dma_2 -pg 1 -lvl 3 -x 950 -y 610 -defaultsOSRD
+preplace inst lane_2 -pg 1 -lvl 2 -x 570 -y 590 -defaultsOSRD
+preplace inst axi_mem_2 -pg 1 -lvl 4 -x 1290 -y 580 -defaultsOSRD
+preplace inst axi_dma_3 -pg 1 -lvl 3 -x 950 -y 1070 -defaultsOSRD
+preplace inst lane_3 -pg 1 -lvl 2 -x 570 -y 1050 -defaultsOSRD
+preplace inst axi_mem_3 -pg 1 -lvl 4 -x 1290 -y 1040 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 6 20 1200 NJ 1200 NJ 1200 NJ 1200 NJ 1200 1880
+preplace netloc processing_system7_0_FCLK_CLK0 1 0 6 20 960 380 210 760 940 1140 910 1440 840 1890
+preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 1 3 390 230 770 1190 1150
+preplace netloc axi_gpio_0_gpio_io_o 1 1 3 410 910 NJ 910 1130
+preplace netloc axi_gpio_0_gpio2_io_o 1 1 3 400 920 NJ 920 1120
+preplace netloc processing_system7_0_DDR 1 5 1 1900J 960n
+preplace netloc processing_system7_0_FIXED_IO 1 5 1 NJ 990
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 5 420 250 NJ 250 NJ 250 NJ 250 1880
+preplace netloc axi_ctrl_M00_AXI 1 2 1 750 750n
+preplace netloc axi_ctrl_M01_AXI 1 2 1 740 320n
+preplace netloc axi_dma_0_M_AXIS_MM2S 1 1 3 430 490 NJ 490 1120
+preplace netloc lane_0_m_axis 1 2 1 730 340n
+preplace netloc axi_dma_0_M_AXI_MM2S 1 3 1 N 310
+preplace netloc axi_dma_0_M_AXI_S2MM 1 3 1 N 330
+preplace netloc axi_mem_0_M00_AXI 1 4 1 1450 340n
+preplace netloc axi_ctrl_M02_AXI 1 2 1 720 80n
+preplace netloc axi_dma_1_M_AXIS_MM2S 1 1 3 430 10 NJ 10 1120
+preplace netloc lane_1_m_axis 1 2 1 710 100n
+preplace netloc axi_dma_1_M_AXI_MM2S 1 3 1 N 70
+preplace netloc axi_dma_1_M_AXI_S2MM 1 3 1 N 90
+preplace netloc axi_mem_1_M00_AXI 1 4 1 1460 100n
+preplace netloc axi_ctrl_M03_AXI 1 2 1 780 560n
+preplace netloc axi_dma_2_M_AXIS_MM2S 1 1 3 430 690 750J 730 1120
+preplace netloc lane_2_m_axis 1 2 1 750 580n
+preplace netloc axi_dma_2_M_AXI_MM2S 1 3 1 N 550
+preplace netloc axi_dma_2_M_AXI_S2MM 1 3 1 N 570
+preplace netloc axi_mem_2_M00_AXI 1 4 1 1430 580n
+preplace netloc axi_ctrl_M04_AXI 1 2 1 710 830n
+preplace netloc axi_dma_3_M_AXIS_MM2S 1 1 3 430 950 NJ 950 1120
+preplace netloc lane_3_m_axis 1 2 1 780 1040n
+preplace netloc axi_dma_3_M_AXI_MM2S 1 3 1 N 1010
+preplace netloc axi_dma_3_M_AXI_S2MM 1 3 1 N 1030
+preplace netloc axi_mem_3_M00_AXI 1 4 1 N 1040
+levelinfo -pg 1 0 200 570 950 1290 1670 1920
+pagesize -pg 1 -db -bbox -sgen 0 0 2030 1210
+"
+}
+{
+   "da_ps7_cnt":"1"
+}
