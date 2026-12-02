@@ -1,6 +1,6 @@
 -------------------------------------
 | Tool Version : Vivado v.2024.1
-| Date         : Wed Nov 18 14:29:42 2026
+| Date         : Wed Dec  2 14:58:46 2026
 | Host         : PC-Remi
 | Design       : design_1
 | Device       : xc7z020-clg400-1--

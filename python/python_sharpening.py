@@ -26,10 +26,10 @@ def median_luma_sharpen(img, median_kernel=3, sharp_weight=2.5, blur_kernel=21):
     return result
 
 
-image = cv2.imread('img2.png')
+image = cv2.imread('runeeclair.png')
 cv2.imshow('original',image)
 output = median_luma_sharpen(image, median_kernel=3, sharp_weight=1.5, blur_kernel=21)
-cv2.imwrite("", output)
+cv2.imwrite("output.jpg", output)
 cv2.imshow('sharp',output)
 for i in range(100):
     output = median_luma_sharpen(output, median_kernel=3, sharp_weight=1.5, blur_kernel=21)

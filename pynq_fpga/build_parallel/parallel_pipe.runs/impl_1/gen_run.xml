@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="impl_1" LaunchPart="xc7z020clg400-1" LaunchTime="1795007368">
+<GenRun Id="impl_1" LaunchPart="xc7z020clg400-1" LaunchTime="1796219738">
   <File Type="ROUTE-PWR" Name="design_1_wrapper_power_routed.rpt"/>
   <File Type="PA-TCL" Name="design_1_wrapper.tcl"/>
   <File Type="ROUTE-PWR-SUM" Name="design_1_wrapper_power_summary_routed.pb"/>
@@ -148,6 +148,14 @@
   </FileSet>
   <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
     <Filter Type="Utils"/>
+    <File Path="$PSRCDIR/utils_1/imports/synth_1/design_1_wrapper.dcp">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedInSteps" Val="synth_1"/>
+        <Attr Name="AutoDcp" Val="1"/>
+      </FileInfo>
+    </File>
     <Config>
       <Option Name="TopAutoSet" Val="TRUE"/>
     </Config>
@@ -170,16 +178,11 @@
   <BlockFileSet Type="BlockSrcs" Name="design_1_axi_gpio_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_lane_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_processing_system7_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="design_1_axi_dma_0_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="design_1_lane_1_0"/>
+  <BlockFileSet Type="BlockSrcs" Name="design_1_axi_dma_3_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_axi_dma_2_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_lane_3_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_axi_ctrl_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_axi_mem_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_lane_1_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_axi_dma_0_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_axi_dma_3_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_axi_mem_3_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_lane_2_0"/>
   <BlockFileSet Type="BlockSrcs" Name="design_1_axi_dma_1_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_axi_mem_1_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="design_1_axi_mem_2_0"/>
 </GenRun>

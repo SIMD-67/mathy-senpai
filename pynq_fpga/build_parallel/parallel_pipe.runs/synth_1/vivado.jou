@@ -3,8 +3,8 @@
 # SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
 # IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
 # SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-# Start of session at: Wed Nov 18 14:24:05 2026
-# Process ID: 28984
+# Start of session at: Wed Dec  2 14:55:43 2026
+# Process ID: 27048
 # Current directory: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/synth_1
 # Command line: vivado.exe -log design_1_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
 # Log file: D:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.runs/synth_1/design_1_wrapper.vds
@@ -17,8 +17,8 @@
 # CPU Physical cores:12
 # CPU Logical cores :16
 # Host memory       :16870 MB
-# Swap memory       :14495 MB
-# Total Virtual     :31365 MB
-# Available Virtual :8921 MB
+# Swap memory       :11811 MB
+# Total Virtual     :28681 MB
+# Available Virtual :7111 MB
 #-----------------------------------------------------------
 source design_1_wrapper.tcl -notrace

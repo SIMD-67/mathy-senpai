@@ -2,10 +2,10 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
-// Date        : Wed Nov 18 14:20:12 2026
+// Date        : Wed Nov 18 14:20:06 2026
 // Host        : PC-Remi running 64-bit major release  (build 9200)
-// Command     : write_verilog -force -mode synth_stub
-//               d:/Users/Gebruiker/Documents/GitHub/mathy-senpai/pynq_fpga/build_parallel/parallel_pipe.gen/sources_1/bd/design_1/ip/design_1_axi_mem_3_0/design_1_axi_mem_3_0_stub.v
+// Command     : write_verilog -force -mode synth_stub -rename_top design_1_axi_mem_3_0 -prefix
+//               design_1_axi_mem_3_0_ design_1_axi_mem_3_0_stub.v
 // Design      : design_1_axi_mem_3_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xc7z020clg400-1
