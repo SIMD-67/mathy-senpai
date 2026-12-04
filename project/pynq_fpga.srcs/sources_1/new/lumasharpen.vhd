@@ -54,56 +54,63 @@ entity lumasharpen is
         resetn        : in  STD_LOGIC;
 
         -- run-time configuration (static while streaming)
-        cfg_width     : in  STD_LOGIC_VECTOR(11 downto 0);            -- pixels per row
-        cfg_strength  : in  STD_LOGIC_VECTOR(15 downto 0) := x"0A66"; -- 0.65, Q4.12
-        cfg_clamp     : in  STD_LOGIC_VECTOR(15 downto 0) := x"08F6"; -- 0.035, Q0.16
-        cfg_pattern   : in  STD_LOGIC_VECTOR(1 downto 0)  := "01";
-        cfg_show      : in  STD_LOGIC := '0';   -- '1' = visualise sharpening (grey, x4)
-        cfg_halo_top  : in  STD_LOGIC := '0';   -- drop first output row
-        cfg_halo_bot  : in  STD_LOGIC := '0';   -- drop last output row
+        cfg_width : in  STD_LOGIC_VECTOR(11 downto 0); -- p/rij
+        cfg_strength : in  STD_LOGIC_VECTOR(15 downto 0) := x"0A66"; -- default .65
+        cfg_clamp : in  STD_LOGIC_VECTOR(15 downto 0) := x"08F6"; -- "       .035
+        cfg_pattern : in  STD_LOGIC_VECTOR(1 downto 0)  := "01"; -- lume kernel
+        cfg_show : in  STD_LOGIC := '0';
+        cfg_halo_top : in  STD_LOGIC := '0'; -- hlao skip 0
+        cfg_halo_bot : in  STD_LOGIC := '0'; -- "    "    n-1
 
-        -- S_AXIS: pixels in
-        s_axis_tdata  : in  STD_LOGIC_VECTOR(31 downto 0);
+        -- slave
+        s_axis_tdata : in  STD_LOGIC_VECTOR(31 downto 0);
         s_axis_tvalid : in  STD_LOGIC;
         s_axis_tready : out STD_LOGIC;
-        s_axis_tlast  : in  STD_LOGIC;
+        s_axis_tlast : in  STD_LOGIC;
 
-        -- M_AXIS: pixels out
-        m_axis_tdata  : out STD_LOGIC_VECTOR(31 downto 0);
+        -- master
+        m_axis_tdata : out STD_LOGIC_VECTOR(31 downto 0);
         m_axis_tvalid : out STD_LOGIC;
         m_axis_tready : in  STD_LOGIC;
-        m_axis_tlast  : out STD_LOGIC
+        m_axis_tlast : out STD_LOGIC
     );
 end lumasharpen;
 
 architecture Behavioral of lumasharpen is
 
-    type mat_t  is array (0 to 2, 0 to 2) of unsigned(15 downto 0); -- (row, col)
+    type mat_t  is array (0 to 2, 0 to 2) of unsigned(15 downto 0); -- (r,k)
 
+    -- checks per p
     type side_t is record
-        v    : std_logic;   -- pixel valid
-        drop : std_logic;   -- pixel belongs to a halo row, do not send
-        tl   : std_logic;   -- pixel is the last one of the stream
+        v : std_logic; -- valid
+        drop : std_logic; -- halo p
+        tl : std_logic; -- laatste
     end record;
-    constant SIDE_0 : side_t := (v => '0', drop => '0', tl => '0');
+    constant SIDE_0 : side_t := (v => '0', drop => '0', tl => '0'); --leeg 
 
-    ---------------------------------------------------------------- helpers
+
+
+    -- luma pp
     function luma16(px : std_logic_vector(23 downto 0)) return unsigned is
         variable r, g, b : unsigned(15 downto 0);
     begin
-        r := resize(unsigned(px(7 downto 0)),   16);
-        g := resize(unsigned(px(15 downto 8)),  16);
+        r := resize(unsigned(px(7 downto 0)), 16);
+        g := resize(unsigned(px(15 downto 8)), 16);
         b := resize(unsigned(px(23 downto 16)), 16);
-        -- 54+183+19 = 256, max result 255*256 = 65280, so 16 bits never overflow
+        
+        -- 54+183+19 = 256 -> geen overflow
+        --- https://github.com/cyrie/Stormshade/blob/master/reshade-shaders/Shaders/LumaSharpen.fx
         return to_unsigned(54, 8) * r(7 downto 0) +
                to_unsigned(183, 8) * g(7 downto 0) +
                to_unsigned(19, 8) * b(7 downto 0);
     end function;
 
+
+    -- opnieuw overflow
     function sat8(v : signed(25 downto 0)) return std_logic_vector is
         variable t : signed(25 downto 0);
     begin
-        t := shift_right(v, 8);
+        t := shift_right(v, 8); -- /256
         if t < 0 then
             return x"00";
         elsif t > 255 then
@@ -113,57 +120,77 @@ architecture Behavioral of lumasharpen is
         end if;
     end function;
 
+
+
+    -- alles 24 breed -> som ok
     function ext24(x : unsigned(15 downto 0)) return unsigned is
     begin
         return resize(x, 24);
     end function;
 
-    ---------------------------------------------------------------- flow control
-    signal ce        : std_logic;           -- global pipeline enable (output back-pressure)
-    signal o_valid   : std_logic := '0';
-    signal o_last    : std_logic := '0';
-    signal o_data    : std_logic_vector(31 downto 0) := (others => '0');
+    
+    signal ce : std_logic; -- pipe enable
+    --output registers
+    signal o_valid : std_logic := '0';
+    signal o_last : std_logic := '0';
+    signal o_data : std_logic_vector(31 downto 0) := (others => '0');
 
-    ---------------------------------------------------------------- stage 0..3 : window3x3
-    constant DW      : integer := 40;       -- rgb(39:16) & luma(15:0)
-    signal s_in      : std_logic_vector(DW-1 downto 0);
-    signal taps      : std_logic_vector(9*DW-1 downto 0);
-    signal a         : mat_t;               -- edge-clamped luma window
-    signal w_v, w_d, w_l : std_logic;
-    signal sd3       : side_t;
-    signal rgb3      : std_logic_vector(23 downto 0);   -- centre pixel
 
-    ---------------------------------------------------------------- later stages
+
+
+    -- stage 0-3 : window3x3
+    constant DW : integer := 40; --data width= rgb(39:16) & luma(15:0)
+    signal s_in : std_logic_vector(DW-1 downto 0);
+    signal taps : std_logic_vector(9*DW-1 downto 0); -- 9p/w
+    signal a : mat_t; -- 3x3 luma matrix
+    signal w_v, w_d, w_l : std_logic; -- <indow vlaggen
+    signal sd3 : side_t;
+    signal rgb3 : std_logic_vector(23 downto 0); -- centre pixel
+
+
+
+
+    --  later stages
     signal sd3b, sd4, sd5, sd6, sd7 : side_t := SIDE_0;
     signal rgb3b : std_logic_vector(23 downto 0) := (others => '0');
-    -- stage 3b: neighbour partial sums, registered so the adder tree is not one long path into the DSP
+    -- deelsommen 
     signal s3_ca, s3_cd, s3_e, s3_c : unsigned(23 downto 0) := (others => '0');
     signal rgb4, rgb5, rgb6, rgb7 : std_logic_vector(23 downto 0) := (others => '0');
     signal s4_s, s4_wc : unsigned(23 downto 0) := (others => '0');
-    signal s5_d     : signed(24 downto 0) := (others => '0');
-    signal s6_prod  : signed(45 downto 0) := (others => '0');
-    signal s7_d     : signed(25 downto 0) := (others => '0');
+    signal s5_d : signed(24 downto 0) := (others => '0');
+    signal s6_prod : signed(45 downto 0) := (others => '0');
+    signal s7_d : signed(25 downto 0) := (others => '0');
 
-    signal g_reg    : unsigned(19 downto 0) := (others => '0');  -- strength*gain/W, Q2.18
-    signal lim_reg  : unsigned(15 downto 0) := (others => '0');  -- clamp in 1/256 levels
+    signal g_reg : unsigned(19 downto 0) := (others => '0');  -- strength*gain/W, Q2.18
+    signal lim_reg : unsigned(15 downto 0) := (others => '0');  -- clamp in 1/256 levels
 begin
 
-    ---------------------------------------------------------------- flow control
-    ce            <= not (o_valid and not m_axis_tready);
-    m_axis_tdata  <= o_data;
+    ce <= not (o_valid and not m_axis_tready);
+    m_axis_tdata <= o_data;
     m_axis_tvalid <= o_valid;
-    m_axis_tlast  <= o_last;
+    m_axis_tlast <= o_last;
 
-    ---------------------------------------------------------------- stage 0..3 : 3x3 window of rgb & luma
+    -- 3x3 rgb en luma
     s_in <= s_axis_tdata(23 downto 0) & std_logic_vector(luma16(s_axis_tdata(23 downto 0)));
 
     u_win : entity work.window3x3
         generic map (DATA_W => DW, MAX_WIDTH => MAX_WIDTH)
         port map (
-            clk => clk, resetn => resetn, ce => ce,
-            cfg_width => cfg_width, cfg_halo_top => cfg_halo_top, cfg_halo_bot => cfg_halo_bot,
-            s_data => s_in, s_valid => s_axis_tvalid, s_last => s_axis_tlast, s_ready => s_axis_tready,
-            w_taps => taps, w_valid => w_v, w_drop => w_d, w_last => w_l);
+            clk => clk,
+            resetn => resetn,
+            ce => ce,
+            cfg_width => cfg_width,
+            cfg_halo_top => cfg_halo_top,
+            cfg_halo_bot => cfg_halo_bot,
+            s_data => s_in,
+            s_valid => s_axis_tvalid,
+            s_last => s_axis_tlast,
+            s_ready => s_axis_tready,
+            w_taps => taps,
+            w_valid => w_v,
+            w_drop => w_d,
+            w_last => w_l
+        );
 
     sd3 <= (v => w_v, drop => w_d, tl => w_l);
 
@@ -176,21 +203,21 @@ begin
 
     ---------------------------------------------------------------- config -> fixed point constants
     process(clk)
-        variable ks   : integer;
-        variable gp   : unsigned(31 downto 0);
-        variable lp   : unsigned(23 downto 0);
+        variable ks : integer;
+        variable gp : unsigned(31 downto 0);
+        variable lp : unsigned(23 downto 0);
     begin
         if rising_edge(clk) then
             -- 1/W (Q0.16) times the pattern's strength multiplier
             case cfg_pattern is
-                when "00"   => ks := 5461;   -- 1.5   / 18
-                when "11"   => ks := 5456;   -- 0.666 / 8
-                when others => ks := 4096;   -- 1     / 16
+                when "00" => ks := 5461; -- 1.5   / 18
+                when "11" => ks := 5456; -- 0.666 / 8
+                when others => ks := 4096; -- 1  / 16
             end case;
-            gp := unsigned(cfg_strength) * to_unsigned(ks, 16);   -- frac bits 12+16
-            g_reg <= gp(29 downto 10);                            -- frac bits 18
+            gp := unsigned(cfg_strength) * to_unsigned(ks, 16); -- frac bits 12+16
+            g_reg <= gp(29 downto 10); -- frac bits 18
             lp := unsigned(cfg_clamp) * to_unsigned(255, 8);
-            lim_reg <= lp(23 downto 8);                           -- clamp * 255 * 256
+            lim_reg <= lp(23 downto 8); -- clamp * 255 * 256
         end if;
     end process;
 
@@ -205,20 +232,20 @@ begin
             if resetn = '0' then
                 sd3b <= SIDE_0; sd4 <= SIDE_0; sd5 <= SIDE_0; sd6 <= SIDE_0; sd7 <= SIDE_0;
                 o_valid <= '0';
-                o_last  <= '0';
+                o_last <= '0';
             elsif ce = '1' then
                 -- stage 3b: partial sums of the window
                 s3_ca <= ext24(a(0,0)) + ext24(a(0,2)) + ext24(a(2,0)) + ext24(a(2,2));
                 s3_cd <= ext24(a(0,0)) + ext24(a(2,2));
-                s3_e  <= ext24(a(0,1)) + ext24(a(1,0)) + ext24(a(1,2)) + ext24(a(2,1));
-                s3_c  <= ext24(a(1,1));
+                s3_e <= ext24(a(0,1)) + ext24(a(1,0)) + ext24(a(1,2)) + ext24(a(2,1));
+                s3_c <= ext24(a(1,1));
                 sd3b <= sd3; rgb3b <= rgb3;
 
                 -- stage 4: weighted neighbour sum S and W*centre (W = 18 / 16 / 8)
                 corner_all  := s3_ca;
                 corner_diag := s3_cd;
-                edge        := s3_e;
-                c           := s3_c;
+                edge := s3_e;
+                c := s3_c;
                 case cfg_pattern is
                     when "00" =>
                         sv  := corner_diag + shift_left(edge, 1) + shift_left(c, 3);
@@ -230,7 +257,7 @@ begin
                         sv  := corner_all + shift_left(edge, 1) + shift_left(c, 2);
                         wcv := shift_left(c, 4);
                 end case;
-                s4_s  <= sv;
+                s4_s <= sv;
                 s4_wc <= wcv;
                 sd4 <= sd3b; rgb4 <= rgb3b;
 
@@ -243,7 +270,7 @@ begin
                 sd6 <= sd5; rgb6 <= rgb5;
 
                 -- stage 7: back to 1/256 levels and clamp to +-sharp_clamp
-                dq    := resize(shift_right(s6_prod, 18), 26);
+                dq := resize(shift_right(s6_prod, 18), 26);
                 lim_s := signed(resize(lim_reg, 26));
                 if dq > lim_s then
                     s7_d <= lim_s;
@@ -256,7 +283,7 @@ begin
 
                 -- stage 8: add to RGB (+0.5 for rounding), saturate, output register
                 if cfg_show = '1' then
-                    vv   := to_signed(128*256 + 128, 26) + shift_left(s7_d, 2);
+                    vv := to_signed(128*256 + 128, 26) + shift_left(s7_d, 2);
                     gray := sat8(vv);
                     r := gray; g := gray; b := gray;
                 else
@@ -264,9 +291,9 @@ begin
                     g := sat8(to_signed(to_integer(unsigned(rgb7(15 downto 8)))  * 256 + 128, 26) + s7_d);
                     b := sat8(to_signed(to_integer(unsigned(rgb7(23 downto 16))) * 256 + 128, 26) + s7_d);
                 end if;
-                o_data  <= x"00" & b & g & r;
+                o_data <= x"00" & b & g & r;
                 o_valid <= sd7.v and not sd7.drop;
-                o_last  <= sd7.v and not sd7.drop and sd7.tl;
+                o_last <= sd7.v and not sd7.drop and sd7.tl;
             end if;
         end if;
     end process;
