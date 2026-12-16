@@ -41,9 +41,7 @@ Bruges, Belgium\\
 \maketitle
 
 \begin{abstract}
-Replace this text with a concise summary of the project. Describe the problem,
-the proposed on-chip SIMD coprocessor, the implementation approach, and the
-main results.
+
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -51,64 +49,64 @@ SIMD, FPGA, coprocessor, computer architecture
 \end{IEEEkeywords}
 
 \section{Introduction}
-Replace this paragraph with the motivation and the research context.
 
-This paper presents the design and implementation of an on-chip SIMD
-coprocessor. The remaining sections describe the architecture, implementation,
-experimental setup, and results.
 
-\section{Related Work}
-Summarize the relevant prior work and explain how this project differs.
 
 \section{System Architecture}
 \subsection{Hardware Architecture}
-Describe the processing system, programmable logic, memory interfaces, and
-data flow.
+The coprocessor runs on a PYNQ-Z1 equipped with a Xilinx Zynq-7020 SoC. 
+The processing system (PS) is a dual-core ARM Cortex-A9 running Python.
+The FPGA itself holds all of the filter hardware (HW).
+Both of these devices share the same DDR memory meaning the images used are never copied.
+
+% figuurtje
+
+The FPGA will be configured by the PS through the GP0 port, this will act as an AXI4 master.
+Using a dual-channel line, the AXI GPIO will use two registers which feed each filter lane.
+The line \texttt{cfg0} holds the row-width, halo-rows and the flags used in the median filter.
+\texttt{cfg1} feeds only the sharpening filter its needed flags, being the strength and clamp.
+The same GPIO port will write the DMA registers with the DMA start address and transfer length.
+
+Each of the filter lanes use their own AXI DMA, which reads through a high-performance (HP) port.
+The read channel (master), fetches pixels out of the DDR using AXI4-bursts after which they are delivered using an AXI-stream.
+After processing the write channel (slave) streams the filtered output back to the same HP port.
+Each pixel gets read as a word holding an R, G and B value.
 
 \subsection{SIMD Processing Elements}
-Describe the processing elements, data parallelism, instruction or control
-flow, and resource organization.
+% geen idee
+
 
 \section{Implementation}
-Explain the hardware implementation and the software integration.
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{example.jpg}
-\caption{Replace this example figure with a system or architecture figure.}
-\label{fig:architecture}
-\end{figure}
+\subsection{shared 3x3 windows}
+% waarom nodig, waarom 
+\subsection{Median filter}
+\subsection{Luma sharpening filter}
+\subsection{Stream handshaking and pipeline control}
+
 
 \section{Experimental Setup}
-Describe the FPGA board, toolchain, test vectors, benchmarks, and measurement
-method.
+% ig de opstelling me jupyter enzo
+
 
 \section{Results}
-Present the measured execution time, throughput, resource usage, correctness,
-and any relevant comparisons.
+\subsection{Hardware Utilization} 
+% zeggen hoeveel speedup we minimaal moeten hebben
+\subsection{Speedup against the ARM processor}
+% hoeveel speedup hebben we
+\subsection{Scaling with the number of lanes}
+% maar 4 lijnen die afvlakken
+\subsection{Execution time versus iamge size}
+% 
+\subsection{Power Consumption}
+% 
 
-\begin{table}[!t]
-\caption{Example result table}
-\label{tab:results}
-\centering
-\begin{tabular}{lcc}
-\hline
-Metric & Baseline & SIMD coprocessor \\
-\hline
-Execution time & -- & -- \\
-Throughput & -- & -- \\
-LUT usage & -- & -- \\
-\hline
-\end{tabular}
-\end{table}
 
 \section{Discussion}
-Discuss the interpretation of the results, limitations, and possible
-trade-offs.
+
 
 \section{Conclusion}
-Summarize the main contributions and conclusions. Mention the next steps or
-possible improvements.
+
 
 \section*{Acknowledgment}
 The authors thank Ing. Sammy Verslype and Leah Zhang for their supervision.
@@ -117,9 +115,35 @@ The authors thank Ing. Sammy Verslype and Leah Zhang for their supervision.
 \begin{thebibliography}{00}
 
 \bibitem{example}
-Replace this entry with an actual reference, or create a separate \texttt{.bib}
-file and use \texttt{biblatex} or \texttt{bibtex}.
+test
 
 \end{thebibliography}
 
 \end{document}
+
+
+
+
+
+% \begin{figure}[!t]
+% \centering
+% \includegraphics[width=\columnwidth]{example.jpg}
+% \caption{Replace this example figure with a system or architecture figure.}
+% \label{fig:architecture}
+% \end{figure}
+
+
+% \begin{table}[!t]
+% \caption{Example result table}
+% \label{tab:results}
+% \centering
+% \begin{tabular}{lcc}
+% \hline
+% Metric & Baseline & SIMD coprocessor \\
+% \hline
+% Execution time & -- & -- \\
+% Throughput & -- & -- \\
+% LUT usage & -- & -- \\
+% \hline
+% \end{tabular}
+% \end{table}
