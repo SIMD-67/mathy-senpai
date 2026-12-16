@@ -3,6 +3,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{amsmath,amssymb}
 \usepackage{siunitx}
 \usepackage{cite}
@@ -79,9 +80,51 @@ Each pixel gets read as a word holding an R, G and B value.
 \section{Implementation}
 
 \subsection{shared 3x3 windows}
-% waarom nodig, waarom 
+% waarom nodig, waarom halos?
 \subsection{Median filter}
+% waarom median 
+
+% INTRODUCEER MEDIAN FILTER (MF) AUB
 \subsection{Luma sharpening filter}
+
+Since the median filter is a type of LPF, the image will lose some intensity on the edges in the image.
+By using a sharpening filter the pipeline output can retain a sharp image.
+
+The choice regarding the type of used sharpening filter was quite straightforward.
+To optmize the pipeline, the most efficient filter was used.
+An easy way to optimize a filter is minimizing the processed input.
+
+The human eye is far more sensitive to detail in luminance, which is expressed as brightness, than we are to the color itself, known as the chrominance.
+Because of this trait, some techniques in video compression already exist under the name of chroma-subsampling.
+Based on these techniques Luma sharpening got invented, although the RGB-map of an image is used as input, it processes only the greyscale of the image.
+
+Each of the standard RGB channels have a certain brightness of their own, each adds to a pixel's brightness.
+The greyscale of a pixel, called the luma, is a weighted sum of each RGB channel's intensity in said pixel.
+To construct the luma per pixel, $Y$, following expression was used:
+
+\[
+\begin{aligned}
+Y &= 0.2126\,R + 0.7152\,G + 0.0722\,B \\
+  &\approx (54R + 183G + 19B) \; \slash \; 256
+\end{aligned}
+\]
+
+All of the corrections to the image will be expressed in $Y$, it should be visible in all RGB channels.
+Because the color differences $Cb$ and $Cr$ are proportional to the blue en red difference to the luma, it can be shown that the corrections will have no impact on the effective color of a pixel.
+Using $\cdot \, ' := \cdot + d$ and $X \in \{R, B\}$, 
+\[
+\begin{aligned}
+  Cx \propto X - Y = X' - Y' = (X + d) - (Y - d) = X - Y. \Box 
+\end{aligned}
+\]
+
+The filter itself uses an unshapren mask on the luma.
+A 3x3 Gaussian blurred map of the luma is substracted from the original luma map, this leaves only the blurred edges in the difference map.
+The difference per pixel is then scaled by a configured $\alpha$, and clamped to avoid halos around strong edges.
+The result after these steps is then added to the original RGB map.
+A final step is saturating all pixels to 8 bit values, allowing overflow would lead to worsened image quality.
+
+
 \subsection{Stream handshaking and pipeline control}
 
 
@@ -93,10 +136,63 @@ Each pixel gets read as a word holding an R, G and B value.
 \subsection{Hardware Utilization} 
 % zeggen hoeveel speedup we minimaal moeten hebben
 \subsection{Speedup against the ARM processor}
+% bespreek de testomgeving
+%% grootte image
+%% toevoegen ruis
+%% gebruikte lanes, klok
+%% MEETRUIS!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+\begin{table}[H]
+\caption{FPGA speedup over OpenCV on the ARM}
+\label{tab:speedup}
+\centering
+\begin{tabular}{lccc}
+\hline
+Filter & ARM [ms] & FPGA [ms] & Speed-up \\
+\hline
+Median       & 796.74  & 11.51 & $69.2\times$ \\
+Luma sharpen & 469.96  & 12.24 & $38.4\times$ \\
+Pipeline     & 1235.39 & 12.22 & $101.1\times$ \\
+\hline
+\end{tabular}
+\end{table}
+
+
 % hoeveel speedup hebben we
+\subsubsection{Median filter}
+
+\subsubsection{Luma sharpening filter}
+The speedup for the sharpening filter shows a significant speedup compared to the ARM chipset.
+Where the ARM processor needed \SI{469.96}{ms} whilst the FPGA did the same job in \SI{12.24}{ms}.
+The speedup is significantly lower than the one found for the median filtering stage.
+This is most likely a result of the algorithm used by OpenCV.
+It might just be the case that the algorithm used for luma sharpening is more optimized than the one used for median filtering.
+
+\subsubsection{Filter pipeline}
+The complete pipeline, using both the median and luma sharpen filters, undergoes by far the largest speedup of all tested cases.
+The processor needs \SI{1235.39}{ms}, the FPGA only needs \SI{12.22}{ms}.
+Remarkably, the total time needed by both filters is just about the same as the sum of both filtering stages seperately, $ \frac{1235.39}{796.74 + 469.96} = \frac{1235.39}{1266.70} \approx 0.975$.
+
+This, of course, is a result of the difference in approaches between Python and the FPGA pipeline.
+Where the FPGA propagates the data stage by stage, through both filters, Python can only call and launch the sharpening function once the median filtering stage has completed.
 \subsection{Scaling with the number of lanes}
 % maar 4 lijnen die afvlakken
-\subsection{Execution time versus iamge size}
+\begin{table}[H]
+\caption{Example result table}
+\label{tab:results}
+\centering
+\begin{tabular}{lccc}
+\hline
+Lanes & Median [ms] & Luma sharpen [ms] & Pipeline [ms] \\
+\hline
+1 & 23.18 & 22.98 & 22.86 \\
+2 & 12.75 & 12.64 & 12.73 \\
+3 & 12.03 & 11.87 & 11.88 \\
+4 & 11.64 & 11.44 & 11.45 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Execution time versus image size}
 % 
 \subsection{Power Consumption}
 % 
@@ -133,17 +229,17 @@ test
 % \end{figure}
 
 
-% \begin{table}[!t]
-% \caption{Example result table}
-% \label{tab:results}
-% \centering
-% \begin{tabular}{lcc}
-% \hline
-% Metric & Baseline & SIMD coprocessor \\
-% \hline
-% Execution time & -- & -- \\
-% Throughput & -- & -- \\
-% LUT usage & -- & -- \\
-% \hline
-% \end{tabular}
-% \end{table}
+\begin{table}[!t]
+\caption{Example result table}
+\label{tab:results}
+\centering
+\begin{tabular}{lcc}
+\hline
+Metric & Baseline & SIMD coprocessor \\
+\hline
+Execution time & -- & -- \\
+Throughput & -- & -- \\
+LUT usage & -- & -- \\
+\hline
+\end{tabular}
+\end{table}
