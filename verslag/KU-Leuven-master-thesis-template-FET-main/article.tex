@@ -9,6 +9,8 @@
 \usepackage{cite}
 \usepackage{url}
 \usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
 
 \graphicspath{{./figs/}}
 
@@ -174,11 +176,17 @@ Remarkably, the total time needed by both filters is just about the same as the 
 
 This, of course, is a result of the difference in approaches between Python and the FPGA pipeline.
 Where the FPGA propagates the data stage by stage, through both filters, Python can only call and launch the sharpening function once the median filtering stage has completed.
+
 \subsection{Scaling with the number of lanes}
 % maar 4 lijnen die afvlakken
+Table \ref{tab:lane results} shows the times with different amount of lanes (1 to 4). 
+The time almost halfs going from one to two lanes. But when further increasing the amount of lines the time 
+almost stays the same. This is the opposite of what was expected namely that every lane would decrease 
+the time almost lineary. There are a couple of reason this effect can occur and they will be explored in the next
+sections.
 \begin{table}[H]
 \caption{Example result table}
-\label{tab:results}
+\label{tab:lane results}
 \centering
 \begin{tabular}{lccc}
 \hline
@@ -193,9 +201,54 @@ Lanes & Median [ms] & Luma sharpen [ms] & Pipeline [ms] \\
 \end{table}
 
 \subsection{Execution time versus image size}
-% 
+A first reason for a non linear speedup can be the size of the image. When the image is relatively small, the
+overhead from the extra lanes can be too big compared to the actual processing time. Figure \ref{fig:lanes_nonlinear}
+shows for different amount of lanes the processing time in function of the ammount of pixels and the
+throughput in functionof the image size. For smaller images fewer lanes have less processing time. But 
+for larger images more lanes are faster. Still for more than two lanes there isn't a linear speedup like expected.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.95\linewidth]{lanes_linear.png}
+	\caption{Execution time and throughput in function of the image size for the different lane counts with normal clock speed.}
+	\label{fig:lanes_nonlinear}
+\end{figure}
+
+\subsection{DDR limit}
+The hypotheses is that bottleneck that causes the non-linear speedup the DDR is. All the lanes get their data from the one DDR. When
+there are more than two lanes, it can't provide the data quick enough to all the lanes resulting in the lanes
+stalling. To prove it is actually the DDR and not for example the DMA. The same test from the previous section is
+repeated, but this time with the clockspeed for the whole pipeline halved. Figure \ref{fig:lanes_linear}
+shows the results of these test. Now there is an almost linear speedup like expected. Since in this test
+the only difference is that the DDR speed is doubled relatively to the pipeline. This proves that the reason 
+for the non-linear speedup was the DDR not able to provide data quickly enough to the lanes.
+\begin{figure}
+	\centering
+	\includegraphics[width=0.95\linewidth]{lanes_linear.png}
+	\caption{Execution time and throughput in function of the image size for the different lane counts with clock speed halved.}
+	\label{fig:lanes_linear}
+\end{figure}
+
 \subsection{Power Consumption}
-% 
+Figure \ref{fig:power} shows the power consumption estimate by Vivado. The device static power 
+(0.142 W, 9\%) is leakage that depends mainly on the selected device and operating conditions 
+(temperature, voltage, process). Our design has only a minor, indirect influence on it. It does have an 
+influence on the dynamic power. Of the total dynamic power of 1.457\,W, 1.258\,W (86\%) is consumed by 
+the processing system (PS7), while the remaining 0.199\,W is consumed by the programmable logic. This last part 
+is the one most directly determined by our design: it consists of the clocks (0.088\,W), signals (0.049\,W), 
+logic (0.047\,W), DSP slices (0.014\,W) and block RAM (0.001\,W).
+
+Within the programmable logic, the four AXI memory blocks are the largest consumers, at about 0.022\,W each 
+(0.088\,W in total). The four processing lanes use about 0.017\,W each (0.068\,W in total), and the four DMA 
+engines about 0.008\,W each (0.032\,W in total). Moving data therefore costs more power than processing it.
+Inside a lane, the sharpening filter consumes roughly twice as much as the median filter 
+(0.012\,W versus 0.006\,W). A detailed breakdown of the power consumption per module is given in Appendix~\ref{app:power}.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\linewidth]{power.png}
+	\caption{Power consumption estimate by Vivado.}
+	\label{fig:power}
+\end{figure}
 
 
 \section{Discussion}
@@ -214,6 +267,20 @@ The authors thank Ing. Sammy Verslype and Leah Zhang for their supervision.
 test
 
 \end{thebibliography}
+
+\clearpage
+\onecolumn
+\appendices
+\section{Detailed power report}
+\label{app:power}
+
+\begin{figure}[!h]
+    \centering
+    \adjincludegraphics[width=\textwidth,trim={0 {0.1\height} 0 0},clip]
+    {full_power.png}
+    \caption{Vivado power estimate per module of the design hierarchy.}
+    \label{fig:full_power}
+\end{figure}
 
 \end{document}
 
