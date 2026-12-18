@@ -1,53 +1,10 @@
-----------------------------------------------------------------------------------
--- lumasharpen.vhd
---
--- Streaming VHDL port of CeeJay's LumaSharpen 1.5.0 (ReShade) for AXI-Stream.
---
---   * 1 pixel per clock, fully pipelined, no frame buffer.  The 3x3 window
---     (line buffers, borders, halo rows) comes from window3x3.vhd.
---   * Pixel format on the 32-bit stream:  [31:24] unused (written as 0)
---                                         [23:16] B   [15:8] G   [7:0] R
---     (= a numpy uint8 array of shape (H, W, 4) in R,G,B,X order)
---   * Stream = one image (or one horizontal stripe of an image), raster order,
---     TLAST on the last pixel.  The width is set at run time with cfg_width
---     (3 .. MAX_WIDTH) and MUST equal the real row length, the height is free
---     (>= 2) and is taken from TLAST.
---   * Borders: clamp-to-edge, same as the ReShade sampler.
---
--- Algorithm (identical to the shader):
---       blur  = pattern-dependent 3x3 gaussian of the LUMA
---       d     = clamp( strength * pattern_gain * (luma - blur), -clamp, +clamp )
---       out   = saturate( rgb + d )                (same d added to R, G and B)
---   Because the luma coefficients sum to 1, dot(rgb - blur_rgb, coef*strength)
---   equals strength*(luma - luma_blur), so only luma has to be blurred.
---
--- Supported sample patterns (cfg_pattern), offset_bias fixed at 1.0:
---     "00" Fast        [1 2 .; 2 8 2; . 2 1]/18   strength x1.5
---     "01" Normal      [1 2 1; 2 4 2; 1 2 1]/16
---     "10" Wider       NOT supported (needs 5x5) -> behaves like "01"
---     "11" Pyramid     [1 1 1; 1 0 1; 1 1 1]/8    strength x0.666
---
--- Striping support (for splitting a frame over several cores):
---   cfg_halo_top / cfg_halo_bot = '1' makes the core throw away the first /
---   last output row.  Feed a stripe with one extra row above and/or below it
---   (the halo), and the remaining rows are exactly what a full-frame run
---   would have produced.  TLAST is moved to the last row that is still sent.
---
--- cfg_* must be static while a frame is streaming through.
---
--- Fixed point:
---   luma       Q8.8   = 54*R + 183*G + 19*B   (BT.709, coefficients sum to 256)
---   cfg_strength Q4.12 (0.65 -> 0x0A66)
---   cfg_clamp    Q0.16 (0.035 -> 0x08F6)       fraction of full scale
--- Latency: 10 clocks + cfg_width + 1 pixels (the line-buffer fill).
-----------------------------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 entity lumasharpen is
     generic (
-        MAX_WIDTH : positive := 2048            -- line buffer depth
+        MAX_WIDTH : positive := 2048
     );
     port (
         clk           : in  STD_LOGIC;
@@ -86,7 +43,7 @@ architecture Behavioral of lumasharpen is
         drop : std_logic; -- halo p
         tl : std_logic; -- laatste
     end record;
-    constant SIDE_0 : side_t := (v => '0', drop => '0', tl => '0'); --leeg 
+    constant SIDE_0 : side_t := (v => '0', drop => '0', tl => '0'); --leeg
 
 
 
@@ -97,7 +54,7 @@ architecture Behavioral of lumasharpen is
         r := resize(unsigned(px(7 downto 0)), 16);
         g := resize(unsigned(px(15 downto 8)), 16);
         b := resize(unsigned(px(23 downto 16)), 16);
-        
+
         -- 54+183+19 = 256 -> geen overflow
         --- https://github.com/cyrie/Stormshade/blob/master/reshade-shaders/Shaders/LumaSharpen.fx
         return to_unsigned(54, 8) * r(7 downto 0) +
@@ -128,8 +85,8 @@ architecture Behavioral of lumasharpen is
         return resize(x, 24);
     end function;
 
-    
-    signal ce : std_logic; -- pipe enable
+
+    signal ce : std_logic; -- clk enable
     --output registers
     signal o_valid : std_logic := '0';
     signal o_last : std_logic := '0';
@@ -138,11 +95,11 @@ architecture Behavioral of lumasharpen is
 
 
 
-    -- stage 0-3 : window3x3
-    constant DW : integer := 40; --data width= rgb(39:16) & luma(15:0)
+    -- 3x3
+    constant DW : integer := 40; -- rgb(39:16) & luma(15:0)
     signal s_in : std_logic_vector(DW-1 downto 0);
     signal taps : std_logic_vector(9*DW-1 downto 0); -- 9p/w
-    signal a : mat_t; -- 3x3 luma matrix
+    signal a : mat_t; -- 3x3 luma
     signal w_v, w_d, w_l : std_logic; -- <indow vlaggen
     signal sd3 : side_t;
     signal rgb3 : std_logic_vector(23 downto 0); -- centre pixel
@@ -153,7 +110,7 @@ architecture Behavioral of lumasharpen is
     --  later stages
     signal sd3b, sd4, sd5, sd6, sd7 : side_t := SIDE_0;
     signal rgb3b : std_logic_vector(23 downto 0) := (others => '0');
-    -- deelsommen 
+    -- deelsommen
     signal s3_ca, s3_cd, s3_e, s3_c : unsigned(23 downto 0) := (others => '0');
     signal rgb4, rgb5, rgb6, rgb7 : std_logic_vector(23 downto 0) := (others => '0');
     signal s4_s, s4_wc : unsigned(23 downto 0) := (others => '0');
@@ -201,27 +158,25 @@ begin
     end generate;
     rgb3 <= taps(4*DW+39 downto 4*DW+16);
 
-    ---------------------------------------------------------------- config -> fixed point constants
+    -- cionfig
     process(clk)
         variable ks : integer;
         variable gp : unsigned(31 downto 0);
         variable lp : unsigned(23 downto 0);
     begin
         if rising_edge(clk) then
-            -- 1/W (Q0.16) times the pattern's strength multiplier
-            case cfg_pattern is
-                when "00" => ks := 5461; -- 1.5   / 18
-                when "11" => ks := 5456; -- 0.666 / 8
-                when others => ks := 4096; -- 1  / 16
+            case cfg_pattern is --scale per type
+                when "00" => ks := 5461;
+                when "11" => ks := 5456;
+                when others => ks := 4096;
             end case;
-            gp := unsigned(cfg_strength) * to_unsigned(ks, 16); -- frac bits 12+16
-            g_reg <= gp(29 downto 10); -- frac bits 18
+            gp := unsigned(cfg_strength) * to_unsigned(ks, 16);
+            g_reg <= gp(29 downto 10);
             lp := unsigned(cfg_clamp) * to_unsigned(255, 8);
-            lim_reg <= lp(23 downto 8); -- clamp * 255 * 256
+            lim_reg <= lp(23 downto 8); -- clamp
         end if;
     end process;
 
-    ---------------------------------------------------------------- stages 4..8 : arithmetic
     process(clk)
         variable corner_all, corner_diag, edge, c : unsigned(23 downto 0);
         variable sv, wcv : unsigned(23 downto 0);
@@ -234,14 +189,14 @@ begin
                 o_valid <= '0';
                 o_last <= '0';
             elsif ce = '1' then
-                -- stage 3b: partial sums of the window
+                -- venster deelsommen
                 s3_ca <= ext24(a(0,0)) + ext24(a(0,2)) + ext24(a(2,0)) + ext24(a(2,2));
                 s3_cd <= ext24(a(0,0)) + ext24(a(2,2));
                 s3_e <= ext24(a(0,1)) + ext24(a(1,0)) + ext24(a(1,2)) + ext24(a(2,1));
                 s3_c <= ext24(a(1,1));
                 sd3b <= sd3; rgb3b <= rgb3;
 
-                -- stage 4: weighted neighbour sum S and W*centre (W = 18 / 16 / 8)
+                -- gewichten
                 corner_all  := s3_ca;
                 corner_diag := s3_cd;
                 edge := s3_e;
@@ -261,15 +216,15 @@ begin
                 s4_wc <= wcv;
                 sd4 <= sd3b; rgb4 <= rgb3b;
 
-                -- stage 5: D = W*(luma - blur), signed, units of 1/256 level * W
+                -- d map
                 s5_d <= signed(resize(s4_wc, 25)) - signed(resize(s4_s, 25));
                 sd5 <= sd4; rgb5 <= rgb4;
 
-                -- stage 6: scale by strength * pattern gain / W
+                -- sclae, patroon
                 s6_prod <= s5_d * signed('0' & std_logic_vector(g_reg));
                 sd6 <= sd5; rgb6 <= rgb5;
 
-                -- stage 7: back to 1/256 levels and clamp to +-sharp_clamp
+                -- weer naar rgb
                 dq := resize(shift_right(s6_prod, 18), 26);
                 lim_s := signed(resize(lim_reg, 26));
                 if dq > lim_s then
@@ -279,13 +234,16 @@ begin
                 else
                     s7_d <= dq;
                 end if;
-                sd7 <= sd6; rgb7 <= rgb6;
+                sd7 <= sd6;
+                rgb7 <= rgb6;
 
-                -- stage 8: add to RGB (+0.5 for rounding), saturate, output register
+                -- detalmap op rgb + .5 voor sat
                 if cfg_show = '1' then
                     vv := to_signed(128*256 + 128, 26) + shift_left(s7_d, 2);
                     gray := sat8(vv);
-                    r := gray; g := gray; b := gray;
+                    r := gray;
+                    g := gray;
+                    b := gray;
                 else
                     r := sat8(to_signed(to_integer(unsigned(rgb7(7 downto 0)))   * 256 + 128, 26) + s7_d);
                     g := sat8(to_signed(to_integer(unsigned(rgb7(15 downto 8)))  * 256 + 128, 26) + s7_d);
