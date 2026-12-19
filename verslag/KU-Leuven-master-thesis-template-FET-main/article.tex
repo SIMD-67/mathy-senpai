@@ -11,7 +11,6 @@
 \usepackage{hyperref}
 \usepackage{graphicx}
 \usepackage[export]{adjustbox}
-
 \graphicspath{{./figs/}}
 
 \title{Design of an on-chip (SIMD) coprocessor}
@@ -83,10 +82,56 @@ Each pixel gets read as a word holding an R, G and B value.
 
 \subsection{shared 3x3 windows}
 % waarom nodig, waarom halos?
+Both the median and luma sharpening filter use the same operation: each output pixel is computed from a 3x3 window of input pixels.
+Because the filters need the same block of pixels, it is implemented once as a reusable module that is instantiated in each filter lane.
+The input pixels arrive as a raster-ordered stream of one 24-bit RGB pixel per clock cycle.
+Gathering the 3x3 window, nine pixels in total, per output pixel from the DDR memory would multiply the memory bandwidth by nine,
+which is not wanted since the DDR is already the bottleneck of the whole design (Section~\ref{subsec:ddr}).
+With this in mind, the module reads every pixel only once and stores stores the two remaining rows needed for the 3x3 frame on chip in two line buffers.
+These line buffers are each a circular block-RAM (BRAM) buffer holding a full row of pixels.
+Shifting the input pixels through a small register array and with the two line buffers it allows us to construct the complete window every clock cycle, even from the beginning.
+The row width is set at runtime as a parameter, so the module can be reused for images of different sizes, currently set to a buffer size of 2048 pixels.
+At the borders of the image, the window cannot be filled with nine pixels because there is no row above the first row for example. This is solved by clamping the missing pixels to the nearest existing
+pixel, which is a common technique used in image processing. Compared to zero padding, this avoids an artificial dark frame around the image, which both filters would treat as a strong feature. 
+To make use of the lanes, the image is divided into even horizontal strips, one per lane. At the boundary between two strips, at the cuts, the missing neighbours belong to another lane, so clamping would give wrong results there. 
+Each lane therefore also receives the rows just outside its strip, called halo rows which are visible in the figure \ref{fig:halos} in the orange, which the DMA reads from the same frame buffer without copying them. 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{halos.png}
+  \caption{Visualisation of the whole image which is cut into 4 even horizontal strips, with the halo rows visible and marked in orange.}
+  \label{fig:halos}
+\end{figure}
+
+The window also processes these rows, but their results are based on clamped data. They are flagged and discarded by the filter.
+All the 3x3 stages invalidates one row on each side, so the median and sharpening pipeline needs two halo rows per inner boundary. 
+As a result, the output is the same size as the input.
+
 \subsection{Median filter}
 % waarom median 
-
 % INTRODUCEER MEDIAN FILTER (MF) AUB
+The median filter is the first stage of the pipeline and removes impulse noise such as salt-and-pepper noise, a dead or hot pixel. Each pixel is replaced by the median of the nine values in its 3x3 window.
+An extreem pixel value always ends up at one end of the sorted list so the output is never effected by this. Where a mean or Gaussian filter would instead smear the outlier over its neighbours and blur the edges. 
+The filter is placed before the sharpening filter on purpose: unsharp masking amplifies high-frequency content, so noise would be amplified together with the details. 
+The small loss of fine detail that remains is compensated by the sharpening stage.
+The three colour channels are filtered independently, each by its own 8-bit median unit, so three units work in parallel on one RGB pixel. 
+A true vector median, which keeps the channels together, requires distance computations between pixels, whereas the per-channel median needs only comparisons, which map efficiently onto LUTs and use no DSP slices.
+Fully sorting nine values is expensive in hardware, while only the middle element is needed. 
+The median is therefore found with a median-of-medians structure built from one small block: a 3-input sorter that outputs the minimum, median and maximum of three values using comparators and multiplexers. 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{median.png}
+  \caption{Median of nine values per colour channel: seven 3-input sorters arranged in three pipeline stages. Adapted from \cite{abel2019vitalizer}.}
+  \label{fig:median}
+\end{figure}
+
+As shown in Fig.~\ref{fig:median}, the first stage sorts the three rows, the second stage takes the minimum of the maxima, the median of the medians and the maximum of the minima, and the third stage returns the median of these three values. 
+Seven sorters per channel are needed. The second-stage sorters use only one output each, so the unused outputs are left open and synthesis can prune the corresponding logic. 
+Every stage ends in a register, so the structure is a three-stage pipeline that accepts a new window every clock cycle.
+The wrapper around the window and the three median units provides the stream interface. Input and output are 32-bit AXI-Stream words of which the lower 24 bits hold the R, G and B bytes. 
+The valid and last flags travel through the same pipeline as the data, so they stay aligned, and the halo rows flagged by the window are masked out of the valid signal. 
+A global clock enable freezes the whole pipeline, including the line buffers, whenever the next stage is not ready, so no pixel is lost.
+Finally, a bypass flag replaces all nine window values by the centre "median" value so the pixel passes unchanged with identical latency.
+
 \subsection{Luma sharpening filter}
 
 Since the median filter is a type of LPF, the image will lose some intensity on the edges in the image.
@@ -324,6 +369,8 @@ The authors thank Ing. Sammy Verslype and Leah Zhang for their supervision.
 
 \bibitem{example}
 test
+\bibitem{abel2019vitalizer}
+J. Abel and J. T. McGuire, "The Video Vitalizer -- an {NTSC} Video System for Quadcopter Applications," 6.111 Final Project Report, Massachusetts Institute of Technology, Cambridge, MA, USA, 2019.
 
 \end{thebibliography}
 
