@@ -177,13 +177,28 @@ Using $\cdot \, ' := \cdot + d$ and $X \in \{R, B\}$,
   Cx \propto X - Y = X' - Y' = (X + d) - (Y - d) = X - Y. \Box
 \end{aligned}
 \]
+% \begin{figure}[]
+%   \centering
+%   \includegraphics[width=\columnwidth]{luma.png}
+%   \caption{Luma sharpening datapath. The luma is computed once per pixel and stored
+%   with the RGB value in the $3\times3$ window; the blurred luma is subtracted from the
+%   centre, scaled by $\alpha$, clamped to $\pm c$ and added to all three channels.}
+%   \label{fig:luma_datapath}
+%
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\columnwidth]{luma.png}
+  \caption{Luma sharpening datapath. The luma is computed once per pixel and stored
+  with the RGB value in the $3\times3$ window; the blurred luma is subtracted from the
+  centre, scaled by $\alpha$, clamped to $\pm c$ and added to all three channels.}
+  \label{fig:luma_datapath}
+\end{figure}
 
-The filter itself uses an unshapren mask on the luma.
+The filter itself applies an unshapren mask to the luma.
 A 3x3 Gaussian blurred map of the luma is substracted from the original luma map, this leaves only the blurred edges in the difference map.
 The difference per pixel is then scaled by a configured $\alpha$, and clamped to avoid halos around strong edges.
 The result after these steps is then added to the original RGB map.
 A final step is saturating all pixels to 8 bit values, allowing overflow would lead to worsened image quality.
-
 
 \subsection{Stream handshaking and pipeline control}
 
