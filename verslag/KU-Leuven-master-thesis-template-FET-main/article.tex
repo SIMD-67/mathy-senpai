@@ -88,8 +88,17 @@ Finally the pink lines show an AXI4-stream which carries the pixels from the rea
 All stacked blocks exist per lane, every lane uses its own DMA and data paths.
 
 \subsection{SIMD Processing Elements}
-% geen idee
+The processing element of the coprocessor is a filtering lane, which exists of a median filter followed by a luma sharpening filter.
+Four of these lanes are placed described in HW.
+Each lane receives the same configurations presented through the AXI GPIO, yet each processes a different lane of the image.
+The same configuration is applied to multiple data streams which will undergo the same processing.
 
+The design introduces parallelism on multiple levels.
+Looking at the image itself, each of the lanes is processed simultaneously.
+Inside each lane the filter is pipelined, each stage within this pipeline holds and works on a different pixel.
+This allows each lane to output a processed pixel per clock cycle.
+Since each lane has its own DMA and clock enable, they all run independently.
+This way the design rather imlements single program, multiple data (SPMD) than a true SIMD, since a single program processes many data.
 
 \section{Implementation}
 
@@ -157,6 +166,7 @@ An easy way to optimize a filter is minimizing the processed input.
 The human eye is far more sensitive to detail in luminance, which is expressed as brightness, than we are to the color itself, known as the chrominance.
 Because of this trait, some techniques in video compression already exist under the name of chroma-subsampling.
 Based on these techniques Luma sharpening got invented, although the RGB-map of an image is used as input, it processes only the greyscale of the image.
+The implemented filter is a hardware version of the Lumasharpen shader \cite{lumasharpen}.
 
 Each of the standard RGB channels have a certain brightness of their own, each adds to a pixel's brightness.
 The greyscale of a pixel, called the luma, is a weighted sum of each RGB channel's intensity in said pixel.
@@ -165,7 +175,7 @@ To construct the luma per pixel, $Y$, following expression was used:
 \[
 \begin{aligned}
 Y &= 0.2126\,R + 0.7152\,G + 0.0722\,B \\
-  &\approx (54R + 183G + 19B) \; \slash \; 256
+  &\approx (54R + 183G + 19B) \; \slash \; 256.
 \end{aligned}
 \]
 
@@ -177,14 +187,7 @@ Using $\cdot \, ' := \cdot + d$ and $X \in \{R, B\}$,
   Cx \propto X - Y = X' - Y' = (X + d) - (Y - d) = X - Y. \Box
 \end{aligned}
 \]
-% \begin{figure}[]
-%   \centering
-%   \includegraphics[width=\columnwidth]{luma.png}
-%   \caption{Luma sharpening datapath. The luma is computed once per pixel and stored
-%   with the RGB value in the $3\times3$ window; the blurred luma is subtracted from the
-%   centre, scaled by $\alpha$, clamped to $\pm c$ and added to all three channels.}
-%   \label{fig:luma_datapath}
-%
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\columnwidth]{luma.png}
@@ -395,10 +398,12 @@ The authors thank Ing. Sammy Verslype and Leah Zhang for their supervision.
 \bibliographystyle{IEEEtran}
 \begin{thebibliography}{00}
 
-\bibitem{example}
-test
+
 \bibitem{abel2019vitalizer}
 J. Abel and J. T. McGuire, "The Video Vitalizer -- an {NTSC} Video System for Quadcopter Applications," 6.111 Final Project Report, Massachusetts Institute of Technology, Cambridge, MA, USA, 2019.
+
+\bibitem{lumasharpen}
+C. C. S. Jensen (CeeJay.dk), ``LumaSharpen 1.5.0,'' ReShade shader, GitHub repository cyrie/Stormshade, file \texttt{reshade-shaders/Shaders/LumaSharpen.fx}. [Online]. Available: \url{https://github.com/cyrie/Stormshade/blob/master/reshade-shaders/Shaders/LumaSharpen.fx}. Accessed: Dec. 20, 2026.
 
 \end{thebibliography}
 
@@ -428,30 +433,3 @@ J. Abel and J. T. McGuire, "The Video Vitalizer -- an {NTSC} Video System for Qu
 \end{figure}
 
 \end{document}
-
-
-
-
-
-% \begin{figure}[!t]
-% \centering
-% \includegraphics[width=\columnwidth]{example.jpg}
-% \caption{Replace this example figure with a system or architecture figure.}
-% \label{fig:architecture}
-% \end{figure}
-
-
-\begin{table}[!t]
-\caption{Example result table}
-\label{tab:results}
-\centering
-\begin{tabular}{lcc}
-\hline
-Metric & Baseline & SIMD coprocessor \\
-\hline
-Execution time & -- & -- \\
-Throughput & -- & -- \\
-LUT usage & -- & -- \\
-\hline
-\end{tabular}
-\end{table}
