@@ -56,23 +56,36 @@ SIMD, FPGA, coprocessor, computer architecture
 
 \section{System Architecture}
 \subsection{Hardware Architecture}
-The coprocessor runs on a PYNQ-Z1 equipped with a Xilinx Zynq-7020 SoC. 
-The processing system (PS) is a dual-core ARM Cortex-A9 running Python.
-The FPGA itself holds all of the filter hardware (HW).
+The coprocessor runs on a PYNQ-Z1 equipped with a Xilinx Zynq-7020 SoC.
+The processing system (PS) is a dual-core ARM Cortex-A9 running Python,
+while the FPGA holds all of the filter hardware (HW).
 Both of these devices share the same DDR memory meaning the images used are never copied.
+Fig.~\ref{fig:hw_arch} gives an overview of this architecture.
 
-% figuurtje
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{hw_arch.png}
+  \caption{Hardware architecture: the PS configures the four filter lanes and their DMAs over AXI-Lite, while the pixels are streamed from DDR through the lanes and back.}
+  \label{fig:hw_arch}
+\end{figure}
 
-The FPGA will be configured by the PS through the GP0 port, this will act as an AXI4 master.
-Using a dual-channel line, the AXI GPIO will use two registers which feed each filter lane.
-The line \texttt{cfg0} holds the row-width, halo-rows and the flags used in the median filter.
-\texttt{cfg1} feeds only the sharpening filter its needed flags, being the strength and clamp.
-The same GPIO port will write the DMA registers with the DMA start address and transfer length.
+The PS configures the FPGA through the GP0 port, which acts as the AXI4-Lite master.
+Using dual-channel AXI GPIO, two registers (\texttt{cfg0} and \texttt{cfg1}) are used as static signals being fed into every filter lane.
+The first is used to configure the row width, the halo bits and general filtering options (median bypass, used kernel and output view).
+The latter holds sharpening strength and detail clamp.
+The same GP0 ports writes the start address and transfer length to each of the DMA's registers.
 
-Each of the filter lanes use their own AXI DMA, which reads through a high-performance (HP) port.
-The read channel (master), fetches pixels out of the DDR using AXI4-bursts after which they are delivered using an AXI-stream.
-After processing the write channel (slave) streams the filtered output back to the same HP port.
-Each pixel gets read as a word holding an R, G and B value.
+Each filter lane has its own AXI-DMA, which has acces to DDR through a high-perforlance (HP) port.
+The read channel (master) fetches the pixels (read as 32 bit words holding R, G and B) from DDR in AXI4 burst and streams them to the filter lane.
+The write channel (slave) writes the output, a filtered RGB-bitmap, back into DDR through the same HP port.
+
+The colors in figure \ref{fig:hw_arch} distinguish these connections.
+The blue lines represent AXI4-lite control signals, these are configured in the PS and made available through GP0.
+Green lines are those static configurations being fed into the filter lane.
+The plain line carries in configurations which apply to both filter stages (image width and halo rows), a single tick marks the median settings only and the double ticked one the luma sharpening stage.
+The red lines indicate AXI4 memory-mapped transfers through HP0 between the DDR memory and the initialized DMA's.
+Finally the pink lines show an AXI4-stream which carries the pixels from the read DMA through both of the filtering stages into the write DMA.
+All stacked blocks exist per lane, every lane uses its own DMA and data paths.
 
 \subsection{SIMD Processing Elements}
 % geen idee
@@ -92,9 +105,9 @@ These line buffers are each a circular block-RAM (BRAM) buffer holding a full ro
 Shifting the input pixels through a small register array and with the two line buffers it allows us to construct the complete window every clock cycle, even from the beginning.
 The row width is set at runtime as a parameter, so the module can be reused for images of different sizes, currently set to a buffer size of 2048 pixels.
 At the borders of the image, the window cannot be filled with nine pixels because there is no row above the first row for example. This is solved by clamping the missing pixels to the nearest existing
-pixel, which is a common technique used in image processing. Compared to zero padding, this avoids an artificial dark frame around the image, which both filters would treat as a strong feature. 
-To make use of the lanes, the image is divided into even horizontal strips, one per lane. At the boundary between two strips, at the cuts, the missing neighbours belong to another lane, so clamping would give wrong results there. 
-Each lane therefore also receives the rows just outside its strip, called halo rows which are visible in the figure \ref{fig:halos} in the orange, which the DMA reads from the same frame buffer without copying them. 
+pixel, which is a common technique used in image processing. Compared to zero padding, this avoids an artificial dark frame around the image, which both filters would treat as a strong feature.
+To make use of the lanes, the image is divided into even horizontal strips, one per lane. At the boundary between two strips, at the cuts, the missing neighbours belong to another lane, so clamping would give wrong results there.
+Each lane therefore also receives the rows just outside its strip, called halo rows which are visible in the figure \ref{fig:halos} in the orange, which the DMA reads from the same frame buffer without copying them.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{halos.png}
@@ -103,20 +116,20 @@ Each lane therefore also receives the rows just outside its strip, called halo r
 \end{figure}
 
 The window also processes these rows, but their results are based on clamped data. They are flagged and discarded by the filter.
-All the 3x3 stages invalidates one row on each side, so the median and sharpening pipeline needs two halo rows per inner boundary. 
+All the 3x3 stages invalidates one row on each side, so the median and sharpening pipeline needs two halo rows per inner boundary.
 As a result, the output is the same size as the input.
 
 \subsection{Median filter}
-% waarom median 
+% waarom median
 % INTRODUCEER MEDIAN FILTER (MF) AUB
 The median filter is the first stage of the pipeline and removes impulse noise such as salt-and-pepper noise, a dead or hot pixel. Each pixel is replaced by the median of the nine values in its 3x3 window.
-An extreem pixel value always ends up at one end of the sorted list so the output is never effected by this. Where a mean or Gaussian filter would instead smear the outlier over its neighbours and blur the edges. 
-The filter is placed before the sharpening filter on purpose: unsharp masking amplifies high-frequency content, so noise would be amplified together with the details. 
+An extreem pixel value always ends up at one end of the sorted list so the output is never effected by this. Where a mean or Gaussian filter would instead smear the outlier over its neighbours and blur the edges.
+The filter is placed before the sharpening filter on purpose: unsharp masking amplifies high-frequency content, so noise would be amplified together with the details.
 The small loss of fine detail that remains is compensated by the sharpening stage.
-The three colour channels are filtered independently, each by its own 8-bit median unit, so three units work in parallel on one RGB pixel. 
+The three colour channels are filtered independently, each by its own 8-bit median unit, so three units work in parallel on one RGB pixel.
 A true vector median, which keeps the channels together, requires distance computations between pixels, whereas the per-channel median needs only comparisons, which map efficiently onto LUTs and use no DSP slices.
-Fully sorting nine values is expensive in hardware, while only the middle element is needed. 
-The median is therefore found with a median-of-medians structure built from one small block: a 3-input sorter that outputs the minimum, median and maximum of three values using comparators and multiplexers. 
+Fully sorting nine values is expensive in hardware, while only the middle element is needed.
+The median is therefore found with a median-of-medians structure built from one small block: a 3-input sorter that outputs the minimum, median and maximum of three values using comparators and multiplexers.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{median.png}
@@ -124,11 +137,11 @@ The median is therefore found with a median-of-medians structure built from one 
   \label{fig:median}
 \end{figure}
 
-As shown in Fig.~\ref{fig:median}, the first stage sorts the three rows, the second stage takes the minimum of the maxima, the median of the medians and the maximum of the minima, and the third stage returns the median of these three values. 
-Seven sorters per channel are needed. The second-stage sorters use only one output each, so the unused outputs are left open and synthesis can prune the corresponding logic. 
+As shown in Fig.~\ref{fig:median}, the first stage sorts the three rows, the second stage takes the minimum of the maxima, the median of the medians and the maximum of the minima, and the third stage returns the median of these three values.
+Seven sorters per channel are needed. The second-stage sorters use only one output each, so the unused outputs are left open and synthesis can prune the corresponding logic.
 Every stage ends in a register, so the structure is a three-stage pipeline that accepts a new window every clock cycle.
-The wrapper around the window and the three median units provides the stream interface. Input and output are 32-bit AXI-Stream words of which the lower 24 bits hold the R, G and B bytes. 
-The valid and last flags travel through the same pipeline as the data, so they stay aligned, and the halo rows flagged by the window are masked out of the valid signal. 
+The wrapper around the window and the three median units provides the stream interface. Input and output are 32-bit AXI-Stream words of which the lower 24 bits hold the R, G and B bytes.
+The valid and last flags travel through the same pipeline as the data, so they stay aligned, and the halo rows flagged by the window are masked out of the valid signal.
 A global clock enable freezes the whole pipeline, including the line buffers, whenever the next stage is not ready, so no pixel is lost.
 Finally, a bypass flag replaces all nine window values by the centre "median" value so the pixel passes unchanged with identical latency.
 
@@ -158,10 +171,10 @@ Y &= 0.2126\,R + 0.7152\,G + 0.0722\,B \\
 
 All of the corrections to the image will be expressed in $Y$, it should be visible in all RGB channels.
 Because the color differences $Cb$ and $Cr$ are proportional to the blue en red difference to the luma, it can be shown that the corrections will have no impact on the effective color of a pixel.
-Using $\cdot \, ' := \cdot + d$ and $X \in \{R, B\}$, 
+Using $\cdot \, ' := \cdot + d$ and $X \in \{R, B\}$,
 \[
 \begin{aligned}
-  Cx \propto X - Y = X' - Y' = (X + d) - (Y - d) = X - Y. \Box 
+  Cx \propto X - Y = X' - Y' = (X + d) - (Y - d) = X - Y. \Box
 \end{aligned}
 \]
 
@@ -178,19 +191,19 @@ A final step is saturating all pixels to 8 bit values, allowing overflow would l
 \section{Results}
 
 \subsection{Experimental Setup}
-To evaluate the performance of the coprocessor, its execution time is compared with a golden model: a Python 
-implementation using the OpenCV library, running on the ARM processor of the same board. The internal workings 
-of OpenCV were not investigated, as they are outside the scope of this project. During testing, however, 
-the first call of an OpenCV function took considerably longer than later calls. To prevent this from influencing 
+To evaluate the performance of the coprocessor, its execution time is compared with a golden model: a Python
+implementation using the OpenCV library, running on the ARM processor of the same board. The internal workings
+of OpenCV were not investigated, as they are outside the scope of this project. During testing, however,
+the first call of an OpenCV function took considerably longer than later calls. To prevent this from influencing
 the results, every measurement is preceded by a warm-up call whose result is discarded.
 
-Unless stated otherwise, the coprocessor uses all four lanes at a clock frequency of \SI{100}{MHz}. Both 
+Unless stated otherwise, the coprocessor uses all four lanes at a clock frequency of \SI{100}{MHz}. Both
 implementations process the same test image, which has a size of $1800 \times 1200$ pixels (2.16 megapixels).
 
-The execution time is measured with the Python \texttt{time} library. Each result is a single measurement, 
-so background tasks on the processor can add some variation. The speedups between the golden model and the 
-coprocessor (38 to 101 times) are far larger than any such variation, so this does not affect the conclusions. 
-For both implementations, the timer starts just before the data is handed over for processing and stops when the 
+The execution time is measured with the Python \texttt{time} library. Each result is a single measurement,
+so background tasks on the processor can add some variation. The speedups between the golden model and the
+coprocessor (38 to 101 times) are far larger than any such variation, so this does not affect the conclusions.
+For both implementations, the timer starts just before the data is handed over for processing and stops when the
 filtered image is available again, so the comparison includes the same steps.
 
 \begin{table}[H]
@@ -229,9 +242,9 @@ Where the FPGA propagates the data stage by stage, through both filters, Python 
 
 \subsection{Scaling with the number of lanes}
 % maar 4 lijnen die afvlakken
-Table \ref{tab:lane results} shows the times with different amount of lanes (1 to 4). 
-The time almost halfs going from one to two lanes. But when further increasing the amount of lines the time 
-almost stays the same. This is the opposite of what was expected namely that every lane would decrease 
+Table \ref{tab:lane results} shows the times with different amount of lanes (1 to 4).
+The time almost halfs going from one to two lanes. But when further increasing the amount of lines the time
+almost stays the same. This is the opposite of what was expected namely that every lane would decrease
 the time almost lineary. There are a couple of reason this effect can occur and they will be explored in the next
 sections.
 \begin{table}[H]
@@ -254,7 +267,7 @@ Lanes & Median [ms] & Luma sharpen [ms] & Pipeline [ms] \\
 A first reason for a non linear speedup can be the size of the image. When the image is relatively small, the
 overhead from the extra lanes can be too big compared to the actual processing time. Figure \ref{fig:lanes_nonlinear}
 shows for different amount of lanes the processing time in function of the ammount of pixels and the
-throughput in functionof the image size. For smaller images fewer lanes have less processing time. But 
+throughput in functionof the image size. For smaller images fewer lanes have less processing time. But
 for larger images more lanes are faster. Still for more than two lanes there isn't a linear speedup like expected.
 
 \begin{figure}
@@ -270,7 +283,7 @@ there are more than two lanes, it can't provide the data quick enough to all the
 stalling. To prove it is actually the DDR and not for example the DMA. The same test from the previous section is
 repeated, but this time with the clockspeed for the whole pipeline halved. Figure \ref{fig:lanes_linear}
 shows the results of these test. Now there is an almost linear speedup like expected. Since in this test
-the only difference is that the DDR speed is doubled relatively to the pipeline. This proves that the reason 
+the only difference is that the DDR speed is doubled relatively to the pipeline. This proves that the reason
 for the non-linear speedup was the DDR not able to provide data quickly enough to the lanes.
 \begin{figure}
 	\centering
@@ -280,12 +293,12 @@ for the non-linear speedup was the DDR not able to provide data quickly enough t
 \end{figure}
 
 \subsection{Power Consumption}
-Figure \ref{fig:power} shows the power consumption estimate by Vivado. The device static power 
-(0.142 W, 9\%) is leakage that depends mainly on the selected device and operating conditions 
-(temperature, voltage, process). Our design has only a minor, indirect influence on it. It does have an 
-influence on the dynamic power. Of the total dynamic power of 1.457\,W, 1.258\,W (86\%) is consumed by 
-the processing system (PS7), while the remaining 0.199\,W (15\%) is consumed by the programmable logic. This last part 
-is the one most directly determined by our design: it consists of the clocks (0.088\,W), signals (0.049\,W), 
+Figure \ref{fig:power} shows the power consumption estimate by Vivado. The device static power
+(0.142 W, 9\%) is leakage that depends mainly on the selected device and operating conditions
+(temperature, voltage, process). Our design has only a minor, indirect influence on it. It does have an
+influence on the dynamic power. Of the total dynamic power of 1.457\,W, 1.258\,W (86\%) is consumed by
+the processing system (PS7), while the remaining 0.199\,W (15\%) is consumed by the programmable logic. This last part
+is the one most directly determined by our design: it consists of the clocks (0.088\,W), signals (0.049\,W),
 logic (0.047\,W), DSP slices (0.014\,W) and block RAM (0.001\,W).
 \begin{figure}[!t]
 	\centering
@@ -294,30 +307,30 @@ logic (0.047\,W), DSP slices (0.014\,W) and block RAM (0.001\,W).
 	\label{fig:power}
 \end{figure}
 
-Within the programmable logic, the four AXI memory blocks are the largest consumers, at about 0.022\,W each 
-(0.088\,W in total). The four processing lanes use about 0.017\,W each (0.068\,W in total), and the four DMA 
+Within the programmable logic, the four AXI memory blocks are the largest consumers, at about 0.022\,W each
+(0.088\,W in total). The four processing lanes use about 0.017\,W each (0.068\,W in total), and the four DMA
 engines about 0.008\,W each (0.032\,W in total). Moving data therefore costs more power than processing it.
-Inside a lane, the sharpening filter consumes roughly twice as much as the median filter 
+Inside a lane, the sharpening filter consumes roughly twice as much as the median filter
 (0.012\,W versus 0.006\,W). A detailed breakdown of the power consumption per module is given in Appendix~\ref{app:power}.
 
-The power consumption also determines whether the FPGA saves energy compared to the ARM processor. The energy 
-needed for a task is the power multiplied by the execution time, $E = P \cdot t$. The FPGA therefore uses 
+The power consumption also determines whether the FPGA saves energy compared to the ARM processor. The energy
+needed for a task is the power multiplied by the execution time, $E = P \cdot t$. The FPGA therefore uses
 less energy when
 \begin{equation}
     P_{\text{FPGA}} \cdot t_{\text{FPGA}} < P_{\text{ARM}} \cdot t_{\text{ARM}}
     \quad\Longleftrightarrow\quad
     \frac{t_{\text{ARM}}}{t_{\text{FPGA}}} > \frac{P_{\text{FPGA}}}{P_{\text{ARM}}}.
 \end{equation}
-Our design draws about 1.15 times as much power as the ARM processor alone, so the FPGA saves energy as 
+Our design draws about 1.15 times as much power as the ARM processor alone, so the FPGA saves energy as
 soon as it is at least 1.15 times faster. The measured speedups of 38.4$\times$ to 101.1$\times$
-(Table~\ref{tab:speedup}) are far above this threshold, so the FPGA implementation also uses much 
+(Table~\ref{tab:speedup}) are far above this threshold, so the FPGA implementation also uses much
 less energy per processed image.
 
-\subsection{Hardware Utilization} 
-Table~\ref{tab:utilization} shows the resource usage of the complete design with four lanes on the Zynq-7020. 
-The design uses 22\,490 of the 53\,200 LUTs (42.3\%), 27\,232 of the 106\,400 flip-flops (25.6\%) and 34 of 
-the 140 block RAM tiles (24.3\%). Only 16 of the 220 DSP slices (7.3\%) are used, and the LUTs used as memory 
-(13.8\%) and the clock buffers (3.1\%) are hardly used. The design fits comfortably on the device, and no 
+\subsection{Hardware Utilization}
+Table~\ref{tab:utilization} shows the resource usage of the complete design with four lanes on the Zynq-7020.
+The design uses 22\,490 of the 53\,200 LUTs (42.3\%), 27\,232 of the 106\,400 flip-flops (25.6\%) and 34 of
+the 140 block RAM tiles (24.3\%). Only 16 of the 220 DSP slices (7.3\%) are used, and the LUTs used as memory
+(13.8\%) and the clock buffers (3.1\%) are hardly used. The design fits comfortably on the device, and no
 resource is close to being a limit.
 
 \begin{table}[!t]
@@ -338,21 +351,21 @@ BUFG   & 1       & 32       & 3.13  \\
 \end{tabular}
 \end{table}
 
-A complete lane consists of three blocks: the filter logic (median and luma sharpening), an AXI DMA engine and 
-an AXI memory block. The filter logic uses about 1\,870 LUTs, 1\,480 flip-flops, 6.5 block RAM tiles and 4 DSP 
-slices. The AXI memory block uses the most logic, with about 2\,210 LUTs and 3\,080 flip-flops, and it holds 
-most of the LUTs used as memory (476 of the 2\,406 are in each block). The DMA engine uses about 
-1\,340 LUTs, 1\,970 flip-flops and 2 block RAM tiles. In total, one complete lane needs about 
-5\,400 LUTs (10.2\%), 6\,500 flip-flops (6.1\%), 8.5 block RAM tiles (6.1\%) and 4 DSP slices (1.8\%). 
-Of these LUTs, roughly 41\% are in the memory block, 34\% in the filter logic and 25\% in the DMA engine. The 
-four lanes together account for about 96\% of all used LUTs and flip-flops, and for all DSP slices and block RAM. 
+A complete lane consists of three blocks: the filter logic (median and luma sharpening), an AXI DMA engine and
+an AXI memory block. The filter logic uses about 1\,870 LUTs, 1\,480 flip-flops, 6.5 block RAM tiles and 4 DSP
+slices. The AXI memory block uses the most logic, with about 2\,210 LUTs and 3\,080 flip-flops, and it holds
+most of the LUTs used as memory (476 of the 2\,406 are in each block). The DMA engine uses about
+1\,340 LUTs, 1\,970 flip-flops and 2 block RAM tiles. In total, one complete lane needs about
+5\,400 LUTs (10.2\%), 6\,500 flip-flops (6.1\%), 8.5 block RAM tiles (6.1\%) and 4 DSP slices (1.8\%).
+Of these LUTs, roughly 41\% are in the memory block, 34\% in the filter logic and 25\% in the DMA engine. The
+four lanes together account for about 96\% of all used LUTs and flip-flops, and for all DSP slices and block RAM.
 The remaining logic, the AXI control, GPIO and reset blocks, is negligible with fewer than 900 LUTs.
 A detailed breakdown per module is given in Appendix~\ref{app:utilization}
 
-Because the lanes are identical, the resource usage scales linearly with the number of lanes. The LUTs are the 
-first resource to run out: after subtracting the control logic, the device could hold at most about nine to ten 
-complete lanes, and in practice fewer because of routing congestion. Even so, this is more than the four lanes 
-that were implemented. As shown in section~\ref{subsec:ddr}, it is the DDR bandwidth and not the available logic 
+Because the lanes are identical, the resource usage scales linearly with the number of lanes. The LUTs are the
+first resource to run out: after subtracting the control logic, the device could hold at most about nine to ten
+complete lanes, and in practice fewer because of routing congestion. Even so, this is more than the four lanes
+that were implemented. As shown in section~\ref{subsec:ddr}, it is the DDR bandwidth and not the available logic
 that limits the speedup, so extra lanes would not make the design faster.
 
 \section{Discussion}
