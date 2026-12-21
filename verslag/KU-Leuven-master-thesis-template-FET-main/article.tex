@@ -141,7 +141,7 @@ Fully sorting nine values is expensive in hardware, while only the middle elemen
 The median is therefore found with a median-of-medians structure built from one small block: a 3-input sorter that outputs the minimum, median and maximum of three values using comparators and multiplexers.
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\linewidth]{median.png}
+  \includegraphics[width=0.9\linewidth]{median.png}
   \caption{Median of nine values per colour channel: seven 3-input sorters arranged in three pipeline stages. Adapted from \cite{abel2019vitalizer}.}
   \label{fig:median}
 \end{figure}
@@ -190,7 +190,7 @@ Using $\cdot \, ' := \cdot + d$ and $X \in \{R, B\}$,
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\columnwidth]{luma.png}
+  \includegraphics[width=0.76\columnwidth]{luma.png}
   \caption{Luma sharpening datapath. The luma is computed once per pixel and stored
   with the RGB value in the $3\times3$ window; the blurred luma is subtracted from the
   centre, scaled by $\alpha$, clamped to $\pm c$ and added to all three channels.}
