@@ -102,21 +102,22 @@ This way the design rather imlements single program, multiple data (SPMD) than a
 
 \section{Implementation}
 
-\subsection{shared 3x3 windows}
+\subsection{shared $3 \times 3$ windows}
 % waarom nodig, waarom halos?
-Both the median and luma sharpening filter use the same operation: each output pixel is computed from a 3x3 window of input pixels.
+Both the median and luma sharpening filter use the same operation: each output pixel is computed from a $3 \times 3$ window of input pixels.
 Because the filters need the same block of pixels, it is implemented once as a reusable module that is instantiated in each filter lane.
 The input pixels arrive as a raster-ordered stream of one 24-bit RGB pixel per clock cycle.
-Gathering the 3x3 window, nine pixels in total, per output pixel from the DDR memory would multiply the memory bandwidth by nine,
+Gathering the $3 \times 3$ window, nine pixels in total, per output pixel from the DDR memory would multiply the memory bandwidth by nine,
 which is not wanted since the DDR is already the bottleneck of the whole design (Section~\ref{subsec:ddr}).
-With this in mind, the module reads every pixel only once and stores stores the two remaining rows needed for the 3x3 frame on chip in two line buffers.
-These line buffers are each a circular block-RAM (BRAM) buffer holding a full row of pixels.
+With this in mind, the module reads every pixel only once and stores stores the two remaining rows needed for the $3 \times 3$ frame on chip in two line buffers.
+These line buffers are circular block-RAM (BRAM) buffers, each holding a full row of pixels.
 Shifting the input pixels through a small register array and with the two line buffers it allows us to construct the complete window every clock cycle, even from the beginning.
 The row width is set at runtime as a parameter, so the module can be reused for images of different sizes, currently set to a buffer size of 2048 pixels.
 At the borders of the image, the window cannot be filled with nine pixels because there is no row above the first row for example. This is solved by clamping the missing pixels to the nearest existing
 pixel, which is a common technique used in image processing. Compared to zero padding, this avoids an artificial dark frame around the image, which both filters would treat as a strong feature.
 To make use of the lanes, the image is divided into even horizontal strips, one per lane. At the boundary between two strips, at the cuts, the missing neighbours belong to another lane, so clamping would give wrong results there.
-Each lane therefore also receives the rows just outside its strip, called halo rows which are visible in the figure \ref{fig:halos} in the orange, which the DMA reads from the same frame buffer without copying them.
+Each lane therefore also receives the two rows just outside its strip, called halo rows which are depicted in orange in figure~\ref{fig:halos}.
+The DMA reads these from the same frame buffer, there is no need to copy them.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{halos.png}
@@ -125,20 +126,23 @@ Each lane therefore also receives the rows just outside its strip, called halo r
 \end{figure}
 
 The window also processes these rows, but their results are based on clamped data. They are flagged and discarded by the filter.
-All the 3x3 stages invalidates one row on each side, so the median and sharpening pipeline needs two halo rows per inner boundary.
+All the $3 \times 3$ stages invalidates one row on each side, so the median and sharpening pipeline needs two halo rows per inner boundary.
 As a result, the output is the same size as the input.
 
 \subsection{Median filter}
 % waarom median
 % INTRODUCEER MEDIAN FILTER (MF) AUB
-The median filter is the first stage of the pipeline and removes impulse noise such as salt-and-pepper noise, a dead or hot pixel. Each pixel is replaced by the median of the nine values in its 3x3 window.
-An extreem pixel value always ends up at one end of the sorted list so the output is never effected by this. Where a mean or Gaussian filter would instead smear the outlier over its neighbours and blur the edges.
+The median filter is the first stage of the pipeline and removes impulsive noise such as salt-and-pepper noise and dead or hot pixel.
+Each pixel is replaced by the median of the nine values in its $3\times3$ window.
+An extreme pixel value would always ends up at either end of a sorted list, so this pixel will never have an effect on the output.
+Where a mean or Gaussian filter would instead smear the outlier over its neighbours and blur the edges.
 The filter is placed before the sharpening filter on purpose: unsharp masking amplifies high-frequency content, so noise would be amplified together with the details.
 The small loss of fine detail that remains is compensated by the sharpening stage.
-The three colour channels are filtered independently, each by its own 8-bit median unit, so three units work in parallel on one RGB pixel.
+The three colour channels are fetched as a word, but filtered independently.
+Each by its own 8-bit median unit, so three units work in parallel on one RGB pixel.
 A true vector median, which keeps the channels together, requires distance computations between pixels, whereas the per-channel median needs only comparisons, which map efficiently onto LUTs and use no DSP slices.
-Fully sorting nine values is expensive in hardware, while only the middle element is needed.
-The median is therefore found with a median-of-medians structure built from one small block: a 3-input sorter that outputs the minimum, median and maximum of three values using comparators and multiplexers.
+Fully sorting nine values is expensive in HW, while only the middle element is needed.
+The median is therefore found using a median-of-medians structure built from one small block: a 3-input sorter that outputs the minimum, median and maximum of three values using comparators and multiplexers.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\linewidth]{median.png}
@@ -152,7 +156,7 @@ Every stage ends in a register, so the structure is a three-stage pipeline that 
 The wrapper around the window and the three median units provides the stream interface. Input and output are 32-bit AXI-Stream words of which the lower 24 bits hold the R, G and B bytes.
 The valid and last flags travel through the same pipeline as the data, so they stay aligned, and the halo rows flagged by the window are masked out of the valid signal.
 A global clock enable freezes the whole pipeline, including the line buffers, whenever the next stage is not ready, so no pixel is lost.
-Finally, a bypass flag replaces all nine window values by the centre "median" value so the pixel passes unchanged with identical latency.
+Finally, a bypass flag replaces all nine window values by the centre pixel, so the pixel passes unchanged with identical latency.
 
 \subsection{Luma sharpening filter}
 
@@ -198,14 +202,35 @@ Using $\cdot \, ' := \cdot + d$ and $X \in \{R, B\}$,
 \end{figure}
 
 The filter itself applies an unshapren mask to the luma.
-A 3x3 Gaussian blurred map of the luma is substracted from the original luma map, this leaves only the blurred edges in the difference map.
+A $3 \times 3$ Gaussian blurred map of the luma is substracted from the original luma map, this leaves only the blurred edges in the difference map.
 The difference per pixel is then scaled by a configured $\alpha$, and clamped to avoid halos around strong edges.
 The result after these steps is then added to the original RGB map.
 A final step is saturating all pixels to 8 bit values, allowing overflow would lead to worsened image quality.
 
 \subsection{Stream handshaking and pipeline control}
+All links within a lane, from the read DMA through both filters into the write DMA, are AXI4-stream interfaces.
+Four of its signals are implemented, \texttt{TDATA} carries a 32-bit pixel, \texttt{TVALID} marks it as valid, \texttt{TREADY} tells the sender that the receiver can accept it, and \texttt{TLAST} marks the last pixel of a strip.
+Each pixel is transferred only on clock edges where both \texttt{TVALID} and \texttt{TREADY} are high.
+As long as this either of the lines holds low, the sender holds on to the same pixel on \texttt{TDATA}.
 
+Each filter defines a clock enable (ce) from this handshake and links this back to its input as a ready flag,
 
+\begin{equation}
+ce = \overline{o\_valid \cdot \overline{m\_tready}}, \qquad s\_tready = ce.
+\label{eq:ce}
+\end{equation}
+
+While the output is able to hand over pixels, ce is high and all registers shift a single stage per clock cycle.
+The moment the output holds a valid pixel that the next block doesn't accept yet, ce falls.
+All pipelined registers keep their value, even the input stops accepting data, this way no pixel is lost or read twice.
+
+All empty slots in the pipelines propagate through, these ``bubbles" do not stall the pipeline because ce is only dependent on valid pixels being held up.
+
+\texttt{TLAST} is generated by the slave at the last word in a transfer.
+After this flag goes high, the window pipes in an extra row which pushes out the last row in the lane of an image.
+When a lane discards its bottom halo row, \texttt{TLAST} moves is found in the last row which is still sent.
+This way only valid rows, containing only lane pixels are transferred.
+Once a counter hits \texttt{length}, the write DMA closes the transfer at exactly the last pixel.
 \section{Results}
 
 \subsection{Experimental Setup}
