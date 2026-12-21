@@ -292,8 +292,15 @@ Pipeline     & 1235.39 & 12.22 & $101.1\times$ \\
 
 % hoeveel speedup hebben we
 \subsubsection{Median filter}
+\label{subsubsec:Median filter}
+Since the median filter targets impulsive noise, to show its effect in the pipeline a 5\% salt-and-pepper noise was added to the test image.
+The timing parameters in the Jupyter notebook visualize the speedup of the FPGA implementation over the ARM processor. 
+The ARM processor needs \SI{796.74}{ms} to process the image, while the FPGA only needs \SI{11.51}{ms}, which is a speedup of around 70 times.
+The FPGA times of the median (\SI{11.51}{ms}) and the sharpening filter (discussed in Section~\ref{subsubsec:Luma sharpening filter}) are almost equal, 
+which indicates that the data throughput rather than the filter logic determines the execution time (Section~\ref{subsec:ddr}).
 
 \subsubsection{Luma sharpening filter}
+\label{subsubsec:Luma sharpening filter}
 The speedup for the sharpening filter shows a significant speedup compared to the ARM chipset.
 Where the ARM processor needed \SI{469.96}{ms} whilst the FPGA did the same job in \SI{12.24}{ms}.
 The speedup is significantly lower than the one found for the median filtering stage.
@@ -441,6 +448,13 @@ that limits the speedup, so extra lanes would not make the design faster.
 
 \section{Conclusion}
 
+\subsection{Future Optimizations}
+With this design, three main improvements can be made to further optimize the filtering pipeline.
+First, the filters can be applied more than once inside the FPGA. 
+Every extra stage adds only about one image row of latency and no extra DDR traffic, so chaining or repeating filters is cheap compared to a new full pipeline pass.
+Second, the image splitting is now done in Python: the PS computes the strips, halo rows and DMA addresses of every lane and combines the results afterwards. 
+Moving this into hardware would reduce the software overhead.
+Finally, the PYNQ-Z1 has HDMI input and output, so a video stream could be filtered and displayed without passing through Python.
 
 \section*{Acknowledgment}
 The authors thank Ing. Sammy Verslype and Leah Zhang for their supervision.
