@@ -51,8 +51,28 @@ SIMD, FPGA, coprocessor, computer architecture
 \end{IEEEkeywords}
 
 \section{Introduction}
+The goal of this project is to design an on-chip (SIMD) coprocessor. A coprocessor is a dedicated block that 
+takes over a specific task from the main processor. This has two main advantages:
+\begin{itemize}
+  \item A coprocessor can be optimized for one task, so it is generally much faster at that task than a 
+  general-purpose processor.
+  \item While the coprocessor is busy, the main processor is free to do other work, which increases the overall 
+  number of tasks per second.
+\end{itemize}
+There are also downsides. The coprocessor requires additional hardware, which can increase the power 
+consumption, and handing a task over to it adds overhead. This overhead can be neglected as long as the speedup 
+is sufficiently large compared to it.
 
+The chosen use case is an image-processing pipeline: a median filter that removes noise, followed by a luma 
+sharpening filter that restores the sharpness lost by the median filter. Both filters compute each output 
+pixel from a $3 \times 3$ window of input pixels and are slow on a general-purpose processor. Since all pixels 
+are processed in the same way, they are well suited for parallelism: the same operation is applied to many 
+pixels at once, which is the idea behind SIMD.
 
+The design is implemented on a PYNQ-Z1 board. The board makes the cooperation between software and 
+hardware easy: many of the components needed for the communication between the two are available as IP blocks 
+in Vivado and the hardware can be controlled from Python on the ARM processor, much like programming a 
+microcontroller.
 
 \section{System Architecture}
 \subsection{Hardware Architecture}
