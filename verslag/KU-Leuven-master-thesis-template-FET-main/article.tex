@@ -39,11 +39,16 @@ Bruges, Belgium\\
 }
 
 \begin{document}
-
+\pagestyle{plain}  %for page numbering
 \maketitle
-
+\thispagestyle{plain} %for page numbering
 \begin{abstract}
-
+This paper presents an on-chip coprocessor on a Xilinx Zynq-7020 FPGA that accelerates a median filter followed 
+by a luma sharpening filter. Four parallel lanes process strips of the image from the shared DDR memory. For an 
+image of $1800 \times 1200$ pixels, the pipeline runs $101\times$ faster than an OpenCV implementation on the 
+ARM processor of the same board, while the programmable logic adds only about 15\% to the power of the 
+processing system. The speedup scales almost linearly up to two lanes, after which the DDR bandwidth becomes the 
+limiting factor.
 \end{abstract}
 
 \begin{IEEEkeywords}
