@@ -43,11 +43,11 @@ Bruges, Belgium\\
 \maketitle
 \thispagestyle{plain} %for page numbering
 \begin{abstract}
-This paper presents an on-chip coprocessor on a Xilinx Zynq-7020 FPGA that accelerates a median filter followed 
-by a luma sharpening filter. Four parallel lanes process strips of the image from the shared DDR memory. For an 
-image of $1800 \times 1200$ pixels, the pipeline runs $101\times$ faster than an OpenCV implementation on the 
-ARM processor of the same board, while the programmable logic adds only about 15\% to the power of the 
-processing system. The speedup scales almost linearly up to two lanes, after which the DDR bandwidth becomes the 
+This paper presents an on-chip coprocessor on a Xilinx Zynq-7020 FPGA that accelerates a median filter followed
+by a luma sharpening filter. Four parallel lanes process strips of the image from the shared DDR memory. For an
+image of $1800 \times 1200$ pixels, the pipeline runs $101\times$ faster than an OpenCV implementation on the
+ARM processor of the same board, while the programmable logic adds only about 15\% to the power of the
+processing system. The speedup scales almost linearly up to two lanes, after which the DDR bandwidth becomes the
 limiting factor.
 \end{abstract}
 
@@ -56,27 +56,27 @@ SIMD, FPGA, coprocessor, computer architecture
 \end{IEEEkeywords}
 
 \section{Introduction}
-The goal of this project is to design an on-chip (SIMD) coprocessor. A coprocessor is a dedicated block that 
+The goal of this project is to design an on-chip (SIMD) coprocessor. A coprocessor is a dedicated block that
 takes over a specific task from the main processor. This has two main advantages:
 \begin{itemize}
-  \item A coprocessor can be optimized for one task, so it is generally much faster at that task than a 
+  \item A coprocessor can be optimized for one task, so it is generally much faster at that task than a
   general-purpose processor.
-  \item While the coprocessor is busy, the main processor is free to do other work, which increases the overall 
+  \item While the coprocessor is busy, the main processor is free to do other work, which increases the overall
   number of tasks per second.
 \end{itemize}
-There are also downsides. The coprocessor requires additional hardware, which can increase the power 
-consumption, and handing a task over to it adds overhead. This overhead can be neglected as long as the speedup 
+There are also downsides. The coprocessor requires additional hardware, which can increase the power
+consumption, and handing a task over to it adds overhead. This overhead can be neglected as long as the speedup
 is sufficiently large compared to it.
 
-The chosen use case is an image-processing pipeline: a median filter that removes noise, followed by a luma 
-sharpening filter that restores the sharpness lost by the median filter. Both filters compute each output 
-pixel from a $3 \times 3$ window of input pixels and are slow on a general-purpose processor. Since all pixels 
-are processed in the same way, they are well suited for parallelism: the same operation is applied to many 
+The chosen use case is an image-processing pipeline: a median filter that removes noise, followed by a luma
+sharpening filter that restores the sharpness lost by the median filter. Both filters compute each output
+pixel from a $3 \times 3$ window of input pixels and are slow on a general-purpose processor. Since all pixels
+are processed in the same way, they are well suited for parallelism: the same operation is applied to many
 pixels at once, which is the idea behind SIMD.
 
-The design is implemented on a PYNQ-Z1 board. The board makes the cooperation between software and 
-hardware easy: many of the components needed for the communication between the two are available as IP blocks 
-in Vivado and the hardware can be controlled from Python on the ARM processor, much like programming a 
+The design is implemented on a PYNQ-Z1 board. The board makes the cooperation between software and
+hardware easy: many of the components needed for the communication between the two are available as IP blocks
+in Vivado and the hardware can be controlled from Python on the ARM processor, much like programming a
 microcontroller.
 
 \section{System Architecture}
@@ -443,10 +443,24 @@ complete lanes, and in practice fewer because of routing congestion. Even so, th
 that were implemented. As shown in section~\ref{subsec:ddr}, it is the DDR bandwidth and not the available logic
 that limits the speedup, so extra lanes would not make the design faster.
 
-\section{Discussion}
 
 
 \section{Conclusion}
+\subsection{Reflection}
+This paper presented a coprocessor on the PYNQ-Z1 that removes impulse noise and sharpens an image in a single pass.
+Using four identical filter lanes, with a median and a luma sharpen stage, processing an image is 38 to 101 times faster than models provided by OpenCV on the ARM processor, with visually identical results.
+
+Because both filters process the same stream, ther complete pipeline is as fast as the slowest filter, both have approximately the same processing time.
+Beyond two lanes the DDR bandwidth limits the throughput, while still using less than half of the available logic and using significantly less power compared with the processor.
+
+The measurement method leaves room for improvement.
+All of these results consist of only a handuf of runs.
+OpenCV itself was behaved as a black box, the output delivered by their models are only compared visually, not pixel by pixel.
+All timing figures include measuring noise as well, where some cases would find the total pipeline to be processed in a shorter time than a single component needed.
+
+All power figures are only estimates offered by Vivado, these are not measured on the board itself.
+
+
 
 \subsection{Future Optimizations}
 With this design, three main improvements can be made to further optimize the filtering pipeline.
@@ -455,6 +469,23 @@ Every extra stage adds only about one image row of latency and no extra DDR traf
 Second, the image splitting is now done in Python: the PS computes the strips, halo rows and DMA addresses of every lane and combines the results afterwards. 
 Moving this into hardware would reduce the software overhead.
 Finally, the PYNQ-Z1 has HDMI input and output, so a video stream could be filtered and displayed without passing through Python.
+
+
+
+\section{Discussion}
+\subsection{Workflow}
+Before building all necessary components a general idea of the complete architecture was drafted.
+Once agreed, the filter choices were brought up and compared to ensure the pipeline output underwent sharpening. 
+
+Both filters were developed in parallel by different team members, this was possible because the stream interface and the shared $3\times3$ window was agreed upon before implementation.
+This way it was also possible to test each filter before placing it in the lane.
+
+As a last step, the developed components were placed in their lanes, after which these blocks where used within the block diagram editor to build the complete system, including the GPIO and PS interfaces.
+
+This method proved to be succesfull, since a working and performant image processing pipeline was developed.
+
+
+
 
 \section*{Acknowledgment}
 The authors thank Ing. Sammy Verslype and Leah Zhang for their supervision.
