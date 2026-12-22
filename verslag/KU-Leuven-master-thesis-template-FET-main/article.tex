@@ -83,7 +83,7 @@ microcontroller.
 \subsection{Hardware Architecture}
 The coprocessor runs on a PYNQ-Z1 equipped with a Xilinx Zynq-7020 SoC.
 The processing system (PS) is a dual-core ARM Cortex-A9 running Python,
-while the FPGA holds all of the filter hardware (HW).
+while the FPGA holds all of the filter hardware (HW)~\cite{pynqz1}.
 Both of these devices share the same DDR memory meaning the images used are never copied.
 Fig.~\ref{fig:hw_arch} gives an overview of this architecture.
 
@@ -213,7 +213,7 @@ Because the color differences $Cb$ and $Cr$ are proportional to the blue en red 
 Using $\cdot \, ' := \cdot + d$ and $X \in \{R, B\}$,
 \[
 \begin{aligned}
-  Cx \propto X - Y = X' - Y' = (X + d) - (Y - d) = X - Y. \Box
+  Cx \propto X - Y = X' - Y' = (X + d) - (Y + d) = X - Y. \Box
 \end{aligned}
 \]
 
@@ -368,7 +368,7 @@ for the non-linear speedup was the DDR not able to provide data quickly enough t
 \end{figure}
 
 \subsection{Power Consumption}
-Figure \ref{fig:power} shows the power consumption estimate by Vivado. The device static power
+Figure \ref{fig:power} shows the power consumption estimate by Vivado~\cite{power}. The device static power
 (0.142 W, 9\%) is leakage that depends mainly on the selected device and operating conditions
 (temperature, voltage, process). Our design has only a minor, indirect influence on it. It does have an
 influence on the dynamic power. Of the total dynamic power of 1.457\,W, 1.258\,W (86\%) is consumed by
@@ -388,21 +388,21 @@ engines about 0.008\,W each (0.032\,W in total). Moving data therefore costs mor
 Inside a lane, the sharpening filter consumes roughly twice as much as the median filter
 (0.012\,W versus 0.006\,W). A detailed breakdown of the power consumption per module is given in Appendix~\ref{app:power}.
 
-The power consumption also determines whether the FPGA saves energy compared to the ARM processor. The energy
-needed for a task is the power multiplied by the execution time, $E = P \cdot t$. The FPGA therefore uses
-less energy when
+The power consumption also determines whether the full system saves energy compared to only using the ARM processor \(processing_system7_0\). 
+The energy needed for a task is the power multiplied by the execution time, $E = P \cdot t$. The FPGA therefore 
+uses less energy when
 \begin{equation}
     P_{\text{FPGA}} \cdot t_{\text{FPGA}} < P_{\text{ARM}} \cdot t_{\text{ARM}}
     \quad\Longleftrightarrow\quad
     \frac{t_{\text{ARM}}}{t_{\text{FPGA}}} > \frac{P_{\text{FPGA}}}{P_{\text{ARM}}}.
 \end{equation}
-Our design draws about 1.15 times as much power as the ARM processor alone, so the FPGA saves energy as
-soon as it is at least 1.15 times faster. The measured speedups of 38.4$\times$ to 101.1$\times$
+Our design draws about 1.14 times as much power as the ARM processor alone, so the FPGA saves energy as
+soon as it is at least 1.14 times faster. The measured speedups of 38.4$\times$ to 101.1$\times$
 (Table~\ref{tab:speedup}) are far above this threshold, so the FPGA implementation also uses much
 less energy per processed image.
 
 \subsection{Hardware Utilization}
-Table~\ref{tab:utilization} shows the resource usage of the complete design with four lanes on the Zynq-7020.
+Table~\ref{tab:utilization} shows the resource usage of the complete design with four lanes on the Zynq-7020 as estimated by Vivado~\cite{hardware_utilization}.
 The design uses 22\,490 of the 53\,200 LUTs (42.3\%), 27\,232 of the 106\,400 flip-flops (25.6\%) and 34 of
 the 140 block RAM tiles (24.3\%). Only 16 of the 220 DSP slices (7.3\%) are used, and the LUTs used as memory
 (13.8\%) and the clock buffers (3.1\%) are hardly used. The design fits comfortably on the device, and no
@@ -451,7 +451,7 @@ This paper presented a coprocessor on the PYNQ-Z1 that removes impulse noise and
 Using four identical filter lanes, with a median and a luma sharpen stage, processing an image is 38 to 101 times faster than models provided by OpenCV on the ARM processor, with visually identical results.
 
 Because both filters process the same stream, ther complete pipeline is as fast as the slowest filter, both have approximately the same processing time.
-Beyond two lanes the DDR bandwidth limits the throughput, while still using less than half of the available logic and using significantly less power compared with the processor.
+Beyond two lanes the DDR bandwidth limits the throughput, while still using less than half of the available logic and using significantly less energy compared with the processor.
 
 The measurement method leaves room for improvement.
 All of these results consist of only a handuf of runs.
@@ -493,12 +493,21 @@ The authors thank Ing. Sammy Verslype and Leah Zhang for their supervision.
 \bibliographystyle{IEEEtran}
 \begin{thebibliography}{00}
 
+\bibitem{pynqz1}
+Digilent, ``PYNQ-Z1 Board Reference Manual,'' Digilent Inc., Pullman, WA, USA, Doc.\ 6003-410-017, Apr.\ 2017. [Online]. Available: \url{https://digilent.com/reference/programmable-logic/pynq-z1/start}. Accessed: Dec.\ 22, 2026.
 
 \bibitem{abel2019vitalizer}
 J. Abel and J. T. McGuire, "The Video Vitalizer -- an {NTSC} Video System for Quadcopter Applications," 6.111 Final Project Report, Massachusetts Institute of Technology, Cambridge, MA, USA, 2019.
 
 \bibitem{lumasharpen}
 C. C. S. Jensen (CeeJay.dk), ``LumaSharpen 1.5.0,'' ReShade shader, GitHub repository cyrie/Stormshade, file \texttt{reshade-shaders/Shaders/LumaSharpen.fx}. [Online]. Available: \url{https://github.com/cyrie/Stormshade/blob/master/reshade-shaders/Shaders/LumaSharpen.fx}. Accessed: Dec. 20, 2026.
+
+\bibitem{power}
+AMD, ``Vivado Design Suite User Guide: Power Analysis and Optimization,'' AMD, Santa Clara, CA, USA, UG907 (v2024.1), May 2024. [Online]. Available: \url{https://docs.amd.com/r/2024.1-English/ug907-vivado-power-analysis-optimization}. Accessed: Dec.\ 2, 2026.
+
+\bibitem{hardware_utilization}
+AMD, ``Vivado Design Suite User Guide: Design Analysis and Closure Techniques,'' AMD, Santa Clara, CA, USA, UG906 (v2024.1), Jun.\ 2024. [Online]. Available: \url{https://docs.amd.com/r/2024.1-English/ug906-vivado-design-analysis}. Accessed: Dec.\ 2, 2026.
+
 
 \end{thebibliography}
 
