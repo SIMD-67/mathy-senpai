@@ -127,7 +127,7 @@ This way the design rather imlements single program, multiple data (SPMD) than a
 
 \section{Implementation}
 
-\subsection{shared \texorpdfstring{$3 \times 3$}{3x3} windows}
+\subsection{Shared \texorpdfstring{$3 \times 3$}{3x3} windows}
 % waarom nodig, waarom halos?
 Both the median and luma sharpening filter use the same operation: each output pixel is computed from a $3 \times 3$ window of input pixels.
 Because the filters need the same block of pixels, it is implemented once as a reusable module that is instantiated in each filter lane.
@@ -435,7 +435,7 @@ most of the LUTs used as memory (476 of the 2\,406 are in each block). The DMA e
 Of these LUTs, roughly 41\% are in the memory block, 34\% in the filter logic and 25\% in the DMA engine. The
 four lanes together account for about 96\% of all used LUTs and flip-flops, and for all DSP slices and block RAM.
 The remaining logic, the AXI control, GPIO and reset blocks, is negligible with fewer than 900 LUTs.
-A detailed breakdown per module is given in Appendix~\ref{app:utilization}
+A detailed breakdown per module is given in Appendix~\ref{app:utilization}.
 
 Because the lanes are identical, the resource usage scales linearly with the number of lanes. The LUTs are the
 first resource to run out: after subtracting the control logic, the device could hold at most about nine to ten
