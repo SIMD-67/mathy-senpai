@@ -98,17 +98,17 @@ The PS configures the FPGA through the GP0 port, which acts as the AXI4-Lite mas
 Using dual-channel AXI GPIO, two registers (\texttt{cfg0} and \texttt{cfg1}) are used as static signals being fed into every filter lane.
 The first is used to configure the row width, the halo bits and general filtering options (median bypass, used kernel and output view).
 The latter holds sharpening strength and detail clamp.
-The same GP0 ports writes the start address and transfer length to each of the DMA's registers.
+The same GP0 port writes the start address and transfer length to each of the DMAs registers.
 
-Each filter lane has its own AXI-DMA, which has acces to DDR through a high-performance (HP) port.
-The read channel (master) fetches the pixels (read as 32 bit words holding R, G and B) from DDR in AXI4 burst and streams them to the filter lane.
+Each filter lane has its own AXI-DMA, which has access to DDR through a high-performance (HP) port.
+The read channel (master) fetches the pixels (read as 32 bit words holding R, G and B) from DDR in AXI4 bursts and streams them to the filter lane.
 The write channel (slave) writes the output, a filtered RGB-bitmap, back into DDR through the same HP port.
 
 The colors in figure \ref{fig:hw_arch} distinguish these connections.
 The blue lines represent AXI4-lite control signals, these are configured in the PS and made available through GP0.
 Green lines are those static configurations being fed into the filter lane.
 The plain line carries in configurations which apply to both filter stages (image width and halo rows), a single tick marks the median settings only and the double ticked one the luma sharpening stage.
-The red lines indicate AXI4 memory-mapped transfers through HP0 between the DDR memory and the initialized DMA's.
+The red lines indicate AXI4 memory-mapped transfers through HP0 between the DDR memory and the initialized DMAs.
 Finally the pink lines show an AXI4-stream which carries the pixels from the read DMA through both of the filtering stages into the write DMA.
 All stacked blocks exist per lane, every lane uses its own DMA and data paths.
 
@@ -123,7 +123,7 @@ Looking at the image itself, each of the lanes is processed simultaneously.
 Inside each lane the filter is pipelined, each stage within this pipeline holds and works on a different pixel.
 This allows each lane to output a processed pixel per clock cycle.
 Since each lane has its own DMA and clock enable, they all run independently.
-This way the design rather imlements single program, multiple data (SPMD) than a true SIMD, since a single program processes many data.
+This way the design rather implements single program, multiple data (SPMD) than a true SIMD, since a single program processes many data.
 
 \section{Implementation}
 
@@ -134,14 +134,14 @@ Because the filters need the same block of pixels, it is implemented once as a r
 The input pixels arrive as a raster-ordered stream of one 24-bit RGB pixel per clock cycle.
 Gathering the $3 \times 3$ window, nine pixels in total, per output pixel from the DDR memory would multiply the memory bandwidth by nine,
 which is not wanted since the DDR is already the bottleneck of the whole design (Section~\ref{subsec:ddr}).
-With this in mind, the module reads every pixel only once and stores stores the two remaining rows needed for the $3 \times 3$ frame on chip in two line buffers.
+With this in mind, the module reads every pixel only once and stores the two remaining rows needed for the $3 \times 3$ frame on chip in two line buffers.
 These line buffers are circular block-RAM (BRAM) buffers, each holding a full row of pixels.
 Shifting the input pixels through a small register array and with the two line buffers it allows us to construct the complete window every clock cycle, even from the beginning.
 The row width is set at runtime as a parameter, so the module can be reused for images of different sizes, currently set to a buffer size of 2048 pixels.
 At the borders of the image, the window cannot be filled with nine pixels because there is no row above the first row for example. This is solved by clamping the missing pixels to the nearest existing
 pixel, which is a common technique used in image processing. Compared to zero padding, this avoids an artificial dark frame around the image, which both filters would treat as a strong feature.
 To make use of the lanes, the image is divided into even horizontal strips, one per lane. At the boundary between two strips, at the cuts, the missing neighbours belong to another lane, so clamping would give wrong results there.
-Each lane therefore also receives the two rows just outside its strip, called halo rows which are depicted in orange in figure~\ref{fig:halos}.
+Each lane therefore also receives the two rows just outside its strip, called halo rows, which are depicted in orange in figure~\ref{fig:halos}.
 The DMA reads these from the same frame buffer, there is no need to copy them.
 \begin{figure}[H]
   \centering
@@ -189,7 +189,7 @@ Since the median filter is a type of LPF, the image will lose some intensity on 
 By using a sharpening filter the pipeline output can retain a sharp image.
 
 The choice regarding the type of used sharpening filter was quite straightforward.
-To optmize the pipeline, the most efficient filter was used.
+To optimize the pipeline, the most efficient filter was used.
 An easy way to optimize a filter is minimizing the processed input.
 
 The human eye is far more sensitive to detail in luminance, which is expressed as brightness, than we are to the color itself, known as the chrominance.
@@ -318,9 +318,9 @@ Where the FPGA propagates the data stage by stage, through both filters, Python 
 \subsection{Scaling with the number of lanes}
 % maar 4 lijnen die afvlakken
 Table \ref{tab:lane results} shows the times with different amount of lanes (1 to 4).
-The time almost halfs going from one to two lanes. But when further increasing the amount of lines the time
+The time almost halvesgoing from one to two lanes. But when further increasing the amount of lines the time
 almost stays the same. This is the opposite of what was expected namely that every lane would decrease
-the time almost lineary. There are a couple of reason this effect can occur and they will be explored in the next
+the time almost linearly. There are a couple of reasons this effect can occur and they will be explored in the next
 sections.
 \begin{table}[H]
 \caption{Filter time for different lane counts}
@@ -341,8 +341,8 @@ Lanes & Median [ms] & Luma sharpen [ms] & Pipeline [ms] \\
 \subsection{Execution time versus image size}
 A first reason for a non linear speedup can be the size of the image. When the image is relatively small, the
 overhead from the extra lanes can be too big compared to the actual processing time. Figure \ref{fig:lanes_nonlinear}
-shows for different amount of lanes the processing time in function of the ammount of pixels and the
-throughput in functionof the image size. For smaller images fewer lanes have less processing time. But
+shows for different amount of lanes the processing time in function of the amount of pixels and the
+throughput in function of the image size. For smaller images fewer lanes have less processing time. But
 for larger images more lanes are faster. Still for more than two lanes there isn't a linear speedup like expected.
 
 \begin{figure}
@@ -353,11 +353,11 @@ for larger images more lanes are faster. Still for more than two lanes there isn
 \end{figure}
 
 \subsection{DDR limit}\label{subsec:ddr}
-The hypotheses is that bottleneck that causes the non-linear speedup the DDR is. All the lanes get their data from the one DDR. When
+The hypothesis is that bottleneck that causes the non-linear speedup the DDR is. All the lanes get their data from the one DDR. When
 there are more than two lanes, it can't provide the data quick enough to all the lanes resulting in the lanes
 stalling. To prove it is actually the DDR and not for example the DMA. The same test from the previous section is
 repeated, but this time with the clockspeed for the whole pipeline halved. Figure \ref{fig:lanes_linear}
-shows the results of these test. Now there is an almost linear speedup like expected. Since in this test
+shows the results of these tests. Now there is an almost linear speedup like expected. Since in this test
 the only difference is that the DDR speed is doubled relatively to the pipeline. This proves that the reason
 for the non-linear speedup was the DDR not able to provide data quickly enough to the lanes.
 \begin{figure}
@@ -450,12 +450,12 @@ that limits the speedup, so extra lanes would not make the design faster.
 This paper presented a coprocessor on the PYNQ-Z1 that removes impulse noise and sharpens an image in a single pass.
 Using four identical filter lanes, with a median and a luma sharpen stage, processing an image is 38 to 101 times faster than models provided by OpenCV on the ARM processor, with visually identical results.
 
-Because both filters process the same stream, ther complete pipeline is as fast as the slowest filter, both have approximately the same processing time.
+Because both filters process the same stream, the complete pipeline is as fast as the slowest filter, both have approximately the same processing time.
 Beyond two lanes the DDR bandwidth limits the throughput, while still using less than half of the available logic and using significantly less energy compared with the processor.
 
 The measurement method leaves room for improvement.
-All of these results consist of only a handuf of runs.
-OpenCV itself was behaved as a black box, the output delivered by their models are only compared visually, not pixel by pixel.
+All of these results consist of only a handful of runs.
+OpenCV itself was treated as a black box, the output delivered by their models are only compared visually, not pixel by pixel.
 All timing figures include measuring noise as well, where some cases would find the total pipeline to be processed in a shorter time than a single component needed.
 
 All power figures are only estimates offered by Vivado, these are not measured on the board itself.
@@ -480,9 +480,9 @@ Once agreed, the filter choices were brought up and compared to ensure the pipel
 Both filters were developed in parallel by different team members, this was possible because the stream interface and the shared $3\times3$ window was agreed upon before implementation.
 This way it was also possible to test each filter before placing it in the lane.
 
-As a last step, the developed components were placed in their lanes, after which these blocks where used within the block diagram editor to build the complete system, including the GPIO and PS interfaces.
+As a last step, the developed components were placed in their lanes, after which these blocks were used within the block diagram editor to build the complete system, including the GPIO and PS interfaces.
 
-This method proved to be succesful, since a working and performant image processing pipeline was developed.
+This method proved to be successful, since a working and performant image processing pipeline was developed.
 
 
 
