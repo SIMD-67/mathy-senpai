@@ -100,7 +100,7 @@ The first is used to configure the row width, the halo bits and general filterin
 The latter holds sharpening strength and detail clamp.
 The same GP0 ports writes the start address and transfer length to each of the DMA's registers.
 
-Each filter lane has its own AXI-DMA, which has acces to DDR through a high-perforlance (HP) port.
+Each filter lane has its own AXI-DMA, which has acces to DDR through a high-performance (HP) port.
 The read channel (master) fetches the pixels (read as 32 bit words holding R, G and B) from DDR in AXI4 burst and streams them to the filter lane.
 The write channel (slave) writes the output, a filtered RGB-bitmap, back into DDR through the same HP port.
 
