@@ -16,8 +16,6 @@ vivado*.backup.*
 hs_err_pid*
 
 # LaTeX: build-output (de .gitignore in verslag/ dekt de aux-files)
-verslag/**/*.pdf
-!verslag/**/covers/*.pdf
 verslag/**/*.bbl
 verslag/**/*.bcf
 verslag/**/*.run.xml
