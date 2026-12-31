@@ -1,4 +1,4 @@
-\documentclass[conference]{IEEEtran}
+% \documentclass[conference]{IEEEtran}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -294,9 +294,9 @@ Pipeline     & 1235.39 & 12.22 & $101.1\times$ \\
 \subsubsection{Median filter}
 \label{subsubsec:Median filter}
 Since the median filter targets impulsive noise, to show its effect in the pipeline a 5\% salt-and-pepper noise was added to the test image.
-The timing parameters in the Jupyter notebook visualize the speedup of the FPGA implementation over the ARM processor. 
+The timing parameters in the Jupyter notebook visualize the speedup of the FPGA implementation over the ARM processor.
 The ARM processor needs \SI{796.74}{ms} to process the image, while the FPGA only needs \SI{11.51}{ms}, which is a speedup of around 70 times.
-The FPGA times of the median (\SI{11.51}{ms}) and the sharpening filter (discussed in Section~\ref{subsubsec:Luma sharpening filter}) are almost equal, 
+The FPGA times of the median (\SI{11.51}{ms}) and the sharpening filter (discussed in Section~\ref{subsubsec:Luma sharpening filter}) are almost equal,
 which indicates that the data throughput rather than the filter logic determines the execution time (Section~\ref{subsec:ddr}).
 
 \subsubsection{Luma sharpening filter}
@@ -388,8 +388,8 @@ engines about 0.008\,W each (0.032\,W in total). Moving data therefore costs mor
 Inside a lane, the sharpening filter consumes roughly twice as much as the median filter
 (0.012\,W versus 0.006\,W). A detailed breakdown of the power consumption per module is given in Appendix~\ref{app:power}.
 
-The power consumption also determines whether the full system saves energy compared to only using the ARM processor \(processing_system7_0\). 
-The energy needed for a task is the power multiplied by the execution time, $E = P \cdot t$. The FPGA therefore 
+The power consumption also determines whether the full system saves energy compared to only using the ARM processor \(processing_system7_0\).
+The energy needed for a task is the power multiplied by the execution time, $E = P \cdot t$. The FPGA therefore
 uses less energy when
 \begin{equation}
     P_{\text{FPGA}} \cdot t_{\text{FPGA}} < P_{\text{ARM}} \cdot t_{\text{ARM}}
@@ -464,9 +464,9 @@ All power figures are only estimates offered by Vivado, these are not measured o
 
 \subsection{Future Optimizations}
 With this design, three main improvements can be made to further optimize the filtering pipeline.
-First, the filters can be applied more than once inside the FPGA. 
+First, the filters can be applied more than once inside the FPGA.
 Every extra stage adds only about one image row of latency and no extra DDR traffic, so chaining or repeating filters is cheap compared to a new full pipeline pass.
-Second, the image splitting is now done in Python: the PS computes the strips, halo rows and DMA addresses of every lane and combines the results afterwards. 
+Second, the image splitting is now done in Python: the PS computes the strips, halo rows and DMA addresses of every lane and combines the results afterwards.
 Moving this into hardware would reduce the software overhead.
 Finally, the PYNQ-Z1 has HDMI input and output, so a video stream could be filtered and displayed without passing through Python.
 
@@ -475,7 +475,7 @@ Finally, the PYNQ-Z1 has HDMI input and output, so a video stream could be filte
 \section{Discussion}
 \subsection{Workflow}
 Before building all necessary components a general idea of the complete architecture was drafted.
-Once agreed, the filter choices were brought up and compared to ensure the pipeline output underwent sharpening. 
+Once agreed, the filter choices were brought up and compared to ensure the pipeline output underwent sharpening.
 
 Both filters were developed in parallel by different team members, this was possible because the stream interface and the shared $3\times3$ window was agreed upon before implementation.
 This way it was also possible to test each filter before placing it in the lane.
